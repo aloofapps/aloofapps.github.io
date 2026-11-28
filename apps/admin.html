@@ -89,12 +89,45 @@ function render(){const td=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia
   <div style="background:#FBEAF0"><small style="color:#993556">สมาชิกจ่ายแล้ว</small><b style="color:#4B1528">${s.paid||0}</b></div></div>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="btn" id="ni"><i class="ti ti-ticket"></i> ออกโค้ดเชิญ</button><a class="btn ghost" href="${esc(DATA.sheet)}" target="_blank" rel="noopener"><i class="ti ti-table"></i> เปิดชีตข้อมูล</a></div>
  <div id="np"></div>
- <div class="tabs"><button data-t="users" class="${TAB==='users'?'on':''}">ผู้ใช้ (${DATA.users.length})</button><button data-t="invites" class="${TAB==='invites'?'on':''}">โค้ดเชิญ (${DATA.invites.length})</button></div>
+ <div class="tabs"><button data-t="users" class="${TAB==='users'?'on':''}">ผู้ใช้ (${DATA.users.length})</button><button data-t="invites" class="${TAB==='invites'?'on':''}">โค้ดเชิญ (${DATA.invites.length})</button><button data-t="report" class="${TAB==='report'?'on':''}">รายงาน</button></div>
  <div id="ls" style="display:flex;flex-direction:column;gap:8px"></div>
  <details style="border:2px solid #EEEDFE;border-radius:16px;padding:10px 12px"><summary style="font-weight:600;cursor:pointer"><i class="ti ti-history"></i> บันทึกความปลอดภัยล่าสุด</summary><div style="font-size:13px;margin-top:8px;display:flex;flex-direction:column;gap:4px">${(DATA.logs||[]).map(l=>`<div><span class="mut">${new Date(l.t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</span> · <b style="color:${/Fail|locked|Flood|deviceLimit/.test(l.a)?'#A32D2D':'#444441'}">${esc(l.a)}</b> · ${esc(l.u)} ${esc(l.d)}</div>`).join('')||'<span class="mut">ยังไม่มี</span>'}</div></details>
  <button class="btn ghost" id="lo"><i class="ti ti-logout"></i> ออกจากศูนย์ควบคุม</button>`;$('#lo').onclick=()=>{A.api('logout',{token:TOK});sessionStorage.removeItem(KEY);location.reload()};
  $('#ni').onclick=newInvite;document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{TAB=b.dataset.t;OPEN=null;render()});list()}
+let REP=null,RDAYS=30,ROPEN=null;
+const lastUse=u=>{const m=(u.lastApp||'').match(/(\d{4}-\d{2}-\d{2})/);return m?new Date(m[1]+'T12:00:00+07:00').toISOString():u.lastLogin||''};
+const daysAgo=iso=>iso?Math.floor((Date.now()-new Date(iso))/864e5):9999;
+const tot=p=>{const o={xp:0,learned:0,seen:0,snd:0,gram:0};if(p)Object.values(p.L||{}).forEach(v=>{for(const k in o)o[k]+=v[k]||0});return o};
+async function report(L){L.innerHTML='<div class="mut" style="text-align:center;padding:20px">กำลังรวบรวมรายงาน…</div>';
+ const r=await call('adminReport',{days:RDAYS});if(TAB!=='report')return;if(!r.ok){L.innerHTML=`<div class="pnl">${esc(r.msg||'เปิดรายงานไม่ได้')}</div>`;return}REP=r;drawReport(L)}
+function drawReport(L){const r=REP,us=r.users.filter(u=>u.type!=='staff');const act=us.filter(u=>u.status==='active'&&!u.expired);
+ const a7=act.filter(u=>u.days7>0||daysAgo(lastUse(u))<7).length;const learned=us.reduce((s,u)=>s+tot(u.p).learned,0);
+ const soon=act.filter(u=>u.expires&&(new Date(u.expires)-Date.now())<7*864e5).length;
+ const mx=Math.max(1,...r.series.map(x=>x.n));const lx={};us.forEach(u=>{if(u.p)for(const k in u.p.L)lx[k]=(lx[k]||0)+(u.p.L[k].xp||0)+(u.p.L[k].learned||0)});const lsum=Object.values(lx).reduce((a,b)=>a+b,0)||1;
+ const LCOL={en:'#378ADD',zh:'#D85A30',ja:'#D4537E',fr:'#7F77DD'},LTH={en:'อังกฤษ',zh:'จีน',ja:'ญี่ปุ่น',fr:'ฝรั่งเศส'};
+ const rows=us.slice().sort((a,b)=>tot(b.p).xp-tot(a.p).xp);
+ const dshort=d=>{const x=new Date(d+'T12:00:00+07:00');return x.toLocaleDateString('th-TH',{day:'numeric',month:'short'})};
+ L.innerHTML=`<div style="display:flex;gap:6px">${[7,30,90].map(n=>`<button class="btn ${n===RDAYS?'':'ghost'}" data-rd="${n}" style="flex:1;padding:8px">${n} วัน</button>`).join('')}</div>
+ <div class="st" style="margin-top:2px">
+  <div style="background:#EEEDFE"><small style="color:#534AB7">บัญชีที่เปิดอยู่</small><b style="color:#26215C">${act.length}</b></div>
+  <div style="background:#E1F5EE"><small style="color:#0F6E56">เข้าใช้ใน 7 วัน</small><b style="color:#04342C">${a7}${act.length?` <span style="font-size:13px">${Math.round(a7/act.length*100)}%</span>`:''}</b></div>
+  <div style="background:#E6F1FB"><small style="color:#185FA5">คำที่จำได้รวม</small><b style="color:#042C53">${learned.toLocaleString()}</b></div>
+  <div style="background:#FAEEDA"><small style="color:#854F0B">ใกล้หมดอายุ (7 วัน)</small><b style="color:#412402">${soon}</b></div></div>
+ <div class="pnl"><b>คนเข้าใช้รายวัน</b><div style="display:flex;align-items:flex-end;gap:2px;height:90px;margin-top:10px">${r.series.map(x=>`<div title="${dshort(x.d)}: ${x.n} คน" style="flex:1;height:${Math.max(3,x.n/mx*100)}%;background:${x.n?'#7F77DD':'#EEEDFE'};border-radius:3px 3px 0 0"></div>`).join('')}</div>
+  <div class="mut" style="display:flex;justify-content:space-between;font-size:12px;margin-top:4px"><span>${dshort(r.series[0].d)}</span><span>สูงสุด ${mx} คน/วัน</span><span>${dshort(r.today)}</span></div>
+  <div class="mut" style="font-size:12px;margin-top:4px">${r.since?'เริ่มเก็บสถิติรายวันตั้งแต่ '+dshort(r.since):'เริ่มเก็บสถิติรายวันตั้งแต่วันนี้ — เมื่อมีคนเข้าใช้จะเริ่มขึ้นกราฟ'}</div></div>
+ <div class="pnl"><b>ภาษาที่เรียน</b>${Object.keys(lx).length?`<div style="display:flex;height:14px;border-radius:7px;overflow:hidden;margin-top:10px">${Object.keys(lx).map(k=>`<div style="width:${lx[k]/lsum*100}%;background:${LCOL[k]}"></div>`).join('')}</div><div class="mut" style="font-size:13px;margin-top:6px">${Object.keys(lx).sort((a,b)=>lx[b]-lx[a]).map(k=>`<span style="color:${LCOL[k]}">●</span> ${LTH[k]} ${Math.round(lx[k]/lsum*100)}%`).join(' · ')}</div>`:'<div class="mut">ยังไม่มีข้อมูลการเรียน</div>'}</div>
+ <b style="margin-top:4px">รายคน (เรียงตาม XP)</b>
+ ${rows.map((u,i)=>{const t=tot(u.p),lu=lastUse(u),dg=daysAgo(lu),off=u.status!=='active'||u.expired;const col=off?'#888780':dg>=7?'#A32D2D':'#1d1b33';
+  return `<button class="row" data-ru="${i}" style="${off?'opacity:.65':''}">${A.avatar(u.avatar,36)}<span style="flex:1;min-width:0;color:${col}"><b>${esc(u.name)}</b>${u.p&&u.p.streak?` <span style="color:#BA7517;font-size:13px">🔥${u.p.streak}</span>`:''}<br><span class="mut" style="color:${dg>=7&&!off?'#A32D2D':''}">${off?(u.expired?'หมดอายุ':'ปิดอยู่')+' · ':''}${lu?'ใช้ล่าสุด '+(dg<1?'วันนี้':dg+' วันก่อน'):'ยังไม่เคยใช้'}</span></span>
+   <span style="text-align:right;font-size:13px"><b>${t.xp.toLocaleString()}</b> XP<br><span class="mut">${t.learned} คำ</span></span></button>${ROPEN===i?repPanel(u):''}`}).join('')||'<div class="mut" style="text-align:center;padding:20px">ยังไม่มีผู้ใช้</div>'}`;
+ L.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{RDAYS=+b.dataset.rd;ROPEN=null;report(L)});
+ L.querySelectorAll('[data-ru]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ru;ROPEN=ROPEN===i?null:i;drawReport(L)})}
+function repPanel(u){const p=u.p,LTH={en:'อังกฤษ',zh:'จีน',ja:'ญี่ปุ่น',fr:'ฝรั่งเศส'};
+ const ls=p?Object.keys(p.L):[];return `<div class="pnl" style="font-size:14px">${ls.length?ls.map(k=>{const v=p.L[k];return `<div style="margin-bottom:8px"><b>${LTH[k]||k}</b> · ${v.xp} XP<br><span class="mut">จำได้ ${v.learned} คำ (เคยเห็น ${v.seen}) · ออกเสียงผ่าน ${v.snd} บท · ไวยากรณ์ผ่าน ${v.gram} บท</span></div>`}).join(''):'<div class="mut">ยังไม่เริ่มเรียน</div>'}
+ <div class="mut">เข้าใช้ ${u.daysActive} วันในช่วง ${REP.days} วัน · เริ่มใช้ ${u.created?new Date(u.created).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'-'}${u.expires?' · หมดอายุ '+new Date(u.expires).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):''}</div></div>`}
 function list(){const L=$('#ls');
+ if(TAB==='report'){report(L);return}
  if(TAB==='users'){L.innerHTML=DATA.users.length?DATA.users.map((u,i)=>`<button class="row" data-u="${i}">${A.avatar(u.avatar,40)}<span style="flex:1;min-width:0"><b>${esc(u.name)}</b> <span class="mut">${esc(u.username)}</span><br><span class="mut">${u.status!=='active'?'<b style="color:#A32D2D">ปิดอยู่</b> · ':''}${u.expired?'<b style="color:#A32D2D">หมดอายุ</b> · ':''}${esc(u.lastApp?'ใช้ '+u.lastApp.replace('english','English Step'):'เข้าล่าสุด '+ago(u.lastLogin))}</span><br>${langs(u.apps)}</span>${chipT(u.type)}</button>${OPEN===i?userPanel(u):''}`).join(''):'<div class="mut" style="text-align:center;padding:20px">ยังไม่มีผู้ใช้ ออกโค้ดเชิญแล้วส่งให้ผู้ทดสอบได้เลย</div>';
   L.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{OPEN=OPEN===+b.dataset.u?null:+b.dataset.u;list()});if(OPEN!=null)bindUser(DATA.users[OPEN])}
  else{L.innerHTML=DATA.invites.length?DATA.invites.map(v=>`<div class="row" style="cursor:default"><span style="flex:1"><b style="letter-spacing:1px">${esc(v.code)}</b> ${chipT(v.type)}<br><span class="mut">ใช้แล้ว ${v.used}/${v.maxUses||'∞'} · ${v.days?v.days+' วัน':'ไม่จำกัดเวลา'}${v.note?' · '+esc(v.note):''}</span><br>${langs(v.apps)}</span>
