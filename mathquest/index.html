@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' blob:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4338CA">
+<meta name="apple-mobile-web-app-title" content="Math Quest">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Math Quest คณิตผจญภัย</title>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="/apps/aloof.js?v=b403ffd9"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#E9ECF8}
+body{font-family:'IBM Plex Sans Thai',system-ui,sans-serif;color:#1B1F3B;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.mitr{font-family:'Mitr',sans-serif;font-weight:500;margin:0}
+p{margin:0}
+button{font-family:inherit;cursor:pointer;color:inherit}
+#app{max-width:480px;margin:0 auto;min-height:100vh;background:#F4F6FF;position:relative;display:flex;flex-direction:column}
+.scr{flex:1;padding:16px 18px 96px;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pill{background:#fff;border-radius:999px;padding:6px 11px;font-size:14px;font-weight:600;display:inline-flex;gap:5px;align-items:center;white-space:nowrap}
+.card{background:#fff;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.dark{background:#1B1F3B;color:#fff}
+.muted{color:#565B7A}.small{font-size:13px}.tiny{font-size:12px}
+.btn{height:52px;border-radius:16px;border:0;font-family:'Mitr',sans-serif;font-size:17px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:#4338CA;color:#fff;box-shadow:0 4px 0 #2B2590}
+.btn.go{background:#2F9E44;color:#fff;box-shadow:0 4px 0 #237032}
+.btn.orange{background:#FF922B;color:#1B1F3B;box-shadow:0 4px 0 #D9480F}
+.btn.ghost{background:#fff;border:2px solid #DEE2E6}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px}.row>.btn{flex:1}
+.back{width:44px;height:44px;border-radius:12px;border:0;background:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;display:flex;padding:6px 6px calc(10px + env(safe-area-inset-bottom));border-top:1px solid #E9ECEF;z-index:5}
+.nav button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:#565B7A;min-height:50px;padding:4px 0}
+.nav button.on{color:#4338CA;font-weight:600}
+.worlds{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.worlds button{flex:none;border:2px solid transparent;border-radius:14px;padding:8px 12px;font-size:13px;text-align:left;line-height:1.3}
+.worlds button.on{border-color:#1B1F3B}
+.path{position:relative;display:flex;flex-direction:column;gap:6px;padding:6px 0 10px}
+.node{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;width:100%}
+.node .dot{width:66px;height:66px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Mitr';font-size:20px;border:5px solid #fff}
+.node .dot.lock{background:#E9ECEF!important;color:#868E96;box-shadow:none!important}
+.node .lab{flex:1;background:#ffffffcc;border-radius:14px;padding:8px 12px}
+.stars{color:#F59F00;font-size:14px;letter-spacing:1px}
+.stars .off{color:#CED4DA}
+.q{font-size:20px;line-height:1.6;font-weight:500}
+.vis{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.bigshape .shp{width:140px;height:140px;display:block;margin:0 auto}
+.pattern{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.pattern .shp,.choice .shp{width:44px;height:44px}
+.qbox{width:44px;height:44px;border:3px dashed #4338CA;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:Mitr;font-size:22px;color:#4338CA}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;margin:0 2px;font-size:.92em}
+.fr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.mx{display:inline-flex;flex-direction:column;border-left:2px solid;border-right:2px solid;padding:0 8px;vertical-align:middle;border-radius:4px;line-height:1.5}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice{min-height:64px;border-radius:16px;border:2px solid #DEE2E6;background:#fff;font-size:19px;font-family:'Mitr';padding:8px;display:flex;align-items:center;justify-content:center}
+.choice.sel{border-color:#4338CA;background:#EDF2FF}
+.choice.ok{border-color:#2F9E44;background:#EBFBEE}
+.choice.no{border-color:#E03131;background:#FFF5F5}
+.ansbox{height:60px;border-radius:16px;background:#fff;border:3px solid #4338CA;font-family:'Mitr';font-size:28px;display:flex;align-items:center;justify-content:center;gap:6px}
+.ansbox .ph{color:#ADB5BD;font-size:18px}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.keys button{height:52px;border-radius:14px;border:0;background:#fff;font-family:'Mitr';font-size:22px;box-shadow:0 3px 0 #DEE2E6}
+.keys button.k2{background:#E7F5FF}
+.keys button:active{transform:translateY(2px);box-shadow:none}
+.fb{border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.fb.ok{background:#EBFBEE;color:#1F5130}.fb.no{background:#FFF5F5;color:#7A1F1F}.fb.hint{background:#E7F5FF;color:#14406B}
+.steps{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.6;background:#fff;border-radius:12px;padding:8px 10px;counter-increment:s}
+.steps li::before{content:counter(s);flex:none;width:24px;height:24px;border-radius:50%;background:#4338CA;color:#fff;font-family:Mitr;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.bar{height:10px;background:#E9ECEF;border-radius:8px;overflow:hidden}.bar>i{display:block;height:100%;border-radius:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:0;border-radius:18px;padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:120px}
+.memo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.memo button{height:84px;border-radius:14px;border:0;background:#4338CA;color:#fff;font-family:Mitr;font-size:17px;padding:4px}
+.memo button.up{background:#fff;color:#1B1F3B;border:2px solid #4338CA}
+.memo button.done{background:#D3F9D8;color:#1F5130;border:2px solid #2F9E44}
+.memo svg{width:70px;height:auto}
+.numtiles{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.numtiles button{width:70px;height:70px;border-radius:18px;border:0;background:#FFD43B;font-family:Mitr;font-size:24px;box-shadow:0 4px 0 #E0A800}
+.numtiles button.sel{background:#4338CA;color:#fff;box-shadow:0 4px 0 #2B2590}
+.ops{display:flex;gap:10px;justify-content:center}
+.ops button{width:60px;height:56px;border-radius:14px;border:2px solid #DEE2E6;background:#fff;font-family:Mitr;font-size:26px}
+.ops button.sel{border-color:#4338CA;background:#EDF2FF}
+.money{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.money button{border:2px solid #1B1F3B;font-family:Mitr;font-size:16px}
+.money .coin{width:56px;height:56px;border-radius:50%;background:#FFE066}
+.money .note{width:84px;height:48px;border-radius:8px}
+.overlay{position:fixed;inset:0;background:#1B1F3Bcc;z-index:20;display:flex;align-items:center;justify-content:center;padding:20px}
+.overlay .card{max-width:380px;width:100%;text-align:center;align-items:center}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#1B1F3B;color:#fff;padding:10px 16px;border-radius:12px;z-index:30;font-size:14px}
+input.txt,select.txt{height:48px;border-radius:12px;border:2px solid #DEE2E6;padding:0 12px;font-size:16px;font-family:inherit;width:100%;background:#fff}
+.colors{display:flex;gap:10px;flex-wrap:wrap}
+.colors button{width:44px;height:44px;border-radius:50%;border:3px solid transparent}
+.colors button.on{border-color:#1B1F3B}
+.prof{display:flex;align-items:center;gap:12px;border:0;background:#fff;border-radius:18px;padding:12px;text-align:left;width:100%}
+.av{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:Mitr;font-size:22px;color:#1B1F3B;flex:none}
+.sw{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:15px}
+.lock-sw{width:52px;height:30px;border-radius:999px;border:0;background:#CED4DA;position:relative}
+.lock-sw::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.lock-sw.on{background:#2F9E44}.lock-sw.on::after{left:25px}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .35s ease}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s}
+@media (min-width:700px){#app{box-shadow:0 0 0 1px #DEE2E6;border-radius:0}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script data-v="b403ffd9">
+/* Math Quest boot — เข้าสู่ระบบด้วยบัญชี Aloof Apps แล้วถอดรหัสเนื้อหา */
+(function () {
+  'use strict';
+  var APP = 'math', HOME = '/mathquest/', A = window.AloofApps, box = document.getElementById('app');
+  var M = '<svg width="96" height="96" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="64" r="48" fill="#FF922B"/><circle cx="46" cy="58" r="4.5" fill="#1B1F3B"/><circle cx="78" cy="58" r="4.5" fill="#1B1F3B"/><path d="M46 80Q60 92 74 80" stroke="#1B1F3B" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M30 22H90M48 22V40M72 22V40" stroke="#4338CA" stroke-width="8" stroke-linecap="round"/></svg>';
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function screen(title, msg, btns) {
+    box.innerHTML = '<div class="scr" style="justify-content:center;align-items:center;text-align:center;min-height:100vh">' + M + '<h1 style="font-size:26px">' + title + '</h1><p class="muted">' + msg + '</p><div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px">' + (btns || '') + '</div></div>';
+  }
+  function toLogin() { if (A) location.href = A.loginUrl(HOME); }
+  if (!A) { screen('โหลดไม่สำเร็จ', 'ตรวจอินเทอร์เน็ตแล้วลองใหม่', '<button class="btn pri" onclick="location.reload()">ลองใหม่</button>'); return; }
+  var X = A.get();
+  if (!X || !X.token) {
+    screen('Math Quest คณิตผจญภัย', 'เข้าสู่ระบบด้วยบัญชี Aloof Apps เพื่อเริ่มเรียน<br>ยังไม่มีบัญชี? ขอโค้ดทดลองใช้ฟรีได้ที่หน้าร้าน',
+      '<a class="btn pri" style="text-decoration:none" href="' + A.loginUrl(HOME) + '">เข้าสู่ระบบ / ใช้โค้ดเชิญ</a><a class="btn ghost" style="text-decoration:none;color:inherit" href="/#mathquest">ดูรายละเอียดและราคา</a>');
+    return;
+  }
+  screen('กำลังเข้าสู่ระบบ…', 'เตรียมด่านผจญภัยให้นะ');
+  var V = document.currentScript && document.currentScript.dataset.v || '1';
+  Promise.all([
+    A.api('appLoad', { token: X.token, app: APP }),
+    A.api('contentKey', { token: X.token, app: APP }),
+    fetch('app.enc?v=' + V).then(function (r) { if (!r.ok) throw new Error('enc'); return r.text(); })
+  ]).then(function (res) {
+    var ld = res[0], ck = res[1], enc = res[2];
+    if (!ld.ok) {
+      if (ld.auth === false) { A.set(null); return toLogin(); }
+      return screen(ld.expired ? 'บัญชีหมดอายุแล้ว' : 'บัญชีนี้ยังใช้ Math Quest ไม่ได้', esc(ld.msg || '') + '<br>ติดต่อทีมงานเพื่อเปิดสิทธิ์หรือต่ออายุ',
+        '<a class="btn pri" style="text-decoration:none" href="/apps/">ไปหน้าบัญชีของฉัน</a><a class="btn ghost" style="text-decoration:none;color:inherit" href="/#price">ดูราคา</a>');
+    }
+    if (!ck.ok) return screen('เปิดเนื้อหาไม่ได้', esc(ck.msg || ''), '<button class="btn pri" onclick="location.reload()">ลองใหม่</button>');
+    var u = ld.user || {};
+    window.MQ_USER = u.username; window.MQ_ACC = u;
+    var data = ld.data && Array.isArray(ld.data.profiles) ? ld.data : null, fresh = !data;
+    if (!data) { try { var c = JSON.parse(localStorage.getItem('mathquest_v1:' + u.username) || 'null'); if (c && Array.isArray(c.profiles)) data = c; } catch (e) { } }
+    window.MQ_DATA = data;
+    try { var w = document.createElement('span'); w.setAttribute('aria-hidden', 'true'); w.style.cssText = 'position:fixed;right:2px;bottom:1px;font-size:7px;opacity:.04;pointer-events:none;z-index:1'; w.textContent = ck.wm || ''; document.body.appendChild(w); } catch (e) { }
+    /* ซิงก์ผลเรียน: รวบหลายการเปลี่ยนแปลงแล้วส่งทีเดียว */
+    var pending = null, timer = null, busy = false;
+    function flush(keep) {
+      clearTimeout(timer); if (!pending || busy) return;
+      var d = pending; pending = null;
+      var body = JSON.stringify({ action: 'appSave', token: X.token, app: APP, data: d, device: A.device(), agent: '' });
+      if (keep && body.length < 60000) { try { fetch(A.API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body, keepalive: true }); return; } catch (e) { } }
+      busy = true;
+      fetch(A.API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(function (r) { return r.json(); }).then(function (r) {
+        busy = false; if (r && r.auth === false) { A.set(null); toLogin(); } else if (!r || !r.ok) { pending = pending || d; timer = setTimeout(flush, 20000); } else if (pending) timer = setTimeout(flush, 3000);
+      }).catch(function () { busy = false; pending = pending || d; timer = setTimeout(flush, 20000); });
+    }
+    window.MQ_SYNC = function (d) { pending = d; clearTimeout(timer); timer = setTimeout(flush, 4000); };
+    window.MQ_FLUSH = function () { flush(true); };
+    document.addEventListener('visibilitychange', function () { if (document.hidden) flush(true); });
+    window.addEventListener('pagehide', function () { flush(true); });
+    return A.decrypt(ck.key, enc).then(function (js) {
+      var url = URL.createObjectURL(new Blob([js], { type: 'text/javascript' })), s = document.createElement('script');
+      s.src = url; s.onload = function () { URL.revokeObjectURL(url); if (fresh && data && window.MQ_SYNC) window.MQ_SYNC(data); };
+      s.onerror = function () { screen('เปิดเนื้อหาไม่ได้', 'ลองโหลดหน้าใหม่อีกครั้ง', '<button class="btn pri" onclick="location.reload()">ลองใหม่</button>'); };
+      document.body.appendChild(s);
+    });
+  }).catch(function () {
+    screen('เชื่อมต่อไม่ได้', 'ตรวจอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง', '<button class="btn pri" onclick="location.reload()">ลองใหม่</button>');
+  });
+})();
+
+</script>
+</body>
+</html>
