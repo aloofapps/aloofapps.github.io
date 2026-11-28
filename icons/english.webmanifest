@@ -1,0 +1,23 @@
+{
+ "name": "English Step",
+ "short_name": "English Step",
+ "start_url": "/english-step/?app=1",
+ "scope": "/english-step/",
+ "display": "standalone",
+ "background_color": "#FAEEDA",
+ "theme_color": "#EF9F27",
+ "lang": "th",
+ "icons": [
+  {
+   "src": "/icons/english-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icons/english-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
