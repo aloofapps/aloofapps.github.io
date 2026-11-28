@@ -9,7 +9,8 @@ var TURNSTILE_SITEKEY='';   // ใส่เมื่อเปิดใช้ Clo
 var KEY='aloof_apps_auth',DEV='aloof_device';
 var AV={rocket:['#7F77DD','ti-rocket'],cat:['#5DCAA5','ti-cat'],paw:['#F0997B','ti-paw'],star:['#EF9F27','ti-star'],heart:['#D4537E','ti-heart'],bolt:['#378ADD','ti-bolt'],leaf:['#639922','ti-leaf'],music:['#993556','ti-music']};
 var TYPE={tester:['ผู้ทดสอบ','#EEEDFE','#3C3489'],trial:['ทดลองใช้','#FAEEDA','#633806'],paid:['สมาชิก','#FBEAF0','#72243E'],staff:['ทีมงาน','#E1F5EE','#085041']};
-var APPS={english:{name:'English Step',desc:'ฝึกภาษาอังกฤษ จีน ญี่ปุ่น',url:'/english-step/',color:'#EF9F27',icon:'ti-language'}};
+var APPS={english:{name:'English Step',desc:'ฝึกภาษาอังกฤษ จีน ญี่ปุ่น',url:'/english-step/',color:'#EF9F27',icon:'ti-language'},math:{name:'Math Quest',desc:'คณิตผจญภัย อนุบาล–มหาวิทยาลัย',url:'/mathquest/',color:'#4338CA',icon:'ti-calculator'}};
+try{var st=document.createElement('style');st.textContent='.ti-calculator{--ti:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M4 3m0 2a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2z%22/%3E%3Cpath d=%22M8 7m0 1a1 1 0 0 1 1 -1h6a1 1 0 0 1 1 1v1a1 1 0 0 1 -1 1h-6a1 1 0 0 1 -1 -1z%22/%3E%3Cpath d=%22M8 14l0 .01M12 14l0 .01M16 14l0 .01M8 17l0 .01M12 17l0 .01M16 17l0 .01%22/%3E%3C/svg%3E")}';(document.head||document.documentElement).appendChild(st)}catch(e){}
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function get(){try{return JSON.parse(ls(KEY)||'null')}catch(e){return null}}
 function set(v){ls(KEY,v?JSON.stringify(v):null)}

@@ -50,7 +50,7 @@ input,select{font:inherit;font-size:16px;border:2px solid #E6E4F5;border-radius:
   <button id="rf" aria-label="โหลดใหม่" style="background:none;border:none;color:#fff;font-size:22px;cursor:pointer"><i class="ti ti-refresh"></i></button></div>
  <div class="body" id="b"><div class="spin"></div></div>
 </div>
-<script src="aloof.js?v=20261128b"></script><script src="qrcode.js"></script>
+<script src="aloof.js?v=20261129a"></script><script src="qrcode.js"></script>
 <script>
 const A=AloofApps,$=s=>document.querySelector(s),B=$('#b');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -60,7 +60,7 @@ const toast=t=>{const d=document.createElement('div');d.className='toast';d.text
 const ago=iso=>{if(!iso)return 'ยังไม่เคยใช้';const m=Math.round((Date.now()-new Date(iso))/6e4);return m<1?'เมื่อสักครู่':m<60?m+' นาทีที่แล้ว':m<1440?Math.round(m/60)+' ชม.ที่แล้ว':Math.round(m/1440)+' วันที่แล้ว'};
 const dt=iso=>iso?new Date(iso).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'ไม่จำกัด';
 const chipT=t=>{const x=A.TYPE[t]||A.TYPE.tester;return `<span class="chip" style="background:${x[1]};color:${x[2]}">${x[0]}</span>`};
-const langs=apps=>((apps&&apps.english&&apps.english.langs)||[]).map(l=>`<span class="chip" style="background:${LC[l][0]};color:${LC[l][1]};font-size:11px;padding:2px 7px">${LN[l]}</span>`).join(' ');
+const langs=apps=>((apps&&apps.english&&apps.english.langs)||[]).map(l=>`<span class="chip" style="background:${LC[l][0]};color:${LC[l][1]};font-size:11px;padding:2px 7px">${LN[l]}</span>`).join(' ')+(apps&&apps.math?' <span class="chip" style="background:#E0E7FF;color:#312E81;font-size:11px;padding:2px 7px">Math Quest</span>':'');
 async function call(action,body){const r=await A.api(action,Object.assign({token:TOK},body||{}));if(r.auth===false){sessionStorage.removeItem(KEY);TOK=null;await login();return call(action,body)}return r}
 
 const fld=(id,ph,type,ac)=>`<input id="${id}" type="${type||'text'}" placeholder="${ph}" autocomplete="${ac||'off'}" autocapitalize="off" style="margin-bottom:8px">`;
@@ -128,7 +128,7 @@ function repPanel(u){const p=u.p,LTH={en:'อังกฤษ',zh:'จีน',ja:
  <div class="mut">เข้าใช้ ${u.daysActive} วันในช่วง ${REP.days} วัน · เริ่มใช้ ${u.created?new Date(u.created).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'-'}${u.expires?' · หมดอายุ '+new Date(u.expires).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):''}</div></div>`}
 function list(){const L=$('#ls');
  if(TAB==='report'){report(L);return}
- if(TAB==='users'){L.innerHTML=DATA.users.length?DATA.users.map((u,i)=>`<button class="row" data-u="${i}">${A.avatar(u.avatar,40)}<span style="flex:1;min-width:0"><b>${esc(u.name)}</b> <span class="mut">${esc(u.username)}</span><br><span class="mut">${u.status!=='active'?'<b style="color:#A32D2D">ปิดอยู่</b> · ':''}${u.expired?'<b style="color:#A32D2D">หมดอายุ</b> · ':''}${esc(u.lastApp?'ใช้ '+u.lastApp.replace('english','English Step'):'เข้าล่าสุด '+ago(u.lastLogin))}</span><br>${langs(u.apps)}</span>${chipT(u.type)}</button>${OPEN===i?userPanel(u):''}`).join(''):'<div class="mut" style="text-align:center;padding:20px">ยังไม่มีผู้ใช้ ออกโค้ดเชิญแล้วส่งให้ผู้ทดสอบได้เลย</div>';
+ if(TAB==='users'){L.innerHTML=DATA.users.length?DATA.users.map((u,i)=>`<button class="row" data-u="${i}">${A.avatar(u.avatar,40)}<span style="flex:1;min-width:0"><b>${esc(u.name)}</b> <span class="mut">${esc(u.username)}</span><br><span class="mut">${u.status!=='active'?'<b style="color:#A32D2D">ปิดอยู่</b> · ':''}${u.expired?'<b style="color:#A32D2D">หมดอายุ</b> · ':''}${esc(u.lastApp?'ใช้ '+u.lastApp.replace('english','English Step').replace('math','Math Quest'):'เข้าล่าสุด '+ago(u.lastLogin))}</span><br>${langs(u.apps)}</span>${chipT(u.type)}</button>${OPEN===i?userPanel(u):''}`).join(''):'<div class="mut" style="text-align:center;padding:20px">ยังไม่มีผู้ใช้ ออกโค้ดเชิญแล้วส่งให้ผู้ทดสอบได้เลย</div>';
   L.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{OPEN=OPEN===+b.dataset.u?null:+b.dataset.u;list()});if(OPEN!=null)bindUser(DATA.users[OPEN])}
  else{L.innerHTML=DATA.invites.length?DATA.invites.map(v=>`<div class="row" style="cursor:default"><span style="flex:1"><b style="letter-spacing:1px">${esc(v.code)}</b> ${chipT(v.type)}<br><span class="mut">ใช้แล้ว ${v.used}/${v.maxUses||'∞'} · ${v.days?v.days+' วัน':'ไม่จำกัดเวลา'}${v.note?' · '+esc(v.note):''}</span><br>${langs(v.apps)}</span>
   <span style="display:flex;flex-direction:column;gap:6px"><button class="btn ghost" data-cp="${esc(v.code)}" style="padding:6px 10px;font-size:13px"><i class="ti ti-copy"></i> ลิงก์</button><button class="btn ${v.active?'ghost':''}" data-tg="${esc(v.code)}" data-on="${v.active?0:1}" style="padding:6px 10px;font-size:13px">${v.active?'ปิดโค้ด':'เปิดโค้ด'}</button></span></div>`).join(''):'<div class="mut" style="text-align:center;padding:20px">ยังไม่มีโค้ดเชิญ</div>';
@@ -138,27 +138,29 @@ const link=c=>location.origin+'/apps/?code='+encodeURIComponent(c);
 function share(c){const t=link(c);(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('คัดลอกลิงก์แล้ว')).catch(()=>prompt('คัดลอกลิงก์นี้',t))}
 function seg(name,opts,cur){return `<div class="seg" data-seg="${name}">${opts.map(o=>`<button type="button" data-v="${o[0]}" class="${[].concat(cur).includes(o[0])?'on':''}">${o[1]}</button>`).join('')}</div>`}
 function segVal(name,multi){const on=[...document.querySelectorAll(`[data-seg="${name}"] .on`)].map(b=>b.dataset.v);return multi?on:on[0]}
-function segBind(root){root.querySelectorAll('[data-seg]').forEach(s=>{const multi=s.dataset.seg==='lg';s.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(multi)b.classList.toggle('on');else s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})})}
-const TYPES=[['tester','ผู้ทดสอบ'],['trial','ทดลองใช้'],['paid','สมาชิก'],['staff','ทีมงาน']],LGS=[['en','English'],['zh','中文'],['ja','日本語'],['fr','Français']];
+function segBind(root){root.querySelectorAll('[data-seg]').forEach(s=>{const multi=s.dataset.seg==='lg'||s.dataset.seg==='ap';s.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(multi)b.classList.toggle('on');else s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})})}
+const TYPES=[['tester','ผู้ทดสอบ'],['trial','ทดลองใช้'],['paid','สมาชิก'],['staff','ทีมงาน']],LGS=[['en','English'],['zh','中文'],['ja','日本語'],['fr','Français']],APS=[['english','English Step'],['math','Math Quest']];
+function pickApps(){const ap=segVal('ap',true),lg=segVal('lg',true),o={};if(!ap.length){toast('เลือกอย่างน้อย 1 โปรแกรม');return null}if(ap.includes('english')){if(!lg.length){toast('เลือกภาษาของ English Step อย่างน้อย 1 ภาษา');return null}o.english={langs:lg}}if(ap.includes('math'))o.math={langs:['th']};return o}
 function newInvite(){const p=$('#np');if(p.innerHTML){p.innerHTML='';return}
- p.innerHTML=`<div class="pnl"><b>ออกโค้ดเชิญใหม่ · English Step</b>
+ p.innerHTML=`<div class="pnl"><b>ออกโค้ดเชิญใหม่</b>
  <div class="mut">ประเภทบัญชี</div>${seg('ty',TYPES,'tester')}
- <div class="mut">ภาษาที่ใช้ได้</div>${seg('lg',LGS,['en','zh','ja','fr'])}
+ <div class="mut">โปรแกรมที่ใช้ได้</div>${seg('ap',APS,['english','math'])}
+ <div class="mut">ภาษาของ English Step</div>${seg('lg',LGS,['en','zh','ja','fr'])}
  <div class="mut">อายุบัญชี</div>${seg('dy',[['30','30 วัน'],['90','90 วัน'],['365','1 ปี'],['0','ไม่จำกัด']],'90')}
  <div class="mut">ใช้สมัครได้กี่คน</div>${seg('mx',[['1','1 คน'],['5','5 คน'],['20','20 คน'],['0','ไม่จำกัด']],'1')}
  <input id="nt" placeholder="บันทึกช่วยจำ เช่น ลูกสาว (ไม่บังคับ)" maxlength="50">
  <button class="btn" id="mk"><i class="ti ti-sparkles"></i> สร้างโค้ด</button><div id="out"></div></div>`;segBind(p);
- $('#mk').onclick=async()=>{const lg=segVal('lg',true);if(!lg.length)return toast('เลือกอย่างน้อย 1 ภาษา');const b=$('#mk');b.disabled=true;
-  const r=await call('createInvite',{type:segVal('ty'),apps:{english:{langs:lg}},days:+segVal('dy'),maxUses:+segVal('mx'),note:$('#nt').value});b.disabled=false;
+ $('#mk').onclick=async()=>{const apps=pickApps();if(!apps)return;const b=$('#mk');b.disabled=true;
+  const r=await call('createInvite',{type:segVal('ty'),apps,days:+segVal('dy'),maxUses:+segVal('mx'),note:$('#nt').value});b.disabled=false;
   if(!r.ok)return toast(r.msg);$('#out').innerHTML=`<div class="code">${esc(r.code)}</div><div class="mut" style="text-align:center">ส่งลิงก์นี้ให้ผู้ทดสอบ เปิดแล้วใส่โค้ดให้อัตโนมัติ</div><div style="font-size:13px;word-break:break-all;text-align:center">${esc(link(r.code))}</div><button class="btn" id="cp"><i class="ti ti-copy"></i> คัดลอกลิงก์</button>`;$('#cp').onclick=()=>share(r.code);
   const keep=$('#np').innerHTML;await load();$('#np').innerHTML=keep;$('#cp').onclick=()=>share(r.code);segBind($('#np'));$('#mk').onclick=null;$('#mk').style.display='none'}}
-function userPanel(u){return `<div class="pnl" id="up"><div class="mut">ประเภทบัญชี</div>${seg('uty',TYPES,u.type)}<div class="mut">ภาษาที่ใช้ได้</div>${seg('lg',LGS,(u.apps.english&&u.apps.english.langs)||[])}
+function userPanel(u){return `<div class="pnl" id="up"><div class="mut">ประเภทบัญชี</div>${seg('uty',TYPES,u.type)}<div class="mut">โปรแกรมที่ใช้ได้</div>${seg('ap',APS,Object.keys(u.apps||{}))}<div class="mut">ภาษาของ English Step</div>${seg('lg',LGS,(u.apps.english&&u.apps.english.langs)||[])}
  <div class="mut">หมดอายุ: <b>${dt(u.expires)}</b> · สมัครด้วยโค้ด ${esc(u.invite||'-')} · สมัครเมื่อ ${dt(u.created)} · เครื่องที่ใช้อยู่ ${u.devices||0} · อีเมล ${esc(u.email||'-')}</div>
  <div class="seg"><button data-add="30">+30 วัน</button><button data-add="90">+90 วัน</button><button data-add="365">+1 ปี</button><button data-noexp>ไม่จำกัด</button></div>
- <button class="btn" id="sv"><i class="ti ti-check"></i> บันทึกประเภท/ภาษา</button>
+ <button class="btn" id="sv"><i class="ti ti-check"></i> บันทึกประเภท/โปรแกรม/ภาษา</button>
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" id="st">${u.status==='active'?'ปิดบัญชีชั่วคราว':'เปิดบัญชีอีกครั้ง'}</button><button class="btn ghost" id="pw">ตั้งรหัสผ่านใหม่</button></div><button class="btn ghost" id="kk"><i class="ti ti-plug-x"></i> ให้ออกจากระบบทุกเครื่อง</button></div>`}
 function bindUser(u){const p=$('#up');segBind(p);const save=async set=>{const r=await call('setUser',{username:u.username,set});if(r.ok){toast('บันทึกแล้ว');await load()}else toast(r.msg)};
- $('#sv').onclick=()=>{const lg=segVal('lg',true);if(!lg.length)return toast('เลือกอย่างน้อย 1 ภาษา');save({type:segVal('uty'),apps:{english:{langs:lg}}})};
+ $('#sv').onclick=()=>{const apps=pickApps();if(!apps)return;save({type:segVal('uty'),apps})};
  p.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>save({addDays:+b.dataset.add}));p.querySelector('[data-noexp]').onclick=()=>save({expires:''});
  $('#st').onclick=()=>save({status:u.status==='active'?'disabled':'active'});
  $('#pw').onclick=async()=>{const pw=prompt('รหัสผ่านใหม่ของ '+u.name+' (อย่างน้อย 8 ตัว)');if(!pw)return;if(pw.length<8)return toast('อย่างน้อย 8 ตัว');const r=await call('resetPass',{username:u.username,pw:await A.derive(u.username,pw)});toast(r.ok?'ตั้งรหัสใหม่แล้ว':r.msg)};
