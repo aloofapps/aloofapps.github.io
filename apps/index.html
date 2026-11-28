@@ -108,7 +108,7 @@ function register(code,iv){let av='rocket';const t=A.TYPE[iv.type]||A.TYPE.teste
  <div>${langChips(iv.apps)}</div>
  ${field('mood-smile','n','ชื่อเล่นที่อยากให้แสดง')}${field('at','u','อีเมล หรือ ชื่อผู้ใช้ (ภาษาอังกฤษ)','text','username')}${field('mail','e','อีเมล (ไว้กู้รหัสผ่าน · ไม่บังคับ)','email','email')}${field('lock','p','ตั้งรหัสผ่าน (อย่างน้อย 8 ตัว)','password','new-password')}
  <div><div style="font-size:14px;color:#6B6890;margin-bottom:6px">เลือกรูปตัวแทน</div><div class="avs">${Object.keys(A.AV).map(k=>`<button class="av ${k===av?'on':''}" data-a="${k}" aria-label="${k}">${A.avatar(k,42)}</button>`).join('')}</div></div>
- <div id="ts"></div><button class="btn g" id="go">เริ่มเลย</button><div class="msg" id="m"></div><button class="link" id="bk">เปลี่ยนโค้ด</button>`,()=>{eyes();
+ <div id="ts"></div><button class="btn g" id="go">เริ่มเลย</button><div class="sub" style="text-align:center;font-size:12px;margin-top:0">การสร้างบัญชีถือว่ายอมรับ <a href="/terms.html" style="color:#534AB7">เงื่อนไขการใช้งาน</a> และ <a href="/privacy.html" style="color:#534AB7">นโยบายความเป็นส่วนตัว</a></div><div class="msg" id="m"></div><button class="link" id="bk">เปลี่ยนโค้ด</button>`,()=>{eyes();
   document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{av=b.dataset.a;document.querySelectorAll('[data-a]').forEach(x=>x.classList.toggle('on',x===b))});
   $('#bk').onclick=()=>invite();setTimeout(()=>{const x=$('#n');if(x)x.focus()},300);
   $('#go').onclick=async()=>{const n=$('#n').value.trim(),u=$('#u').value.trim(),p=$('#p').value,m=$('#m');m.className='msg err';

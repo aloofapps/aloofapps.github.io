@@ -1,10 +1,162 @@
 <!DOCTYPE html>
-<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#534AB7">
-<title>Aloof Apps</title>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#534AB7">
+<title>Aloof Apps — แอปเรียนภาษาและเครื่องมือสำหรับครอบครัว</title>
+<meta name="description" content="English Step ฝึกภาษาอังกฤษ จีน ญี่ปุ่น ครบทั้งฟัง พูด อ่าน คำศัพท์ และเกม — จาก Aloof Apps">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
-<style>body{margin:0;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;background:#534AB7;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
-.c{padding:32px 24px;max-width:420px}h1{font-size:34px;margin:0 0 6px}p{opacity:.85;margin:0 0 28px}
-a{display:inline-block;background:#fff;color:#534AB7;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:18px;font-size:17px}</style></head>
-<body><div class="c"><h1>Aloof Apps</h1><p>แอปเรียนรู้และเครื่องมือสำหรับครอบครัว · กำลังเปิดตัวเร็วๆ นี้</p><a href="/apps/">เข้าสู่ระบบ / สมัครด้วยโค้ดเชิญ</a></div></body></html>
+<link rel="stylesheet" href="apps/icons.css?v=20261128c">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;color:#1d1b33;background:#fff;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid #EEEDFE}
+nav .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:19px;text-decoration:none;color:#3C3489}
+.logo i{width:34px;height:34px;border-radius:11px;background:#534AB7;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+nav .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:16px;padding:12px 20px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.b1{background:#534AB7;color:#fff}.b2{background:#fff;color:#534AB7;border:2px solid #CECBF6}.b3{background:#EF9F27;color:#fff}
+.hero{background:#534AB7;color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:56px;padding-bottom:70px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:0 0 14px}
+.hero p{font-size:18px;opacity:.9;margin:0 0 24px}
+.hero .b2{border-color:transparent}
+.blob{position:absolute;border-radius:50%;background:#fff;opacity:.08}
+.stage{position:relative;height:340px}
+.card3{position:absolute;background:#fff;color:#1d1b33;border-radius:22px;padding:14px 16px;box-shadow:0 14px 40px rgba(20,14,70,.25);animation:fl 4s ease-in-out infinite}
+@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.flame{animation:fl 2.6s ease-in-out infinite}
+.chip{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px}
+section{padding:64px 0}
+h2{font-size:clamp(24px,3.6vw,34px);margin:0 0 8px;text-align:center}
+.sub{text-align:center;color:#6B6890;margin:0 auto 34px;max-width:620px}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.app{border-radius:26px;padding:26px;position:relative;overflow:hidden}
+.app h3{font-size:26px;margin:10px 0 4px}
+.app ul{padding:0;margin:14px 0 20px;list-style:none}
+.app li{display:flex;gap:10px;align-items:flex-start;margin:7px 0}
+.app li .ti{flex:none;margin-top:4px}
+.ico{width:58px;height:58px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:30px}
+.feat{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.f{border:2px solid #EEEDFE;border-radius:22px;padding:20px}
+.f .ti{font-size:28px}.f b{display:block;font-size:17px;margin:8px 0 2px}.f span{color:#6B6890;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.st{border-radius:20px;padding:16px;text-align:center}.st b{display:block;font-size:30px;line-height:1.1}.st span{font-size:13px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.step{background:#F4F3FF;border-radius:22px;padding:22px;position:relative}
+.step:before{counter-increment:s;content:counter(s);position:absolute;top:-14px;left:20px;width:34px;height:34px;border-radius:50%;background:#EF9F27;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center}
+.sec{background:#1d1b33;color:#fff;border-radius:28px;padding:34px;display:grid;grid-template-columns:1fr 1fr;gap:12px 26px}
+.sec div{display:flex;gap:10px;align-items:flex-start}.sec .ti{color:#5DCAA5;font-size:22px;flex:none;margin-top:2px}
+.cta{background:#FAEEDA;border-radius:30px;padding:40px 24px;text-align:center}
+footer{padding:30px 0 46px;color:#6B6890;font-size:14px;text-align:center}
+footer a{margin:0 8px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:34px}.stage{height:300px}.apps,.feat,.steps,.sec{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}nav .hide{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="logo" href="/"><i class="ti ti-sparkles"></i>Aloof Apps</a><span class="sp"></span>
+ <a class="hide" href="#apps" style="text-decoration:none;font-weight:600;margin-right:6px">แอปของเรา</a>
+ <a class="btn b1" href="/apps/" style="padding:9px 16px;font-size:15px">เข้าสู่ระบบ</a>
+</div></nav>
+
+<header class="hero">
+ <span class="blob" style="width:420px;height:420px;right:-140px;top:-160px"></span><span class="blob" style="width:180px;height:180px;left:-60px;bottom:-70px"></span>
+ <div class="wrap">
+  <div>
+   <span class="chip" style="background:#EF9F27;color:#fff">ใหม่ · เปิดให้ทดลองใช้แล้ว</span>
+   <h1>เรียนภาษาแบบสนุก<br>พูดได้จริง ทั้งครอบครัว</h1>
+   <p>English Step สอนอังกฤษ จีน ญี่ปุ่น ตั้งแต่ออกเสียงตัวแรกจนพูดคุยได้ มีภาพปากขยับ เกม 12 แบบ และพจนานุกรมในแอปเดียว</p>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b2" href="/apps/"><i class="ti ti-ticket"></i>มีโค้ดเชิญ? เริ่มเลย</a><a class="btn b3" href="#english"><i class="ti ti-player-play"></i>ดูว่ามีอะไรบ้าง</a></div>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <div class="card3" style="left:4%;top:16px;width:210px"><span class="chip" style="background:#E6F1FB;color:#0C447C">English</span><div style="font-size:26px;font-weight:700;margin-top:6px">daughter</div><div style="color:#993C1D">ดอ-เดอร์</div><div>ลูกสาว</div></div>
+   <div class="card3" style="right:2%;top:70px;width:170px;animation-delay:.8s"><span class="chip" style="background:#FCEBEB;color:#791F1F">中文</span><div style="font-size:30px;font-weight:700;margin-top:4px">你好</div><div style="color:#993C1D">หนี-เห่า · สวัสดี</div></div>
+   <div class="card3" style="left:16%;bottom:24px;width:190px;animation-delay:1.6s"><span class="chip" style="background:#FBEAF0;color:#72243E">日本語</span><div style="font-size:28px;font-weight:700;margin-top:4px">ありがとう</div><div style="color:#993C1D">อา-ริ-กา-โต</div></div>
+   <svg class="flame" style="position:absolute;right:16%;bottom:10px" width="86" height="104" viewBox="0 0 86 104"><path d="M43 4C52 26 78 38 78 66a35 35 0 0 1-70 0c0-18 10-28 18-38 2 10 6 16 12 18C36 30 36 16 43 4z" fill="#EF9F27"/><path d="M43 46c6 10 18 16 18 30a18 18 0 0 1-36 0c0-10 8-16 10-24 3 5 6 7 8 8z" fill="#FAC775"/><circle cx="34" cy="70" r="4" fill="#412402"/><circle cx="52" cy="70" r="4" fill="#412402"/><path d="M36 80q7 7 14 0" stroke="#412402" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+  </div>
+ </div>
+</header>
+
+<section id="apps"><div class="wrap">
+ <h2>แอปของเรา</h2><p class="sub">บัญชีเดียวใช้ได้ทุกแอป ปลอดภัย ข้อมูลของคุณเป็นของคุณ</p>
+ <div class="apps">
+  <div class="app" id="english" style="background:#FAEEDA">
+   <div class="ico" style="background:#EF9F27"><i class="ti ti-language"></i></div>
+   <h3>English Step</h3><span class="chip" style="background:#fff;color:#633806">เปิดทดลองใช้ด้วยโค้ดเชิญ</span>
+   <ul>
+    <li><i class="ti ti-check" style="color:#854F0B"></i>3 ภาษา อังกฤษ · จีน · ญี่ปุ่น เรียนเป็นขั้นจากศูนย์</li>
+    <li><i class="ti ti-check" style="color:#854F0B"></i>ห้องออกเสียงพร้อมภาพปากขยับ และตรวจการพูดด้วยไมค์</li>
+    <li><i class="ti ti-check" style="color:#854F0B"></i>คำศัพท์กว่า 11,000 คำ มีคำอ่านภาษาไทยทุกคำ</li>
+    <li><i class="ti ti-check" style="color:#854F0B"></i>เกม 12 แบบ ด่านตะลุย บอส และดวลกับมาสคอต</li>
+    <li><i class="ti ti-check" style="color:#854F0B"></i>พจนานุกรมในตัวกว่า 240,000 รายการ</li>
+   </ul>
+   <a class="btn b1" href="/apps/"><i class="ti ti-arrow-right"></i>เข้าใช้งาน</a>
+  </div>
+  <div class="app" style="background:#EEEDFE">
+   <div class="ico" style="background:#7F77DD"><i class="ti ti-shield-check"></i></div>
+   <h3>KidGuard</h3><span class="chip" style="background:#fff;color:#3C3489">เร็วๆ นี้</span>
+   <ul>
+    <li><i class="ti ti-check" style="color:#534AB7"></i>ตั้งเวลาใช้มือถือของลูกต่อวัน</li>
+    <li><i class="ti ti-check" style="color:#534AB7"></i>บล็อกแอปที่ไม่เหมาะสม</li>
+    <li><i class="ti ti-check" style="color:#534AB7"></i>ลูกขอเวลาเพิ่ม พ่อแม่อนุมัติจากมือถือ</li>
+    <li><i class="ti ti-check" style="color:#534AB7"></i>รายงานการใช้งานรายวัน</li>
+   </ul>
+   <span class="btn b2" style="cursor:default"><i class="ti ti-clock"></i>กำลังเตรียมเปิดตัว</span>
+  </div>
+ </div>
+</div></section>
+
+<section style="background:#F9F8FF"><div class="wrap">
+ <h2>ทำไมเรียนกับ English Step แล้วพูดได้</h2><p class="sub">ออกแบบให้คนไทยที่ไม่เคยพูดได้เลย ค่อยๆ ไปถึงพูดคุยได้จริง</p>
+ <div class="feat">
+  <div class="f"><i class="ti ti-microphone" style="color:#D4537E"></i><b>ออกเสียงให้ถูกตั้งแต่แรก</b><span>เห็นรูปปาก ฟังเทียบคู่เสียงที่คนไทยมักสับสน แล้วพูดให้ระบบตรวจ</span></div>
+  <div class="f"><i class="ti ti-brain" style="color:#534AB7"></i><b>จำศัพท์ด้วยการทบทวนตามรอบ</b><span>ระบบเตือนให้ทบทวนคำที่ใกล้ลืม วันละไม่กี่นาทีแต่จำได้นาน</span></div>
+  <div class="f"><i class="ti ti-message-circle" style="color:#1D9E75"></i><b>ฝึกบทสนทนาสถานการณ์จริง</b><span>แนะนำตัว โรงเรียน ซื้อของ หาหมอ ถามทาง สนามบิน แล้วพูดตาม</span></div>
+  <div class="f"><i class="ti ti-device-gamepad-2" style="color:#EF9F27"></i><b>เกมเยอะ เล่นแล้วติด</b><span>ตะลุยด่านหลายร้อยด่าน บิงโก ฝนคำศัพท์ และตารางแต้มประจำสัปดาห์</span></div>
+  <div class="f"><i class="ti ti-search" style="color:#378ADD"></i><b>พจนานุกรมในตัว</b><span>ค้นได้ทั้งภาษาไทย คำศัพท์ หรือคำอ่าน แตะแล้วได้ยินเสียงทันที</span></div>
+  <div class="f"><i class="ti ti-trophy" style="color:#BA7517"></i><b>เห็นพัฒนาการทุกวัน</b><span>เลเวล ภารกิจประจำวัน หีบสมบัติ และสถิติการเรียนของตัวเอง</span></div>
+ </div>
+ <div class="stats">
+  <div class="st" style="background:#EEEDFE;color:#26215C"><b>3</b><span>ภาษา</span></div>
+  <div class="st" style="background:#E1F5EE;color:#04342C"><b>11,000+</b><span>คำศัพท์ในบทเรียน</span></div>
+  <div class="st" style="background:#FAEEDA;color:#412402"><b>12</b><span>เกมฝึก</span></div>
+  <div class="st" style="background:#FBEAF0;color:#4B1528"><b>45</b><span>บทสนทนา</span></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <h2>เริ่มใช้ง่าย 3 ขั้น</h2><p class="sub">ช่วงเปิดทดลอง รับสมัครด้วยโค้ดเชิญเท่านั้น</p>
+ <div class="steps">
+  <div class="step"><b>รับโค้ดเชิญ</b><br><span style="color:#6B6890">ได้ลิงก์หรือโค้ดจากเรา เช่น TEST-XXXXXX</span></div>
+  <div class="step"><b>สร้างบัญชี</b><br><span style="color:#6B6890">ตั้งชื่อ รหัสผ่าน และเลือกรูปตัวแทน ใช้เวลาไม่ถึง 1 นาที</span></div>
+  <div class="step"><b>เริ่มเรียนได้ทันที</b><br><span style="color:#6B6890">ใช้บนมือถือ แท็บเล็ต หรือคอม ผลเรียนซิงก์ทุกเครื่อง</span></div>
+ </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+ <div class="sec">
+  <div style="grid-column:1/-1;display:block"><h2 style="text-align:left;color:#fff;font-size:26px">ปลอดภัยตั้งแต่ออกแบบ</h2></div>
+  <div><i class="ti ti-lock"></i><span>รหัสผ่านถูกเข้ารหัสในเครื่องก่อนส่ง และเข้ารหัสซ้ำอีกชั้นที่ระบบ</span></div>
+  <div><i class="ti ti-shield-lock"></i><span>เนื้อหาบทเรียนเข้ารหัส เปิดได้เฉพาะสมาชิก</span></div>
+  <div><i class="ti ti-devices"></i><span>1 บัญชีใช้ได้สูงสุด 2 เครื่อง และสั่งออกจากระบบทุกเครื่องได้เอง</span></div>
+  <div><i class="ti ti-database"></i><span>เก็บข้อมูลเท่าที่จำเป็น ไม่ขายข้อมูล ไม่มีโฆษณา</span></div>
+ </div>
+</div></section>
+
+<section style="padding-top:10px"><div class="wrap">
+ <div class="cta"><h2 style="margin-bottom:6px">มีโค้ดเชิญแล้ว?</h2><p class="sub" style="margin-bottom:20px">สร้างบัญชีและเริ่มเรียนได้ในไม่ถึงนาที</p><a class="btn b1" href="/apps/"><i class="ti ti-ticket"></i>ใช้โค้ดเชิญ</a></div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Aloof Apps<br><a href="/privacy.html">นโยบายความเป็นส่วนตัว</a>·<a href="/terms.html">เงื่อนไขการใช้งาน</a>·<a href="/apps/">เข้าสู่ระบบ</a></div></footer>
+</body>
+</html>

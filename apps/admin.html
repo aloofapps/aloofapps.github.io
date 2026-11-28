@@ -73,7 +73,8 @@ function setup(){return new Promise(done=>{gate(`<b style="font-size:18px"><i cl
     <div class="mut">ถ้าสแกนไม่ได้ ใส่รหัสนี้เอง: <b style="letter-spacing:1px;word-break:break-all">${esc(r.secret)}</b></div>${fld('ac','ใส่รหัส 6 หลักที่แอปแสดง','text','one-time-code')}<button class="btn" id="go">ยืนยันและเปิดใช้</button>`,()=>{
     $('#go').onclick=async()=>{const c=$('#ac').value.trim();if(!/^\d{6}$/.test(c))return gmsg('ใส่รหัส 6 หลัก',1);const x=await A.api('adminConfirm',{code:c});if(!x.ok)return gmsg(x.msg,1);TOK=x.token;sessionStorage.setItem(KEY,TOK);done()}})}})})}
 async function load(){$('#upd').textContent='กำลังโหลด…';const r=await call('adminData');if(!r.ok){B.innerHTML=`<div class="pnl">${esc(r.msg)}</div>`;return}DATA=r;$('#upd').textContent='อัปเดต '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});render()}
-function render(){const s=DATA.stat;
+function render(){const td=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Bangkok'});const act=DATA.users.filter(u=>u.status==='active'&&!u.expired);
+ const s={tester:0,trial:0,paid:0,activeToday:act.filter(u=>(u.lastApp||'').indexOf(td)>=0||(u.lastLogin&&new Date(u.lastLogin).toLocaleDateString('sv-SE',{timeZone:'Asia/Bangkok'})===td)).length};act.forEach(u=>s[u.type]=(s[u.type]||0)+1);
  B.innerHTML=`<div class="st">
   <div style="background:#EEEDFE"><small style="color:#534AB7">ผู้ทดสอบ</small><b style="color:#26215C">${s.tester||0}</b></div>
   <div style="background:#E1F5EE"><small style="color:#0F6E56">ใช้งานวันนี้</small><b style="color:#04342C">${s.activeToday||0}</b></div>
