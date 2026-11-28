@@ -72,7 +72,7 @@ h2{margin:0;font-size:22px}
 const A=AloofApps,$=s=>document.querySelector(s),v=$('#v');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P=new URLSearchParams(location.search),NEXT=(P.get('next')||'').startsWith('/')?P.get('next'):'';
-const LN={en:['English','#E6F1FB','#0C447C'],zh:['中文','#FCEBEB','#791F1F'],ja:['日本語','#FBEAF0','#72243E']};
+const LN={en:['English','#E6F1FB','#0C447C'],zh:['中文','#FCEBEB','#791F1F'],ja:['日本語','#FBEAF0','#72243E'],fr:['Français','#EEEDFE','#3C3489']};
 function hero(t,s){$('#hT').innerHTML=t;$('#hS').textContent=s}
 function show(html,bind){v.style.animation='none';void v.offsetWidth;v.style.animation='';v.innerHTML=html;if(bind)bind();window.scrollTo(0,0)}
 function confetti(){const c=['#EF9F27','#1D9E75','#D4537E','#378ADD','#7F77DD','#F0997B'];for(let i=0;i<70;i++){const d=document.createElement('i');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3800)}}

@@ -53,7 +53,7 @@ input,select{font:inherit;font-size:16px;border:2px solid #E6E4F5;border-radius:
 <script>
 const A=AloofApps,$=s=>document.querySelector(s),B=$('#b');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LN={en:'English',zh:'中文',ja:'日本語'},LC={en:['#E6F1FB','#0C447C'],zh:['#FCEBEB','#791F1F'],ja:['#FBEAF0','#72243E']};
+const LN={en:'English',zh:'中文',ja:'日本語',fr:'Français'},LC={en:['#E6F1FB','#0C447C'],zh:['#FCEBEB','#791F1F'],ja:['#FBEAF0','#72243E'],fr:['#EEEDFE','#3C3489']};
 const KEY='aloof_admin';let TOK=null,DATA=null,TAB='users',OPEN=null;
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
 const ago=iso=>{if(!iso)return 'ยังไม่เคยใช้';const m=Math.round((Date.now()-new Date(iso))/6e4);return m<1?'เมื่อสักครู่':m<60?m+' นาทีที่แล้ว':m<1440?Math.round(m/60)+' ชม.ที่แล้ว':Math.round(m/1440)+' วันที่แล้ว'};
@@ -105,11 +105,11 @@ function share(c){const t=link(c);(navigator.clipboard?navigator.clipboard.write
 function seg(name,opts,cur){return `<div class="seg" data-seg="${name}">${opts.map(o=>`<button type="button" data-v="${o[0]}" class="${[].concat(cur).includes(o[0])?'on':''}">${o[1]}</button>`).join('')}</div>`}
 function segVal(name,multi){const on=[...document.querySelectorAll(`[data-seg="${name}"] .on`)].map(b=>b.dataset.v);return multi?on:on[0]}
 function segBind(root){root.querySelectorAll('[data-seg]').forEach(s=>{const multi=s.dataset.seg==='lg';s.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(multi)b.classList.toggle('on');else s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})})}
-const TYPES=[['tester','ผู้ทดสอบ'],['trial','ทดลองใช้'],['paid','สมาชิก'],['staff','ทีมงาน']],LGS=[['en','English'],['zh','中文'],['ja','日本語']];
+const TYPES=[['tester','ผู้ทดสอบ'],['trial','ทดลองใช้'],['paid','สมาชิก'],['staff','ทีมงาน']],LGS=[['en','English'],['zh','中文'],['ja','日本語'],['fr','Français']];
 function newInvite(){const p=$('#np');if(p.innerHTML){p.innerHTML='';return}
  p.innerHTML=`<div class="pnl"><b>ออกโค้ดเชิญใหม่ · English Step</b>
  <div class="mut">ประเภทบัญชี</div>${seg('ty',TYPES,'tester')}
- <div class="mut">ภาษาที่ใช้ได้</div>${seg('lg',LGS,['en','zh','ja'])}
+ <div class="mut">ภาษาที่ใช้ได้</div>${seg('lg',LGS,['en','zh','ja','fr'])}
  <div class="mut">อายุบัญชี</div>${seg('dy',[['30','30 วัน'],['90','90 วัน'],['365','1 ปี'],['0','ไม่จำกัด']],'90')}
  <div class="mut">ใช้สมัครได้กี่คน</div>${seg('mx',[['1','1 คน'],['5','5 คน'],['20','20 คน'],['0','ไม่จำกัด']],'1')}
  <input id="nt" placeholder="บันทึกช่วยจำ เช่น ลูกสาว (ไม่บังคับ)" maxlength="50">
