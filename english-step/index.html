@@ -12,8 +12,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 
 <meta charset="utf-8">
-<link rel="stylesheet" href="/apps/icons.css?v=202611291224">
-<script src="sale.js?v=202611291224"></script><script src="/apps/aloof.js?v=20261129ts"></script>
+<link rel="stylesheet" href="/apps/icons.css?v=202611292220">
+<script src="sale.js?v=202611292220"></script><script src="/apps/aloof.js?v=202611292220"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="fit.js?v=1"></script>
 <title>English Step · Level 0</title>
@@ -96,7 +96,7 @@ window.ES_ADD=(lv,cat,txt)=>txt.split('\n').map(x=>x.trim()).filter(Boolean).for
  if(!CJK){if(f.length>=5)addE({lv,cat,w:f[0],th:f[1],rd:f[2],ex:f[3],exth:f[4],srd:'',note:f[5]||''});return}
  if(f.length<6)return;const FR=LP.code==='fr';addE({lv,cat,w:f[0],py:FR?undefined:f[1],kana:LP.kana?f[1]:undefined,th:f[2],ex:f[3],expy:FR?undefined:f[4],exth:f[5],note:f[6]||'',rd:LP.read(f[1],f[0]),srd:LP.readSentence(f[4],f[3])})});
 const LV_FILES=[0,1,2,3,4],lvLoaded={};let allLoaded=null;
-function loadLevel(lv){if(window.ES_SALE)return lvLoaded[lv]||(lvLoaded[lv]=ES_SALE.load(LP.lvFile(lv)).catch(()=>{lvLoaded[lv]=null}));return lvLoaded[lv]||(lvLoaded[lv]=new Promise(res=>{const s=document.createElement('script');s.src=LP.lvFile(lv)+'?v=20261127d';s.onload=res;s.onerror=()=>{lvLoaded[lv]=null;res()};document.head.append(s)}))}
+function loadLevel(lv){const X=window.ES_SALE||window.ES_ENC;if(X)return lvLoaded[lv]||(lvLoaded[lv]=X.load(LP.lvFile(lv)).catch(()=>{lvLoaded[lv]=null}));return lvLoaded[lv]||(lvLoaded[lv]=new Promise(res=>{const s=document.createElement('script');s.src=LP.lvFile(lv)+'?v=20261127d';s.onload=res;s.onerror=()=>{lvLoaded[lv]=null;res()};document.head.append(s)}))}
 function loadAll(){return allLoaded||(allLoaded=LV_FILES.reduce((p,lv)=>p.then(()=>loadLevel(lv)),Promise.resolve()))}
 const inLv=lv=>ALL.filter(e=>e.lv===lv);
 const autoRead=ex=>String(ex||'').replace(/[A-Za-z][A-Za-z']*/g,m=>{const k=m.toLowerCase();const r=RDALL[k]||RDALL[k.replace(/'s$|s$|es$|ed$|ing$/,'')];return r?r:m});
@@ -204,7 +204,7 @@ function home(){const s=stats(0),sa=stats();const n0=Math.max(inLv(0).length,1);
  ${FX.heroHTML()}
  ${FX.questsHTML()}
  <h2 style="margin-top:4px">เกมภาษา</h2>${FX.gamesHTML()}
- ${window.grammarCardHTML?grammarCardHTML():''}${window.trCardHTML?trCardHTML():''}
+ ${window.grammarCardHTML?grammarCardHTML():''}${window.trCardHTML?trCardHTML():''}${window.ES_SALE?`<a href="/apps/world.html" style="display:flex;align-items:center;gap:12px;text-decoration:none;background:#14112B;border:2px solid #F2C14E;border-radius:20px;padding:14px 16px;color:#F4F1FF"><span style="width:46px;height:46px;border-radius:14px;background:#F2C14E;display:flex;align-items:center;justify-content:center;flex:none"><svg width="26" height="26" viewBox="0 0 24 24" fill="#2A1F05" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg></span><span style="flex:1"><b style="font-size:17px">Aloof World</b><br><span style="font-size:13px;color:#BDB6E8">เอา XP ที่เรียนได้ไปแต่งตัว แต่งบ้าน ท้าดวลเพื่อน</span></span><span style="color:#F2C14E;font-size:22px">›</span></a>`:''}
  <h2 style="margin-top:4px">Level 0 · ${esc(L0.name)}</h2>
  <div class="hero"><div style="font-size:14px">ความคืบหน้า Level 0</div><div class="big">${pct}%</div><div class="bar" style="background:rgba(255,255,255,.3)"><i style="width:${pct}%;background:#fff"></i></div>
  <div style="font-size:14px">ผ่านเกณฑ์ Level 0: ออกเสียงได้ ≥70% ครบ ${SOUNDS.length} บท และจำศัพท์ได้ครบ ${n0} คำ</div></div>

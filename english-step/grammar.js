@@ -5,7 +5,7 @@ const gLoaded={};
 function gFile(){return (LANG==='en'?'vocab':LANG)+'/grammar.js'}
 function loadG(){window.GRAMMAR=window.GRAMMAR||{};if(GRAMMAR[LANG])return Promise.resolve();
  if(gLoaded[LANG])return gLoaded[LANG];
- if(window.ES_SALE)return gLoaded[LANG]=ES_SALE.load(gFile()).catch(()=>{gLoaded[LANG]=null});
+ if(window.ES_SALE||window.ES_ENC)return gLoaded[LANG]=(window.ES_SALE||window.ES_ENC).load(gFile()).catch(()=>{gLoaded[LANG]=null});
  return gLoaded[LANG]=new Promise(res=>{const s=document.createElement('script');s.src=gFile()+'?v=20261128a';s.onload=res;s.onerror=()=>{gLoaded[LANG]=null;res()};document.head.appendChild(s)})}
 const prog=()=>{const p=P();return p.gram||(p.gram={})};
 const lvName=lv=>{const L=(LP.levels||[]).find(x=>x.lv===lv);return 'Level '+lv+(L?' · '+L.name:'')};
