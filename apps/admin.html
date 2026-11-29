@@ -33,7 +33,10 @@ body{margin:0;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;background:#
 .btn:active{transform:scale(.97)}.btn:disabled{opacity:.6}
 .ghost{background:#fff;color:#444441;border:2px solid #D3D1C7}
 .mut{color:#6B6890;font-size:13px}
-.pnl{border:2px solid #CECBF6;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FBFAFF;animation:pop .3s ease-out}
+.pnl{border:2px solid #CECBF6;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:10px;background:#FBFAFF}
+button,a,.row{touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+.seg button:active,.row:active{background:#EEEDFE}
+html{overflow-anchor:none}
 @keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
 .seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{border:2px solid #E6E4F5;background:#fff;border-radius:12px;padding:7px 12px;font:inherit;font-size:14px;cursor:pointer}
 .seg button.on{border-color:#534AB7;background:#EEEDFE;color:#3C3489;font-weight:600}
@@ -79,7 +82,8 @@ function setup(){return new Promise(done=>{gate(`<b style="font-size:18px"><i cl
    gate(`<b style="font-size:18px">สแกนด้วย Google Authenticator</b><div class="mut">เปิดแอป Google Authenticator → กด + → สแกนคิวอาร์โค้ด</div><div style="background:#fff;padding:10px;border-radius:12px;align-self:center">${q.createSvgTag({cellSize:5,margin:2})}</div>
     <div class="mut">ถ้าสแกนไม่ได้ ใส่รหัสนี้เอง: <b style="letter-spacing:1px;word-break:break-all">${esc(r.secret)}</b></div>${fld('ac','ใส่รหัส 6 หลักที่แอปแสดง','text','one-time-code')}<button class="btn" id="go">ยืนยันและเปิดใช้</button>`,()=>{
     $('#go').onclick=async()=>{const c=$('#ac').value.trim();if(!/^\d{6}$/.test(c))return gmsg('ใส่รหัส 6 หลัก',1);const x=await A.api('adminConfirm',{code:c});if(!x.ok)return gmsg(x.msg,1);TOK=x.token;sessionStorage.setItem(KEY,TOK);done()}})}})})}
-async function load(){$('#upd').textContent='กำลังโหลด…';const r=await call('adminData');if(!r.ok){B.innerHTML=`<div class="pnl">${esc(r.msg)}</div>`;return}DATA=r;try{const s=await call('salesSummary');SALES=s&&s.ok?s:null}catch(e){SALES=null}$('#upd').textContent='อัปเดต '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});render()}
+let SALES_OFF=false;
+async function load(){$('#upd').textContent='กำลังโหลด…';const y=window.scrollY;const sp=SALES_OFF?null:call('salesSummary').catch(()=>null);const r=await call('adminData');if(!r.ok){B.innerHTML=`<div class="pnl">${esc(r.msg)}</div>`;return}DATA=r;try{const s=await sp;SALES=s&&s.ok?s:null;if(!SALES)SALES_OFF=true}catch(e){SALES=null;SALES_OFF=true}$('#upd').textContent='อัปเดต '+new Date().toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'});render();requestAnimationFrame(()=>window.scrollTo(0,y))}
 function render(){const td=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Bangkok'});const act=DATA.users.filter(u=>u.status==='active'&&!u.expired);
  const s={tester:0,trial:0,paid:0,activeToday:act.filter(u=>(u.lastApp||'').indexOf(td)>=0||(u.lastLogin&&new Date(u.lastLogin).toLocaleDateString('sv-SE',{timeZone:'Asia/Bangkok'})===td)).length};act.forEach(u=>s[u.type]=(s[u.type]||0)+1);
  B.innerHTML=`<div class="st">
