@@ -10,8 +10,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Math Quest คณิตผจญภัย</title>
-<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="/apps/aloof.js?v=20261129ts"></script>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Itim&display=swap" rel="stylesheet">
+<script src="/apps/aloof.js?v=1c179533"></script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#E9ECF8}
@@ -109,12 +109,52 @@ input.txt,select.txt{height:48px;border-radius:12px;border:2px solid #DEE2E6;pad
 @keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .shake{animation:shake .3s}
 @media (min-width:700px){#app{box-shadow:0 0 0 1px #DEE2E6;border-radius:0}}
+/* หลายวิธีคิด */
+.mcard{display:flex;flex-direction:column;gap:10px}
+.mtabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.mtab{flex:none;min-height:40px;padding:6px 10px;border-radius:999px;border:2px solid #DEE2E6;background:#fff;font-size:13px;font-weight:600}
+.mtab.on{background:var(--mc);border-color:var(--mc);color:#fff}
+.mcard .steps li::before,.steps[style*="--mc"] li::before{background:var(--mc,#4338CA)}
+.bubble{display:flex;gap:10px;align-items:center;background:#EBFBEE;border-radius:14px;padding:8px 12px}
+.bubble svg{flex:none}.bubble p{font-size:14px;line-height:1.5}
+.trap{background:#FFF0F0;border:2px dashed #FFA8A8;border-radius:14px;padding:8px 12px}
+.trap b{color:#C92A2A;font-size:13px}
+.hwbtn{height:48px;font-size:15px;color:#4338CA}
+.scbtn{align-self:flex-end;display:inline-flex;align-items:center;gap:6px;border:0;background:#F1F3F5;border-radius:999px;min-height:40px;padding:6px 12px;font-size:14px;font-weight:600;color:#343A60}
+.dotm{width:8px;height:8px;border-radius:50%;background:#E8590C;display:inline-block}
+/* แผ่นเต็มจอ: กระดานลายมือ / กระดาษทด */
+.sheet{position:fixed;inset:0;z-index:15;background:#F4F6FF;overflow-y:auto}
+.bdin{max-width:480px;margin:0 auto;min-height:100%;padding:16px 18px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.paper{background:#FFFDF6 repeating-linear-gradient(transparent 0 39px,#C5D7F2 39px 40px);border:1px solid #EADFC3;box-shadow:0 6px 0 #EADFC3;border-radius:18px;padding:12px 16px 16px 30px;position:relative;font-family:'Itim',cursive;color:#1B2A6B;font-size:21px;line-height:40px;min-height:300px}
+.paper::before{content:'';position:absolute;left:20px;top:0;bottom:0;width:1.5px;background:#F4A6A6}
+.paper .fr{line-height:1.05;font-size:.85em}
+.hw{clip-path:inset(0 100% 0 0);animation:hwin 1s steps(24,end) forwards}
+@keyframes hwin{to{clip-path:inset(0 0 0 0)}}
+.hwq{color:#343A60}.hwn{color:#E8590C}.hwa{color:#C92A2A;border:2.5px solid #E03131;border-radius:50% 45% 55% 40%;padding:0 12px}.hwt{color:#C92A2A;font-size:17px;line-height:1.4;display:inline-block}
+.hw.last{text-decoration:underline wavy #2F9E44 2px;text-underline-offset:8px}
+.hwvis{opacity:0;animation:fadein .6s ease forwards;margin:6px 0;font-family:'Mitr',sans-serif;line-height:1.2}
+@keyframes fadein{to{opacity:1}}
+.bdsvg .d{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);animation:ink calc(var(--sp,1)*.9s) ease forwards}
+.bdsvg .t{opacity:0;animation:fadein calc(var(--sp,1)*.45s) ease forwards}
+@keyframes ink{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.hw,.hwvis,.bdsvg .d,.bdsvg .t{animation:none;clip-path:none;opacity:1;stroke-dashoffset:0}}
+.tools{display:flex;gap:8px;align-items:center}
+.pen,.tool{height:44px;min-width:44px;border-radius:12px;border:2px solid #DEE2E6;background:#fff;font-family:Mitr;font-size:14px;padding:0 10px}
+.pen i{display:block;width:16px;height:16px;border-radius:50%;margin:auto}
+.pen.on,.tool.on{border:3px solid #4338CA}
+.cvwrap{flex:1;min-height:340px;height:55vh;border-radius:18px;border:1px solid #EADFC3;overflow:hidden;background:#FFFDF6}
+.cvwrap canvas{display:block;touch-action:none;cursor:crosshair}
+.scgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.scth{position:relative;border:1px solid #EADFC3;border-radius:10px;padding:0;overflow:hidden;background:#FFFDF6;aspect-ratio:3/4}
+.scth img{width:100%;height:100%;object-fit:cover;display:block}
+.scth span{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.okc{background:#2F9E44}.noc{background:#E03131}
 
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script data-v="b403ffd9">
+<script data-v="1c179533">
 /* Math Quest boot — เข้าสู่ระบบด้วยบัญชี Aloof Apps แล้วถอดรหัสเนื้อหา */
 (function () {
   'use strict';
@@ -123,6 +163,15 @@ input.txt,select.txt{height:48px;border-radius:12px;border:2px solid #DEE2E6;pad
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function screen(title, msg, btns) {
     box.innerHTML = '<div class="scr" style="justify-content:center;align-items:center;text-align:center;min-height:100vh">' + M + '<h1 style="font-size:26px">' + title + '</h1><p class="muted">' + msg + '</p><div style="display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px">' + (btns || '') + '</div></div>';
+  }
+  /* ถอดรหัสเนื้อหา: แบบ z: = บีบอัด deflate ก่อนเข้ารหัส */
+  function unpack(key, enc) {
+    enc = enc.trim();
+    if (enc.slice(0, 2) !== 'z:') return A.decrypt(key, enc);
+    var u = function (b) { var s = atob(b), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i); return a; }, raw = u(enc.slice(2));
+    return crypto.subtle.importKey('raw', u(key), 'AES-GCM', false, ['decrypt']).then(function (k) {
+      return crypto.subtle.decrypt({ name: 'AES-GCM', iv: raw.slice(0, 12) }, k, raw.slice(12));
+    }).then(function (b) { return new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text(); });
   }
   function toLogin() { if (A) location.href = A.loginUrl(HOME); }
   if (!A) { screen('โหลดไม่สำเร็จ', 'ตรวจอินเทอร์เน็ตแล้วลองใหม่', '<button class="btn pri" onclick="location.reload()">ลองใหม่</button>'); return; }
@@ -168,7 +217,7 @@ input.txt,select.txt{height:48px;border-radius:12px;border:2px solid #DEE2E6;pad
     window.MQ_FLUSH = function () { flush(true); };
     document.addEventListener('visibilitychange', function () { if (document.hidden) flush(true); });
     window.addEventListener('pagehide', function () { flush(true); });
-    return A.decrypt(ck.key, enc).then(function (js) {
+    return unpack(ck.key, enc).then(function (js) {
       var url = URL.createObjectURL(new Blob([js], { type: 'text/javascript' })), s = document.createElement('script');
       s.src = url; s.onload = function () { URL.revokeObjectURL(url); if (fresh && data && window.MQ_SYNC) window.MQ_SYNC(data); };
       s.onerror = function () { screen('เปิดเนื้อหาไม่ได้', 'ลองโหลดหน้าใหม่อีกครั้ง', '<button class="btn pri" onclick="location.reload()">ลองใหม่</button>'); };
