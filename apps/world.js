@@ -265,8 +265,8 @@
     o = o || {}; var R = (home.rooms || {})[key] || { theme: 't_basic', items: [] }, out = OUTDOOR[key], t = THEME[R.theme] || THEME.t_basic, part = dayPart(), svg = '';
     if (out) {
       svg += '<rect width="370" height="330" fill="' + skyFill(part) + '"/>' + (part === 'night' ? stars(18) : '<circle cx="320" cy="44" r="18" fill="' + (part === 'day' ? '#FFF3C4' : '#FFD08A') + '"/>');
-      if (key === 'beach') svg += '<path d="M0 120h370v40H0z" fill="#2A8FB8"/><g class="wave"><path d="M0 150q30-8 60 0t60 0t60 0t60 0t60 0t60 0v12H0z" fill="#5FD4F5"/></g>';
-      else svg += '<path d="M0 150q90-40 185-10t185 0v20H0z" fill="#2F6B4F"/><circle cx="40" cy="132" r="18" fill="#1D9E75"/><circle cx="330" cy="128" r="22" fill="#1D9E75"/>';
+      if (key === 'beach') svg += '<path d="M0 120h370v40H0z" fill="#2A8FB8"/><g class="wave"><path d="M0 150q30-8 60 0t60 0t60 0t60 0t60 0t60 0v12H0z" fill="#5FD4F5"/></g><rect y="160" width="370" height="170" fill="#F0DCAE"/>';
+      else svg += '<rect y="150" width="370" height="180" fill="#4C9A68"/><path d="M0 150q90-40 185-10t185 0v20H0z" fill="#2F6B4F"/><circle cx="40" cy="132" r="18" fill="#1D9E75"/><circle cx="330" cy="128" r="22" fill="#1D9E75"/>';
     } else {
       svg += '<rect width="370" height="330" fill="#141033"/><path d="M185 150L23 231V121L185 40Z" fill="' + t[0] + '"/><path d="M185 150L347 231V121L185 40Z" fill="' + t[1] + '"/>' +
         '<path d="M236 106l70 35v52l-70-35z" fill="' + skyFill(part) + '"/>' + (part === 'night' ? '<circle class="tw" cx="262" cy="128" r="2" fill="#fff"/><circle class="tw" cx="286" cy="142" r="1.6" fill="#fff" style="animation-delay:.8s"/>' : '') +
@@ -310,7 +310,7 @@
     var look = opt.look, scene, below = '';
     if (cur === 'ext') {
       scene = exterior(home, { look: look });
-      below = '<p class="mut center">' + esc(defs[lvl - 1].n) + ' · ' + rooms.length + ' ห้อง · ท้องฟ้าเปลี่ยนตามเวลาจริง</p>';
+      below = '<p class="mut center">' + esc(defs[lvl - 1].n) + ' · ท้องฟ้าเปลี่ยนตามเวลาจริง · แตะประตูเพื่อเข้าบ้าน</p>';
       if (nx && !opt.visit) { var need = !D.test && D.me.lv < nx.lv, poor = !D.test && D.bal < nx.p;
         below += '<section class="card up-card"><b>อัปเกรดเป็น ' + esc(nx.n) + '</b><small>ได้เพิ่ม: ' + nx.rooms.filter(function (k) { return rooms.indexOf(k) < 0; }).map(function (k) { return D.roomNames[k]; }).join(' · ') + '</small>' +
           '<small>ราคา ' + fmt(nx.p) + ' XP · ต้องเลเวล ' + nx.lv + (need ? ' (ตอนนี้ ' + D.me.lv + ')' : '') + '</small>' +
