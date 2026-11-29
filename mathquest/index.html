@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Math Quest คณิตผจญภัย</title>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Itim&display=swap" rel="stylesheet">
-<script src="/apps/aloof.js?v=2ab90d05"></script>
+<script src="/apps/aloof.js?v=810eb49f"></script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#E9ECF8}
@@ -158,12 +158,41 @@ input.txt,select.txt{height:48px;border-radius:12px;border:2px solid #DEE2E6;pad
 .sortgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .sortgrid button{min-height:76px;border-radius:18px;border:0;background:#FFD43B;font-family:Mitr;font-size:24px;box-shadow:0 4px 0 #E0A800;color:#1B1F3B}
 .numtiles.five{flex-wrap:nowrap;gap:8px}.numtiles.five button{width:auto;flex:1;max-width:66px;height:66px}
+.g48{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#CED4DA;padding:8px;border-radius:16px;touch-action:none;user-select:none}
+.g48 div{aspect-ratio:1;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:Mitr;font-weight:600}
+.dpad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center}
+.dpad button{height:56px;border-radius:14px;border:2px solid #DEE2E6;background:#fff;font-size:22px;font-family:Mitr;color:#1B1F3B}
+.mgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+.mgrid button{aspect-ratio:1;border-radius:10px;border:2px solid #DEE2E6;background:#fff;font-family:Mitr;font-size:15px;padding:0;display:flex;align-items:center;justify-content:center;color:#1B1F3B;line-height:1.1}
+.stb{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.stb button{height:64px;border-radius:8px;border:0;background:#7048E8;color:#fff;font-family:Mitr;font-size:22px;box-shadow:0 4px 0 #5F3DC4;padding:0}
+.stb button.sel{background:#FAB005;box-shadow:0 4px 0 #E67700}
+.stb button.down{background:#E9ECEF;color:#ADB5BD;box-shadow:none;height:18px;margin-top:46px}
+.stb button:disabled:not(.down){opacity:.75}
+.die{width:56px;height:56px;border-radius:12px;border:2px solid #1B1F3B;display:flex;align-items:center;justify-content:center;font-family:Mitr;font-size:28px;background:#fff}
+.pegs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.pegs button{position:relative;height:190px;border-radius:14px;border:2px solid #DEE2E6;background:#fff;display:flex;flex-direction:column-reverse;align-items:center;padding:8px 2px;gap:3px}
+.pegs button i{position:absolute;left:50%;top:22px;bottom:8px;width:6px;margin-left:-3px;background:#ADB5BD;border-radius:3px}
+.pegs button b{position:relative;height:16px;border-radius:6px;transition:transform .15s}
+.pegs button.hold{border-color:#FAB005;background:#FFF9DB}
+.pegs button.hm{border-color:#E8590C}
+.pzg,.kak{display:grid;border-top:2.5px solid #1B1F3B;border-left:2.5px solid #1B1F3B;background:#fff}
+.kak{border:0;gap:0}
+.pzg button,.kak button{position:relative;aspect-ratio:1;border:0;font-family:Mitr;padding:0;min-width:0}
+.pzg button small{position:absolute;top:1px;left:3px;font-size:11px;color:#7048E8;font-family:Sarabun,sans-serif;font-weight:600}
+.kak .clue{aspect-ratio:1;background:#343A40;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Mitr;font-size:15px;border:1px solid #495057}
+.kak button{border-top:2px solid #1B1F3B;border-left:2px solid #1B1F3B}
+.npad{display:grid;gap:8px}
+.npad button{height:52px;border-radius:14px;border:2px solid #DEE2E6;background:#fff;font-family:Mitr;font-size:22px;color:#1B1F3B}
+.npad button:disabled{opacity:.3}
+.stone{width:30px;height:30px;border-radius:50%;border:0;background:#868E96;box-shadow:inset -3px -3px 0 #495057;padding:0}
+.stone:not(:disabled):hover,.stone:not(:disabled):active{background:#FAB005}
 
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script data-v="2ab90d05">
+<script data-v="810eb49f">
 /* Math Quest boot — เข้าสู่ระบบด้วยบัญชี Aloof Apps แล้วถอดรหัสเนื้อหา */
 (function () {
   'use strict';
