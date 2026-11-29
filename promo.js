@@ -7,7 +7,10 @@
   fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: 'promoStatus' }) })
     .then(function (r) { return r.json(); })
     .then(function (r) {
-      if (!r || !r.ok || !r.promo) return;
+      if (!r || !r.ok) return;
+      var st = document.querySelector('[data-stat="learners"]');
+      if (st && r.stats && r.stats.learners >= 20) { st.querySelector('b').textContent = Number(r.stats.learners).toLocaleString('th-TH') + '+'; st.hidden = false; }
+      if (!r.promo) return;
       Array.prototype.forEach.call(cards, function (el) {
         var p = r.promo[el.getAttribute('data-promo')];
         if (!p || !p.limit) return;

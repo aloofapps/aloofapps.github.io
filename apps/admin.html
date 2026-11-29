@@ -169,11 +169,15 @@ const PKG=[['en1','1 ภาษา','฿199'],['en4','ครบ 4 ภาษา','
 const baht=n=>'฿'+Number(n||0).toLocaleString('th-TH');
 function promoTxt(k){const p=SALES&&SALES.promo&&SALES.promo[k];return p?(p.open?`ใช้ไป ${p.sold}/${p.limit}`:'ครบแล้ว'):''}
 function salesBox(){if(!SALES)return'';const P=SALES.promo||{},cell=(k,lb)=>{const p=P[k];return p?`<div style="background:#FAECE7"><small style="color:#993C1D">โปร ${lb}</small><b style="color:#4A1B0C">${p.sold}/${p.limit}</b></div>`:''};
- return `<div class="st"><div style="background:#E1F5EE"><small style="color:#0F6E56">ยอดขายรวม</small><b style="color:#04342C">${baht(SALES.total)}</b></div><div style="background:#EEEDFE"><small style="color:#534AB7">จำนวนการขาย</small><b style="color:#26215C">${SALES.count||0}</b></div>${cell('en4','4 ภาษา')}${cell('math','Math Quest')}</div>`}
+ return `<div class="st"><div style="background:#E1F5EE"><small style="color:#0F6E56">ยอดขายรวม</small><b style="color:#04342C">${baht(SALES.total)}</b></div><div style="background:#EEEDFE"><small style="color:#534AB7">จำนวนการขาย</small><b style="color:#26215C">${SALES.count||0}</b></div>${cell('en4','4 ภาษา')}${cell('math','Math Quest')}</div>${refOwedBox()}`}
+function refOwedBox(){const o=(SALES&&SALES.refOwed)||{},k=Object.keys(o).filter(x=>o[x]>0);if(!k.length)return'';
+ return `<div class="pnl"><b><i class="ti ti-cash"></i> ค้างโอนคืนผู้แนะนำ</b>${k.map(u=>`<div style="display:flex;align-items:center;gap:8px;justify-content:space-between"><span>${esc(u)} · <b>${baht(o[u])}</b></span><button class="btn ghost" data-refpaid="${esc(u)}" style="padding:6px 12px;font-size:13px">โอนแล้ว</button></div>`).join('')}</div>`}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-refpaid]');if(!b)return;if(!confirm('ยืนยันว่าโอนเงินคืน '+b.dataset.refpaid+' แล้ว'))return;b.disabled=true;const r=await call('refPaid',{username:b.dataset.refpaid});toast(r.ok?'บันทึกแล้ว':r.msg);load()});
 function saleForm(u){if(!SALES)return'';return `<div style="border-top:2px solid #EEEDFE;margin-top:4px;padding-top:12px;display:flex;flex-direction:column;gap:8px"><b><i class="ti ti-cash"></i> บันทึกการขาย</b>
  <div class="seg" data-seg="pk" style="flex-wrap:wrap">${PKG.map(p=>`<button type="button" data-v="${p[0]}" style="flex:1 1 45%;text-align:left;line-height:1.35"><b>${p[1]}</b><br><small>${p[2]}${promoTxt(p[0])?' · '+promoTxt(p[0]):''}</small></button>`).join('')}</div>
  <div id="sl" style="display:none"><div class="mut">ภาษาที่ซื้อ</div>${seg('sl1',LGS,'en')}</div>
  <div id="so" style="display:none"><input id="spr" inputmode="numeric" placeholder="ราคาที่ตกลง (บาท)"><div class="mut">โปรแกรมที่เปิดให้ ใช้ตามที่เลือกด้านบน</div></div>
+ <input id="sref" maxlength="40" placeholder="ชื่อผู้ใช้ของเพื่อนที่ชวนมา (ถ้ามี) ลด ฿${(SALES.ref||{}).discount||50}">
  <input id="snt" maxlength="80" placeholder="บันทึกช่วยจำ เช่น เลขท้ายสลิป (ไม่บังคับ)">
  <div class="mut">กดแล้วบัญชีจะเป็นสมาชิกแบบไม่หมดอายุ เปิดโปรแกรมตามแพ็กเกจ และจดยอดขายให้เอง</div>
  <button class="btn" id="sale"><i class="ti ti-cash"></i> บันทึกการขายและเปิดสิทธิ์</button></div>`}
@@ -183,8 +187,8 @@ function bindSale(u){if(!SALES||!$('#sale'))return;const box=document.querySelec
  box.querySelectorAll('button').forEach(b=>{const f=b.onclick;b.onclick=()=>{f&&f();$('#sl').style.display=b.dataset.v==='en1'?'':'none';$('#so').style.display=b.dataset.v==='org'?'':'none'}});
  $('#sale').onclick=async()=>{const pk=segVal('pk');if(!pk)return toast('เลือกแพ็กเกจก่อน');const apps=saleApps(u,pk);if(!apps)return;const name=(PKG.find(p=>p[0]===pk)||[])[1];
   if(!confirm('บันทึกการขาย '+name+' ให้ '+u.name+' ใช่ไหม'))return;const b=$('#sale');b.disabled=true;
-  const r=await call('recordSale',{username:u.username,pkg:pk,apps,price:pk==='org'?+($('#spr').value||0):undefined,note:$('#snt').value});b.disabled=false;
-  if(!r.ok)return toast(r.msg||'บันทึกไม่สำเร็จ');toast('บันทึกแล้ว '+baht(r.price)+(r.promo?' (นับเข้าโปร)':''));await load()}}
+  const r=await call('recordSale',{username:u.username,pkg:pk,apps,price:pk==='org'?+($('#spr').value||0):undefined,ref:$('#sref').value.trim()||undefined,note:$('#snt').value});b.disabled=false;
+  if(!r.ok)return toast(r.msg||'บันทึกไม่สำเร็จ');toast('บันทึกแล้ว '+baht(r.price)+(r.promo?' (นับเข้าโปร)':'')+(r.ref?' · ค้างโอนคืน '+r.ref+' '+baht(r.reward):''));await load()}}
 $('#rf').onclick=()=>load();
 (async()=>{TOK=sessionStorage.getItem(KEY);try{if(!TOK)await login();await load()}catch(e){B.innerHTML='<div class="pnl">เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง</div>'}})();
 </script>

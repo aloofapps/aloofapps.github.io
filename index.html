@@ -67,6 +67,20 @@ h2{font-size:clamp(24px,3.6vw,34px);margin:0 0 8px;text-align:center}
 @media(max-width:1060px){.plans.p4{grid-template-columns:repeat(2,1fr)}}
 .pl{position:relative;border:2px solid #EEEDFE;border-radius:24px;padding:26px 22px 22px;background:#fff}
 .pl.hot{border-color:#534AB7;background:#F9F8FF}
+.nums{background:#3C3489;color:#fff}.nums .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 34px;padding:22px 20px}.nums div div{display:flex;flex-direction:column;align-items:center;min-width:110px}.nums b{font-size:28px;color:#FAC775;line-height:1.2}.nums span{font-size:13px;color:#CECBF6;text-align:center}
+.demo{max-width:520px;margin:0 auto}.dtabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}.dtabs button,.dbtn button,.dnav button{font:inherit;border:2px solid #EEEDFE;background:#fff;color:#3C3489;border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}.dtabs button.on{background:#534AB7;border-color:#534AB7;color:#fff}
+.dcard{border:2px solid #534AB7;border-radius:24px;padding:22px;background:#F9F8FF;text-align:center}.dno{font-size:13px;color:#6B6890}.dw{font-size:44px;font-weight:700;margin-top:6px;line-height:1.2}.dpy{color:#6B6890}.drd{font-size:24px;color:#993C1D;margin-top:4px}.dth{font-size:20px;font-weight:600;margin-top:2px}.drd u,.drd2 u{text-decoration:underline dotted;text-underline-offset:4px}
+.dex{background:#fff;border-radius:16px;padding:12px;margin:14px 0;display:flex;flex-direction:column;gap:2px}.dex b{font-size:18px}.dex span{color:#6B6890;font-size:15px}.dex .drd2{color:#993C1D}
+[hidden]{display:none!important}.dbtn{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.dbtn button{padding:8px 6px}.dbtn button.pri{background:#534AB7;border-color:#534AB7;color:#fff;grid-column:1/-1;font-size:18px;padding:12px}
+.dm{margin-top:12px;border-radius:14px;padding:10px 12px;background:#fff;font-size:15px;color:#444441}.dm.ok{background:#E1F5EE;color:#085041}.dm.mid{background:#FAEEDA;color:#633806}.dm.w{background:#FCEBEB;color:#791F1F}.dm.l{background:#EEEDFE;color:#3C3489}
+.dnav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.dnav button:disabled{opacity:.35;cursor:default}.dnav span{display:flex;gap:6px}.dnav i{width:8px;height:8px;border-radius:50%;background:#CECBF6}.dnav i.on{background:#534AB7}
+.dcta{margin-top:14px;text-align:center;background:#FAEEDA;color:#633806;border-radius:18px;padding:14px;font-weight:600}.dcta a{display:inline-block;margin-top:10px;background:#06C755;color:#fff;text-decoration:none;border-radius:999px;padding:10px 22px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 16px;-webkit-overflow-scrolling:touch}.gal figure{margin:0;flex:0 0 200px;scroll-snap-align:start;text-align:center}.gal figcaption{font-size:14px;color:#3C3489;font-weight:600;margin-top:10px}
+.ph{background:#1d1b33;border-radius:30px;padding:7px;box-shadow:0 14px 30px rgba(38,33,92,.18)}.ph img,.ph video{display:block;width:100%;height:auto;border-radius:24px;background:#fff}
+.vid{display:flex;align-items:center;gap:24px;justify-content:center;margin-top:26px}.vid .ph{flex:0 0 220px}.vid>div:last-child{max-width:320px}
+@media(max-width:760px){.vid{flex-direction:column;text-align:center}.gal figure{flex-basis:170px}}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}.rev{border:2px solid #EEEDFE;border-radius:20px;padding:18px;background:#fff}.rev p{margin:0 0 10px}.rev b{color:#3C3489}
+
 .pc{margin-top:12px;font-size:14px}.pc .r{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px}.pc .r span{white-space:nowrap}.pc .l{color:#993C1D;font-weight:700}.pc .s{color:#6B6890}.pc .b{height:8px;background:#EEEDFE;border-radius:4px;margin-top:6px;overflow:hidden}.pc .b i{display:block;height:8px;background:#D85A30;border-radius:4px}
 .pn{display:block;font-weight:700;color:#534AB7}.pp{display:block;font-size:40px;line-height:1.15;margin:4px 0 2px}.pm{color:#6B6890;font-size:14px}
 .pl ul{list-style:none;padding:0;margin:16px 0 0}.pl li{display:flex;gap:8px;margin:7px 0;font-size:15px}.pl li .ti{color:#1D9E75;flex:none;margin-top:4px}
@@ -94,16 +108,21 @@ footer a{margin:0 8px}
    <span class="chip" style="background:#EF9F27;color:#fff">ทดลองฟรี 7 วัน · ไม่ต้องผูกบัตร</span>
    <h1>เรียนภาษาแบบสนุก<br>พูดได้จริง ทั้งครอบครัว</h1>
    <p>English Step สอนอังกฤษ จีน ญี่ปุ่น ฝรั่งเศส ตั้งแต่ออกเสียงตัวแรกจนพูดคุยได้ มีคำอ่านไทยทุกคำ ห้องไวยากรณ์ เกม 12 แบบ และพจนานุกรมในแอปเดียว ซื้อครั้งเดียวใช้ได้ตลอด</p>
-   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b2" href="/apps/"><i class="ti ti-ticket"></i>มีโค้ดเชิญ? เริ่มเลย</a><a class="btn b3" href="#price"><i class="ti ti-gift"></i>ดูราคา · ทดลองฟรี</a></div>
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b2" href="/apps/"><i class="ti ti-ticket"></i>มีโค้ดเชิญ? เริ่มเลย</a><a class="btn b3" href="#try"><i class="ti ti-microphone"></i>ลองพูดเลย ไม่ต้องสมัคร</a><a class="btn b3" href="#price"><i class="ti ti-gift"></i>ดูราคา · ทดลองฟรี</a></div>
   </div>
   <div class="stage" aria-hidden="true">
    <div class="card3" style="left:4%;top:16px;width:210px"><span class="chip" style="background:#E6F1FB;color:#0C447C">English</span><div style="font-size:26px;font-weight:700;margin-top:6px">daughter</div><div style="color:#993C1D">ดอ-เดอร์</div><div>ลูกสาว</div></div>
    <div class="card3" style="right:2%;top:70px;width:170px;animation-delay:.8s"><span class="chip" style="background:#FCEBEB;color:#791F1F">中文</span><div style="font-size:30px;font-weight:700;margin-top:4px">你好</div><div style="color:#993C1D">หนี-เห่า · สวัสดี</div></div>
-   <div class="card3" style="left:16%;bottom:24px;width:190px;animation-delay:1.6s"><span class="chip" style="background:#FBEAF0;color:#72243E">日本語</span><div style="font-size:28px;font-weight:700;margin-top:4px">ありがとう</div><div style="color:#993C1D">อา-ริ-กา-โต</div></div>
+   <div class="card3" style="left:16%;bottom:24px;width:190px;animation-delay:1.6s"><span class="chip" style="background:#FBEAF0;color:#72243E">日本語</span><div style="font-size:28px;font-weight:700;margin-top:4px">ありがとう</div><div style="color:#993C1D">อา-ริ-กา-โท</div></div>
    <svg class="flame" style="position:absolute;right:16%;bottom:10px" width="86" height="104" viewBox="0 0 86 104"><path d="M43 4C52 26 78 38 78 66a35 35 0 0 1-70 0c0-18 10-28 18-38 2 10 6 16 12 18C36 30 36 16 43 4z" fill="#EF9F27"/><path d="M43 46c6 10 18 16 18 30a18 18 0 0 1-36 0c0-10 8-16 10-24 3 5 6 7 8 8z" fill="#FAC775"/><circle cx="34" cy="70" r="4" fill="#412402"/><circle cx="52" cy="70" r="4" fill="#412402"/><path d="M36 80q7 7 14 0" stroke="#412402" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
   </div>
  </div>
 </header>
+<div class="nums"><div class="wrap"><div><b>12,000+</b><span>คำศัพท์ พร้อมคำอ่านไทย</span></div><div><b>4</b><span>ภาษา ในแอปเดียว</span></div><div><b>82</b><span>บทไวยากรณ์</span></div><div><b>60</b><span>บทสนทนา</span></div><div><b>6</b><span>โลกคณิต อนุบาล–มหาลัย</span></div><div data-stat="learners" hidden><b>-</b><span>ผู้เรียนในระบบ</span></div></div></div>
+<section id="try"><div class="wrap">
+ <h2>ลองพูดเลย ไม่ต้องสมัคร</h2><p class="sub">กดฟังเสียง ดูคำอ่านภาษาไทย แล้วลองพูดใส่ไมค์ ระบบให้คะแนนการออกเสียงทันที (คำจริงจากบทเรียนระดับเริ่มต้น)</p>
+ <div id="demo" class="demo"><noscript>เปิด JavaScript เพื่อทดลองใช้งาน</noscript></div>
+</div></section>
 
 <section id="apps"><div class="wrap">
  <h2>แอปของเรา</h2><p class="sub">บัญชีเดียวใช้ได้ทุกแอป ปลอดภัย ข้อมูลของคุณเป็นของคุณ</p>
@@ -145,6 +164,13 @@ footer a{margin:0 8px}
   </div>
  </div>
 </div></section>
+
+<section id="look" style="background:#F9F8FF"><div class="wrap">
+ <h2>หน้าตาแอปจริง</h2><p class="sub">ภาพจากแอปจริงบนมือถือ เลื่อนดูได้ หรือกดดูคลิปสั้น 20 วินาที</p>
+ <div class="gal"><figure><div class="ph"><img src="assets/shots/es-home.webp" alt="หน้าหลัก ภารกิจรายวัน" loading="lazy" width="540" height="1169"></div><figcaption>หน้าหลัก ภารกิจรายวัน</figcaption></figure><figure><div class="ph"><img src="assets/shots/es-translate.webp" alt="ห้องแปล พิมพ์ไทยได้คำอ่าน" loading="lazy" width="540" height="1169"></div><figcaption>ห้องแปล พิมพ์ไทยได้คำอ่าน</figcaption></figure><figure><div class="ph"><img src="assets/shots/es-cards.webp" alt="บัตรคำทบทวนอัจฉริยะ" loading="lazy" width="540" height="1169"></div><figcaption>บัตรคำทบทวนอัจฉริยะ</figcaption></figure><figure><div class="ph"><img src="assets/shots/es-grammar.webp" alt="ห้องไวยากรณ์ อธิบายภาษาไทย" loading="lazy" width="540" height="1169"></div><figcaption>ห้องไวยากรณ์ อธิบายภาษาไทย</figcaption></figure><figure><div class="ph"><img src="assets/shots/es-japanese.webp" alt="สลับ 4 ภาษาได้ทันที" loading="lazy" width="540" height="1169"></div><figcaption>สลับ 4 ภาษาได้ทันที</figcaption></figure><figure><div class="ph"><img src="assets/shots/mq-map.webp" alt="Math Quest แผนที่ 6 โลก" loading="lazy" width="540" height="1169"></div><figcaption>Math Quest แผนที่ 6 โลก</figcaption></figure><figure><div class="ph"><img src="assets/shots/mq-lesson.webp" alt="อธิบายวิธีคิดพร้อมภาพ" loading="lazy" width="540" height="1169"></div><figcaption>อธิบายวิธีคิดพร้อมภาพ</figcaption></figure><figure><div class="ph"><img src="assets/shots/mq-practice.webp" alt="ฝึกโจทย์ มีใบ้ช่วย" loading="lazy" width="540" height="1169"></div><figcaption>ฝึกโจทย์ มีใบ้ช่วย</figcaption></figure></div>
+ <div class="vid"><div class="ph"><video src="assets/promo.mp4" poster="assets/promo-poster.webp" controls playsinline muted preload="none"></video></div><div><b style="font-size:22px">ดูคลิปแนะนำ 20 วินาที</b><p style="color:#6B6890;margin:8px 0 0">ภาพรวมของ English Step และ Math Quest ส่งต่อให้เพื่อนหรือครอบครัวได้</p></div></div>
+</div></section>
+<section id="reviews" hidden><div class="wrap"><h2>เสียงจากผู้ใช้จริง</h2><p class="sub">ความเห็นจากผู้ทดสอบช่วงเปิดตัว</p><div class="revs"></div></div></section>
 
 <section style="background:#F9F8FF"><div class="wrap">
  <h2>ทำไมเรียนกับ English Step แล้วพูดได้</h2><p class="sub">ออกแบบให้คนไทยที่ไม่เคยพูดได้เลย ค่อยๆ ไปถึงพูดคุยได้จริง</p>
@@ -213,6 +239,7 @@ footer a{margin:0 8px}
 </div></section>
 
 <footer><div class="wrap">© 2026 Aloof Apps<br><a href="/privacy.html">นโยบายความเป็นส่วนตัว</a>·<a href="/terms.html">เงื่อนไขการใช้งาน</a>·<a href="/apps/">เข้าสู่ระบบ</a></div></footer>
-<script src="/promo.js?v=1" defer></script>
+<script src="/demo.js?v=1" defer></script>
+<script src="/promo.js?v=2" defer></script>
 </body>
 </html>
