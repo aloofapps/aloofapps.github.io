@@ -53,13 +53,14 @@ function fromBank(text){const b=bank(),k=thNorm(text);if(!k)return null;const e=
 const DC={};function dj(p){return DC[p]||(DC[p]=fetch('dict/'+p+'?v=1').then(r=>r.ok?r.json():[]).catch(()=>{delete DC[p];return []}))}
 let JM=null;async function jmap(){if(JM)return JM;const J=await dj('ja/all.json');JM=new Map();for(const r of J){if(!JM.has(r[0]))JM.set(r[0],[r[1],r[2]])}return JM}
 
+const XRD={be:'บี',as:'แอซ',by:'บาย',an:'แอน',would:'วุด',up:'อัพ',out:'เอาท์',which:'วิช',into:'อิน-ทู',could:'คุด',its:'อิทซ',over:'โอ-เวอร์',these:'ดีซ',been:'บีน',has:'แฮซ',should:'ชุด',might:'ไมท์',must:'มัสท์',shall:'แชล',"can't":'แคนท์',"don't":'โดนท์',"won't":'โวนท์',"isn't":'อิซ-เซินท์',"aren't":'อาร์นท์',"didn't":'ดิด-เดินท์',"doesn't":'ดัซ-เซินท์',"i'm":'ไอม์',"you're":'ยัวร์',"it's":'อิทซ',"that's":'แดทซ',"let's":'เลทซ',little:'ลิท-เทิล',thanks:'แธงคซ',hi:'ไฮ',bye:'บาย',whose:'ฮูซ',"i'll":'ไอล์',"we're":'เวียร์',"they're":'แดร์',"he's":'ฮีซ',"she's":'ชีซ'};
 /* ---------- สร้างคำอ่าน + ความหมายรายคำ จากประโยคที่แปลอัตโนมัติ ---------- */
 async function analyse(text){const words=[];
  if(LANG==='en'||LANG==='fr'){const parts=String(text).match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?|[^\p{L}\p{N}]+/gu)||[];const rd=[];
   for(let p of parts){if(!/[\p{L}\p{N}]/u.test(p)){continue}
    let seg=[p];if(LANG==='fr'){const m=p.match(/^([cdjlmnst]|qu)['’](.+)$/i);if(m)seg=[m[1]+"'",m[2]]}
-   for(const s of seg){const lw=s.toLowerCase().replace('’',"'");const cand=[lw,lw.replace(/'s$/,''),lw.replace(/(ies)$/,'y'),lw.replace(/(es|s)$/,''),lw.replace(/ed$/,''),lw.replace(/ed$/,'e'),lw.replace(/ing$/,''),lw.replace(/ing$/,'e')];
-    let r='',th='';for(const c of cand){const e=BYW[c];if(!r&&(RDALL[c]||(e&&e.rd)))r=RDALL[c]||e.rd;if(!th&&e&&e.th)th=e.th;if(r&&th)break}
+   for(const s of seg){const lw=s.toLowerCase().replace('’',"'");const cand=[lw,lw.replace(/'s$/,''),lw.replace(/(ies)$/,'y'),lw.replace(/(es|s)$/,''),lw.replace(/ed$/,''),lw.replace(/ed$/,'e'),lw.replace(/ing$/,''),lw.replace(/ing$/,'e'),lw.replace(/er$/,''),lw.replace(/est$/,''),lw.replace(/ly$/,''),lw.replace(/(.)\1(er|est|ed|ing)$/,'$1'),lw.replace(/ier$/,'y'),lw.replace(/n't$/,'')];
+    let r=LANG==='en'?(XRD[lw]||''):'',th='';for(const c of cand){const e=BYW[c];if(!r&&(RDALL[c]||(e&&e.rd)))r=RDALL[c]||e.rd;if(!th&&e&&e.th)th=e.th;if(r&&th)break}
     rd.push(r||s);if(th&&words.length<10&&!words.some(x=>x.w===s))words.push({w:s,th:String(th).split(/[,;\/]/)[0].trim()})}}
   return{rd:rd.join(' '),py:'',words}}
  const chars=[...String(text)],toks=[];let i=0;
