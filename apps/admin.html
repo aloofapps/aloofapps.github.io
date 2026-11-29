@@ -161,14 +161,25 @@ function newInvite(){const p=$('#np');if(p.innerHTML){p.innerHTML='';return}
 function userPanel(u){return `<div class="pnl" id="up"><div class="mut">ประเภทบัญชี</div>${seg('uty',TYPES,u.type)}<div class="mut">โปรแกรมที่ใช้ได้</div>${seg('ap',APS,Object.keys(u.apps||{}))}<div class="mut">ภาษาของ English Step</div>${seg('lg',LGS,(u.apps.english&&u.apps.english.langs)||[])}
  <div class="mut">หมดอายุ: <b>${dt(u.expires)}</b> · สมัครด้วยโค้ด ${esc(u.invite||'-')} · สมัครเมื่อ ${dt(u.created)} · เครื่องที่ใช้อยู่ ${u.devices||0} · อีเมล ${esc(u.email||'-')}</div>
  <div class="seg"><button data-add="30">+30 วัน</button><button data-add="90">+90 วัน</button><button data-add="365">+1 ปี</button><button data-noexp>ไม่จำกัด</button></div>
- <button class="btn" id="sv"><i class="ti ti-check"></i> บันทึกประเภท/โปรแกรม/ภาษา</button>${saleForm(u)}
+ <button class="btn" id="sv"><i class="ti ti-check"></i> บันทึกประเภท/โปรแกรม/ภาษา</button>${saleForm(u)}${worldForm(u)}
  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" id="st">${u.status==='active'?'ปิดบัญชีชั่วคราว':'เปิดบัญชีอีกครั้ง'}</button><button class="btn ghost" id="pw">ตั้งรหัสผ่านใหม่</button></div><button class="btn ghost" id="kk"><i class="ti ti-plug-x"></i> ให้ออกจากระบบทุกเครื่อง</button></div>`}
 function bindUser(u){const p=$('#up');segBind(p);const save=async set=>{const r=await call('setUser',{username:u.username,set});if(r.ok){toast('บันทึกแล้ว');await load()}else toast(r.msg)};
  $('#sv').onclick=()=>{const apps=pickApps();if(!apps)return;save({type:segVal('uty'),apps})};
  p.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>save({addDays:+b.dataset.add}));p.querySelector('[data-noexp]').onclick=()=>save({expires:''});
  $('#st').onclick=()=>save({status:u.status==='active'?'disabled':'active'});
  $('#pw').onclick=async()=>{const pw=prompt('รหัสผ่านใหม่ของ '+u.name+' (อย่างน้อย 8 ตัว)');if(!pw)return;if(pw.length<8)return toast('อย่างน้อย 8 ตัว');const r=await call('resetPass',{username:u.username,pw:await A.derive(u.username,pw)});toast(r.ok?'ตั้งรหัสใหม่แล้ว':r.msg)};
- $('#kk').onclick=async()=>{const r=await call('kickUser',{username:u.username});toast(r.ok?'ให้ออกจากระบบทุกเครื่องแล้ว':r.msg);load()};bindSale(u)}
+ $('#kk').onclick=async()=>{const r=await call('kickUser',{username:u.username});toast(r.ok?'ให้ออกจากระบบทุกเครื่องแล้ว':r.msg);load()};bindSale(u);bindWorld(u)}
+function worldForm(u){if(!u.apps||!Object.keys(u.apps).length)return'';return `<div style="border-top:2px solid #EEEDFE;margin-top:4px;padding-top:12px;display:flex;flex-direction:column;gap:8px"><b><i class="ti ti-sparkles"></i> Aloof World</b>
+ <div id="wi" class="mut">กำลังโหลด…</div>
+ <label style="display:flex;align-items:center;gap:8px;font-size:15px"><input type="checkbox" id="wt" style="width:22px;height:22px;flex:none"> โหมดทดสอบ: รับของฟรี ปลดล็อกทุกอย่าง ดวลได้เฉพาะเล่นเพื่อสนุก ไม่ขึ้นหอเกียรติยศและลีก</label>
+ <div style="display:grid;grid-template-columns:1fr 2fr;gap:8px"><input id="wa" inputmode="numeric" placeholder="XP เช่น 500"><input id="wn" maxlength="80" placeholder="เหตุผล เช่น รางวัลอีเวนต์ปีใหม่"></div>
+ <div class="mut">ใส่เลขติดลบเพื่อหักคืน · ทุกครั้งจะบันทึกไว้ตรวจย้อนหลัง</div>
+ <button class="btn ghost" id="wg"><i class="ti ti-gift"></i> เติม XP</button></div>`}
+function bindWorld(u){const wi=$('#wi');if(!wi)return;const info=async()=>{const r=await call('worldAdmin',{op:'info',username:u.username});if(!r.ok){wi.textContent=r.msg;return}
+  wi.innerHTML=`XP ใช้ได้ <b>${Number(r.bal).toLocaleString('th-TH')}</b> · สะสม ${Number(r.xp).toLocaleString('th-TH')} · เลเวล ${r.lv} · ไฟ ${r.streak} วัน${r.pending?' · รอเข้า '+r.pending:''}`;$('#wt').checked=!!r.test};info();
+ $('#wt').onchange=async e=>{const on=e.target.checked;if(!confirm((on?'เปิด':'ปิด')+'โหมดทดสอบให้ '+u.name+' ?')){e.target.checked=!on;return}const r=await call('worldAdmin',{op:'test',username:u.username,on});toast(r.ok?(on?'เปิดโหมดทดสอบแล้ว':'ปิดโหมดทดสอบแล้ว'):r.msg);info()};
+ $('#wg').onclick=async()=>{const amt=Math.round(+($('#wa').value||0)),note=$('#wn').value.trim();if(!amt)return toast('ใส่จำนวน XP');if(note.length<3)return toast('ใส่เหตุผลทุกครั้ง');if(!confirm((amt>0?'เติม ':'หัก ')+Math.abs(amt)+' XP ให้ '+u.name+' — '+note))return;
+  const b=$('#wg');b.disabled=true;const r=await call('worldAdmin',{op:'grant',username:u.username,amt,note});b.disabled=false;toast(r.ok?'เรียบร้อย คงเหลือ '+r.bal+' XP':r.msg);if(r.ok){$('#wa').value='';$('#wn').value='';info()}}}
 const PKG=[['en1','1 ภาษา','฿199'],['en4','ครบ 4 ภาษา','฿390 โปร / ฿490'],['pair','คู่ 2 บัญชี','฿690'],['family','ครอบครัว 5 บัญชี','฿890'],['math','Math Quest','฿199 โปร / ฿290'],['bundle','ชุดรวม คณิต+ภาษา','฿549'],['org','โรงเรียน/หน่วยงาน','ใส่ราคาเอง']];
 const baht=n=>'฿'+Number(n||0).toLocaleString('th-TH');
 function promoTxt(k){const p=SALES&&SALES.promo&&SALES.promo[k];return p?(p.open?`ใช้ไป ${p.sold}/${p.limit}`:'ครบแล้ว'):''}
