@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Math Quest คณิตผจญภัย</title>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=Itim&display=swap" rel="stylesheet">
-<script src="/apps/aloof.js?v=1c179533"></script>
+<script src="/apps/aloof.js?v=2ab90d05"></script>
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#E9ECF8}
@@ -152,11 +152,18 @@ input.txt,select.txt{height:48px;border-radius:12px;border:2px solid #DEE2E6;pad
 .scth span{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
 .okc{background:#2F9E44}.noc{background:#E03131}
 
+.iqops{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.iqops button{height:54px;border-radius:14px;border:2px solid #DEE2E6;background:#fff;font-family:Mitr;font-size:22px;color:#1B1F3B}
+.iqops button:disabled{opacity:.3}
+.sortgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sortgrid button{min-height:76px;border-radius:18px;border:0;background:#FFD43B;font-family:Mitr;font-size:24px;box-shadow:0 4px 0 #E0A800;color:#1B1F3B}
+.numtiles.five{flex-wrap:nowrap;gap:8px}.numtiles.five button{width:auto;flex:1;max-width:66px;height:66px}
+
 </style>
 </head>
 <body>
 <div id="app"></div>
-<script data-v="1c179533">
+<script data-v="2ab90d05">
 /* Math Quest boot — เข้าสู่ระบบด้วยบัญชี Aloof Apps แล้วถอดรหัสเนื้อหา */
 (function () {
   'use strict';
