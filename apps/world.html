@@ -89,6 +89,12 @@ body.busy{cursor:progress}body.busy main{opacity:.85}
 .ic.myth{border-width:2px;box-shadow:0 0 18px #FF7AB655;animation:mythglow 3s ease-in-out infinite}@keyframes mythglow{50%{box-shadow:0 0 26px #B074F588}}
 .myth-card{border-color:#FF7AB6;background:#24123A}
 .winbox{position:relative;overflow:hidden}.winfx{display:block;width:100%;max-width:320px;height:auto;margin:0 auto}
+.cwg{display:grid;gap:3px;justify-content:center;margin:6px auto}.cwg span{display:block}
+.cwc{position:relative;border:none;border-radius:6px;background:#F4F1FF;color:#14112B;font-weight:700;font-family:'Prompt',sans-serif;padding:0;display:flex;align-items:center;justify-content:center}
+.cwc i{position:absolute;top:1px;left:3px;font-size:9px;font-style:normal;font-weight:600;color:#534AB7}.cwc.in{background:#FFE7A8}.cwc.cur{background:#F2C14E;box-shadow:0 0 0 2px #fff}
+.cwclue{background:#26204D;border:1px solid #F2C14E;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.5}
+.kb{display:flex;flex-direction:column;gap:6px}.kr{display:flex;gap:4px;justify-content:center}.kr button{flex:1;max-width:38px;min-height:44px;border:none;border-radius:8px;background:#3B3470;color:#fff;font-weight:600;font-size:16px;padding:0}.kr button.wide{max-width:56px;flex:1.5;background:#5A4F9E}
+.clues{display:flex;flex-direction:column;gap:4px}.clue{text-align:left;border:1px solid #3B3470;background:transparent;border-radius:10px;padding:8px 10px;font-size:14px;color:#fff;min-height:40px}.clue.on{border-color:#F2C14E;background:#3A2C0E}.clue.done{color:#8EEBD3}.clue small{color:#C3BDF0}
 html.still *,html.still *::before{animation:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -96,6 +102,6 @@ html.still *,html.still *::before{animation:none!important}
 <body>
 <div id="app"><p class="center mut" style="padding:60px 20px">กำลังเปิด Aloof World…</p></div>
 <script src="aloof.js?v=20261129ts"></script>
-<script src="world.js?v=20261129b"></script>
+<script src="world.js?v=20261129c"></script>
 </body>
 </html>

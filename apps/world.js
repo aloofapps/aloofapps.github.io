@@ -271,20 +271,23 @@
     var g = D.games, lv = D.me.lv, n = SUB.new;
     var list = D.duels.map(function (d) {
       var mine = d.me, wait = d.status === 'open' || d.status === 'full', res = d.result;
-      var st = d.status === 'done' ? (res && res.refund ? 'คืนค่าเข้า' : res && res.draw ? 'เสมอ' : (res && res.winners.indexOf(D.me.u) >= 0 ? 'ชนะ +' + res.prize : 'แพ้')) : d.status === 'cancel' ? 'ยกเลิก' : (mine && mine.done ? 'รอคนอื่นเล่น' : mine ? 'ถึงตาคุณ' : 'ได้รับคำเชิญ');
+      var myRank = res && res.ranks ? res.ranks.filter(function (x) { return x.u === D.me.u; })[0] : null;
+      var st = d.status === 'done' ? (res && res.refund ? 'คืนค่าเข้า' : res && res.draw ? 'เสมอ' : myRank ? 'อันดับ ' + myRank.place + (myRank.amt ? ' +' + myRank.amt : '') : (res && res.winners.indexOf(D.me.u) >= 0 ? 'ชนะ +' + res.prize : 'แพ้')) : d.status === 'cancel' ? 'ยกเลิก' : (mine && mine.done ? 'รอคนอื่นเล่น' : mine ? 'ถึงตาคุณ' : 'ได้รับคำเชิญ');
       var act = !mine && wait ? '<button type="button" class="mini gold" data-act="join" data-code="' + d.code + '">รับคำท้า</button>' : mine && !mine.done && wait ? '<button type="button" class="mini gold" data-act="play" data-id="' + d.id + '">เล่น</button>' : '';
       var host = d.host === D.me.u && wait;
       return '<div class="duel"><div><b>' + esc(d.gn) + (d.game !== 'math' ? ' · ' + esc(langName(d.lang)) : '') + '</b><small>ห้อง ' + d.code + ' · ' + d.players.length + '/' + d.max + ' คน · ' + (d.fee ? 'ค่าเข้า ' + d.fee + ' · กองกลาง ' + d.pot : 'เล่นเพื่อสนุก') + '</small><small>' + d.players.map(function (p) { return esc(p.name) + (p.score != null ? ' ' + p.score : p.done ? ' ✓' : ''); }).join(' · ') + '</small></div><div class="dr"><span class="st">' + st + '</span>' + act +
         (host && d.players.length >= 2 ? '<button type="button" class="mini" data-act="close" data-id="' + d.id + '">ปิดรับคน</button>' : '') + (host && d.players.length < 2 ? '<button type="button" class="mini" data-act="cancel" data-id="' + d.id + '">ยกเลิก</button>' : '') + '</div></div>';
     }).join('') || '<p class="mut center">ยังไม่มีการดวล ท้าเพื่อนเลย</p>';
-    var games = Object.keys(g).map(function (k) { var x = g[k], lock = lv < x.lv; return '<button type="button" class="game' + (x.soon || lock ? ' off' : '') + (n && n.game === k ? ' on' : '') + '" data-game="' + k + '"><b>' + esc(x.n) + '</b><small>' + (x.soon ? 'เร็วๆ นี้' : lock ? 'ปลดล็อกเลเวล ' + x.lv : (x.q ? x.q + ' ข้อ' : '') + (x.sec ? ' · ' + x.sec + ' วิ' : '')) + '</small><span class="fee">' + x.fee + ' XP</span></button>'; }).join('');
+    var games = Object.keys(g).map(function (k) { var x = g[k], lock = lv < x.lv; return '<button type="button" class="game' + (x.soon || lock ? ' off' : '') + (n && n.game === k ? ' on' : '') + '" data-game="' + k + '"><b>' + esc(x.n) + '</b><small>' + (x.soon ? 'เร็วๆ นี้' : lock ? 'ปลดล็อกเลเวล ' + x.lv : (x.q ? x.q + ' ข้อ' : x.words ? x.words + ' คำ' : '') + (x.sec ? ' · ' + x.sec + ' วิ' : '') + (x.maxP ? ' · สูงสุด ' + x.maxP + ' คน' : '')) + '</small><span class="fee">' + x.fee + ' XP</span></button>'; }).join('');
     var form = '';
     if (n) { var x = g[n.game];
-      form = '<section class="card"><h3>ตั้งห้อง ' + esc(x.n) + '</h3>' + (n.game !== 'math' ? '<div class="seg">' + LANGS.map(function (l) { return '<button type="button" data-lang="' + l[0] + '" class="' + (n.lang === l[0] ? 'on' : '') + '">' + l[1] + '</button>'; }).join('') + '</div>' : '<div class="seg">' + [[1, 'ป.ต้น'], [2, 'ป.ปลาย'], [3, 'มัธยม']].map(function (m) { return '<button type="button" data-mlv="' + m[0] + '" class="' + (n.mlv === m[0] ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div>') +
-        '<div class="row"><span>จำนวนผู้เล่น</span><div class="seg">' + [2, 3, 4, 6].map(function (k) { return '<button type="button" data-max="' + k + '" class="' + (n.max === k ? 'on' : '') + '">' + k + '</button>'; }).join('') + '</div></div>' +
+      form = '<section class="card"><h3>ตั้งห้อง ' + esc(x.n) + '</h3>' + (n.game !== 'math' ? '<div class="seg">' + LANGS.filter(function (l) { return !x.langs || x.langs.indexOf(l[0]) >= 0; }).map(function (l) { return '<button type="button" data-lang="' + l[0] + '" class="' + (n.lang === l[0] ? 'on' : '') + '">' + l[1] + '</button>'; }).join('') + '</div>' : '<div class="seg">' + [[1, 'ป.ต้น'], [2, 'ป.ปลาย'], [3, 'มัธยม']].map(function (m) { return '<button type="button" data-mlv="' + m[0] + '" class="' + (n.mlv === m[0] ? 'on' : '') + '">' + m[1] + '</button>'; }).join('') + '</div>') +
+        '<div class="row"><span>จำนวนผู้เล่น</span><div class="seg">' + (x.maxP ? [3, 4, 5, 6, 8] : [2, 3, 4, 6]).map(function (k) { return '<button type="button" data-max="' + k + '" class="' + (n.max === k ? 'on' : '') + '">' + k + '</button>'; }).join('') + '</div></div>' +
         '<h4>ชวนเพื่อน</h4><div class="seg wrap">' + (D.friends.length ? D.friends.map(function (f) { return '<button type="button" data-inv="' + esc(f.u) + '" class="' + ((n.invite || []).indexOf(f.u) >= 0 ? 'on' : '') + '">' + esc(f.name) + '</button>'; }).join('') : '<span class="mut">ยังไม่มีเพื่อน ส่งรหัสห้องให้เพื่อนเข้าแทนได้</span>') + '</div>' +
         '<label class="chk"><input type="checkbox" data-act="fun"' + (n.fun || D.fun ? ' checked' : '') + (D.fun ? ' disabled' : '') + '> เล่นเพื่อสนุก ไม่มีค่าเข้า</label>' +
-        '<p class="mut">ผู้ชนะได้ 90% ของกองกลาง · 10% เข้ากองทุนอีเวนต์ · เสมอคืนค่าเข้า · ไม่เล่นใน 48 ชม. ถือว่าแพ้</p><button type="button" class="cta" data-act="create">สร้างห้อง' + (n.fun || D.fun ? '' : ' · จ่าย ' + x.fee + ' XP') + '</button></section>'; }
+        (n.game === 'legend' ? '<p class="mut">อ่าน 10 ข้อ + ฟัง 10 ข้อ ภายใน 150 วินาที · 5 คนขึ้นไป: อันดับ 1–3 ได้ 50/30/20% ของกองกลางหลังหัก 10% · 3–4 คน: อันดับ 1–2 ได้ 65/35% · คะแนนเท่ากันใครเร็วกว่าชนะ</p>'
+          : n.game === 'crossword' ? '<p class="mut">เติมคำศัพท์ลงตาราง คำใบ้เป็นภาษาไทย · ถูกมากสุดชนะ คะแนนเท่ากันใครเร็วกว่าชนะ · ผู้ชนะได้ 90% ของกองกลาง</p>'
+          : '<p class="mut">ผู้ชนะได้ 90% ของกองกลาง · 10% เข้ากองทุนอีเวนต์ · เสมอคืนค่าเข้า · ไม่เล่นใน 48 ชม. ถือว่าแพ้</p>') + '<button type="button" class="cta" data-act="create">สร้างห้อง' + (n.fun || D.fun ? '' : ' · จ่าย ' + x.fee + ' XP') + '</button></section>'; }
     return '<section class="card"><div class="row"><h3>เข้าห้องด้วยรหัส</h3></div><div class="join"><input id="jcode" maxlength="4" placeholder="รหัส 4 ตัว" autocapitalize="characters"><button type="button" class="cta sm" data-act="joinCode">เข้า</button></div></section>' +
       '<h3 class="h3">เลือกเกม</h3><div class="games">' + games + '</div>' + form + '<h3 class="h3">การดวลของฉัน</h3>' + list;
   }
@@ -292,14 +295,16 @@
   function vPlay() {
     var P = PLAY;
     if (P.result) { var r = P.result, d = r.duel, res = d.result;
-      var head = d.status === 'done' ? (res && res.draw ? 'เสมอ คืนค่าเข้า' : res && res.winners && res.winners.indexOf(D.me.u) >= 0 ? 'ชนะ! +' + res.prize + ' XP' : res && res.refund ? 'คืนค่าเข้า' : 'แพ้ไปนิดเดียว') : 'ส่งคำตอบแล้ว รอคนอื่นเล่น';
+      var mr = res && res.ranks ? res.ranks.filter(function (x) { return x.u === D.me.u; })[0] : null;
+      var head = d.status === 'done' && mr ? 'อันดับ ' + mr.place + ' จาก ' + res.ranks.length + (mr.amt ? ' +' + mr.amt + ' XP' : '') : d.status === 'done' ? (res && res.draw ? 'เสมอ คืนค่าเข้า' : res && res.winners && res.winners.indexOf(D.me.u) >= 0 ? 'ชนะ! +' + res.prize + ' XP' : res && res.refund ? 'คืนค่าเข้า' : 'แพ้ไปนิดเดียว') : 'ส่งคำตอบแล้ว รอคนอื่นเล่น';
       var wl = res && res.winners && !res.draw ? d.players.filter(function (p) { return res.winners.indexOf(p.u) >= 0 && p.look && p.look.equip && p.look.equip.win; })[0] : null;
       return '<section class="card center' + (wl ? ' winbox' : '') + '">' + (wl ? winFX(wl.look.equip.win) + '<p class="mut">ท่าฉลองของ ' + esc(wl.name) + '</p>' : '') + '<h2 class="big">' + head + '</h2><p class="score">' + r.score + '/' + r.total + '</p>' +
         d.players.map(function (p) { return '<div class="row"><span class="lm">' + (p.look ? mini(p.look, 28) : '') + nameHTML(p.name, p.look) + '</span><b>' + (p.score != null ? p.score : p.done ? '✓' : 'ยังไม่เล่น') + '</b></div>'; }).join('') +
         (r.wrong.length ? '<h3>คำที่ควรทบทวน</h3>' + r.wrong.map(function (w) { return '<div class="row"><span>' + esc(w.w) + (w.rd && w.rd !== w.w ? ' <small class="mut">' + esc(w.rd) + '</small>' : '') + '</span><b>' + esc(w.ok) + '</b></div>'; }).join('') : '<p class="teal-t">ถูกทุกข้อ ยอดเยี่ยม</p>') +
         '<button type="button" class="cta" data-act="donePlay">กลับลานดวล</button></section>';
     }
-    var q = P.qs[P.i], listen = P.game === 'listen', left = P.sec ? Math.max(0, P.sec - Math.floor((Date.now() - P.t0) / 1000)) : 0;
+    if (P.cw) return vCross();
+    var q = P.qs[P.i], listen = P.game === 'listen' || q.m === 'l', left = P.sec ? Math.max(0, P.sec - Math.floor((Date.now() - P.t0) / 1000)) : 0;
     return '<section class="card play"><div class="row"><span>ข้อ ' + (P.i + 1) + '/' + P.qs.length + '</span>' + (P.sec ? '<b class="timer">' + left + ' วิ</b>' : '') + '</div><div class="bar"><i style="width:' + Math.round(P.i / P.qs.length * 100) + '%"></i></div>' +
       (listen ? '<button type="button" class="speak" data-act="speak" aria-label="ฟังอีกครั้ง"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><span>แตะเพื่อฟัง</span></button>' :
         '<div class="qw">' + esc(q.w) + '</div>' + (q.rd && q.rd !== q.w ? '<div class="qr">' + esc(q.rd) + '</div>' : '')) +
@@ -322,6 +327,34 @@
       '<p class="mut">แต้มทีม = XP ที่สมาชิกเรียนได้ในสัปดาห์ + ชนะดวลครั้งละ 50 · อันดับ 1–3 ได้คนละ ' + L.prizes.join(' / ') + ' XP</p></section>';
   }
 
+  /* ---------------- ครอสเวิร์ด ---------------- */
+  function cwCells(i) { var w = PLAY.cw.words[i], out = []; for (var k = 0; k < w.len; k++) out.push((w.x + (w.dir === 'a' ? k : 0)) + ',' + (w.y + (w.dir === 'd' ? k : 0))); return out; }
+  function cwWord(i) { return cwCells(i).map(function (c) { return PLAY.grid[c] || ' '; }).join(''); }
+  function vCross() {
+    var P = PLAY, C = P.cw, sel = cwCells(P.sel), cur = sel[P.pos], used = {}, nums = {};
+    C.words.forEach(function (w, i) { cwCells(i).forEach(function (c) { used[c] = 1; }); nums[w.x + ',' + w.y] = w.no; });
+    var size = Math.floor(Math.min(40, (Math.min(window.innerWidth, 520) - 72 - 3 * (C.w - 1)) / C.w));
+    var cells = ''; for (var y = 0; y < C.h; y++) for (var x = 0; x < C.w; x++) { var k = x + ',' + y;
+      cells += used[k] ? '<button type="button" class="cwc' + (sel.indexOf(k) >= 0 ? ' in' : '') + (k === cur ? ' cur' : '') + '" data-cell="' + k + '">' + (nums[k] ? '<i>' + nums[k] + '</i>' : '') + esc(P.grid[k] || '') + '</button>' : '<span></span>'; }
+    var w = C.words[P.sel], left = P.sec ? Math.max(0, P.sec - Math.floor((Date.now() - P.t0) / 1000)) : 0;
+    var list = function (dir, t) { return '<h4>' + t + '</h4>' + C.words.map(function (x, i) { if (x.dir !== dir) return ''; var done = cwWord(i).indexOf(' ') < 0; return '<button type="button" class="clue' + (i === P.sel ? ' on' : '') + (done ? ' done' : '') + '" data-clue="' + i + '"><b>' + x.no + '</b> ' + esc(x.clue) + ' <small>(' + x.len + ')</small></button>'; }).join(''); };
+    var keys = ['QWERTYUIOP', 'ASDFGHJKL', 'ZXCVBNM'].map(function (row, ri) { return '<div class="kr">' + row.split('').map(function (ch) { return '<button type="button" data-key="' + ch + '">' + ch + '</button>'; }).join('') + (ri === 2 ? '<button type="button" class="wide" data-key="DEL" aria-label="ลบ">⌫</button>' : '') + '</div>'; }).join('');
+    var filled = C.words.filter(function (x, i) { return cwWord(i).indexOf(' ') < 0; }).length;
+    return '<section class="card play"><div class="row"><span>เติมแล้ว ' + filled + '/' + C.words.length + ' คำ</span>' + (P.sec ? '<b class="timer">' + left + ' วิ</b>' : '<small class="mut">ถ้าคะแนนเท่ากัน ใครเร็วกว่าชนะ</small>') + '</div>' +
+      '<div class="cwg" style="grid-template-columns:repeat(' + C.w + ',' + size + 'px);grid-auto-rows:' + size + 'px;font-size:' + Math.round(size * 0.55) + 'px">' + cells + '</div>' +
+      '<div class="cwclue"><b>' + w.no + (w.dir === 'a' ? ' แนวนอน' : ' แนวตั้ง') + '</b> ' + esc(w.clue) + ' · ' + w.len + ' ตัวอักษร</div>' +
+      '<div class="kb">' + keys + '</div>' +
+      '<button type="button" class="cta" data-act="cwSubmit">ส่งคำตอบ</button>' +
+      '<div class="clues">' + list('a', 'แนวนอน') + list('d', 'แนวตั้ง') + '</div></section>';
+  }
+  function cwTap(k) { var P = PLAY, hits = []; P.cw.words.forEach(function (w, i) { var j = cwCells(i).indexOf(k); if (j >= 0) hits.push([i, j]); });
+    if (!hits.length) return; var same = hits.filter(function (h) { return h[0] === P.sel; })[0];
+    var pick = same && cwCells(P.sel)[P.pos] === k && hits.length > 1 ? hits.filter(function (h) { return h[0] !== P.sel; })[0] : same || hits[0];
+    P.sel = pick[0]; P.pos = pick[1]; render(); }
+  function cwKey(ch) { var P = PLAY, cells = cwCells(P.sel);
+    if (ch === 'DEL') { if (!P.grid[cells[P.pos]] && P.pos > 0) P.pos--; delete P.grid[cells[P.pos]]; }
+    else { P.grid[cells[P.pos]] = ch; if (P.pos < cells.length - 1) P.pos++; else { var nx = P.cw.words.map(function (w, i) { return i; }).filter(function (i) { return cwWord(i).indexOf(' ') >= 0; })[0]; if (nx != null && nx !== P.sel) { P.sel = nx; P.pos = cwWord(nx).indexOf(' '); } } }
+    render(); }
   /* ---------------- วาดหน้า ---------------- */
   var NAV = [['home', 'โลก', 'M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6h-6v6H4a1 1 0 01-1-1z'], ['shop', 'ร้าน', 'M4 7h16l-1 13H5zM9 7a3 3 0 016 0'], ['me', 'ตัวฉัน', 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-5 4-7 8-7s7 2 8 7'], ['house', 'บ้าน', 'M4 20V10l8-6 8 6v10zM10 20v-6h4v6'], ['duel', 'ดวล', 'M5 19l9-9M14 5l5 5-9 9H5v-5zM15 15l4 4'], ['friends', 'เพื่อน', 'M8 11a3 3 0 100-6 3 3 0 000 6zM16 11a3 3 0 100-6 3 3 0 000 6zM2 20c1-4 3-5 6-5s5 1 6 5M14 15c3 0 5 1 6 5']];
   function render() {
@@ -341,12 +374,15 @@
     if (ds.shop) { SUB.shop = ds.shop; return render(); }
     if (ds.me) { SUB.me = ds.me; return render(); }
     if (ds.skin) return busy(W('equip', { skin: ds.skin }).then(function (r) { if (act(r)) { D.me.look.skin = r.skin; render(); } }));
-    if (ds.game) { var g = D.games[ds.game]; if (g.soon) return toast('เกมนี้กำลังจะเปิดเร็วๆ นี้'); if (D.me.lv < g.lv) return toast('ต้องเลเวล ' + g.lv + ' ขึ้นไป'); SUB.new = { game: ds.game, lang: 'en', max: 2, mlv: 2, invite: SUB.inviteOne ? [SUB.inviteOne] : [] }; SUB.inviteOne = null; return render(); }
+    if (ds.game) { var g = D.games[ds.game]; if (g.soon) return toast('เกมนี้กำลังจะเปิดเร็วๆ นี้'); if (D.me.lv < g.lv) return toast('ต้องเลเวล ' + g.lv + ' ขึ้นไป'); SUB.new = { game: ds.game, lang: (g.langs && g.langs.indexOf('en') < 0 ? g.langs[0] : 'en'), max: g.maxP ? 8 : 2, mlv: 2, invite: SUB.inviteOne ? [SUB.inviteOne] : [] }; SUB.inviteOne = null; return render(); }
     if (ds.lang && SUB.new) { SUB.new.lang = ds.lang; return render(); }
     if (ds.mlv && SUB.new) { SUB.new.mlv = +ds.mlv; return render(); }
     if (ds.max && SUB.new) { SUB.new.max = +ds.max; return render(); }
     if (ds.inv && SUB.new) { var I = SUB.new.invite, k = I.indexOf(ds.inv); if (k >= 0) I.splice(k, 1); else I.push(ds.inv); return render(); }
     if (ds.ans != null && PLAY) return answer(+ds.ans);
+    if (ds.cell && PLAY && PLAY.cw) return cwTap(ds.cell);
+    if (ds.key && PLAY && PLAY.cw) return cwKey(ds.key);
+    if (ds.clue != null && PLAY && PLAY.cw) { PLAY.sel = +ds.clue; var ww = cwWord(PLAY.sel); PLAY.pos = Math.max(0, ww.indexOf(' ')); return render(); }
     if (ds.slot != null && SUB.edit) { var i = +ds.slot; if (SUB.edit.slots[i]) { SUB.edit.slots[i] = ''; SUB.pick = null; } else SUB.pick = i; return render(); }
     var a = ds.act; if (!a) return;
     switch (a) {
@@ -378,6 +414,7 @@
       case 'close': return busy(W('duelClose', { id: ds.id }).then(function (r) { if (act(r, 'ปิดรับคนแล้ว')) refresh(); }));
       case 'cancel': return busy(W('duelCancel', { id: ds.id }).then(function (r) { if (act(r, 'ยกเลิกแล้ว คืนค่าเข้า')) refresh(); }));
       case 'speak': return speak();
+      case 'cwSubmit': { var empty = PLAY.cw.words.filter(function (w, i) { return cwWord(i).indexOf(' ') >= 0; }).length; if (empty && !confirm('ยังเติมไม่ครบ ' + empty + ' คำ ส่งเลยไหม')) return; return submit(); }
       case 'donePlay': PLAY = null; return refresh();
       case 'newTeam': return busy(W('teamNew', { name: $('#tname').value }).then(function (r) { if (act(r, 'สร้างทีมแล้ว')) { SUB.league = null; render(); } }));
       case 'joinTeam': return busy(W('teamJoin', { code: $('#tcode').value }).then(function (r) { if (act(r, 'เข้าทีมแล้ว')) { SUB.league = null; render(); } }));
@@ -385,15 +422,17 @@
     }
   });
   function join(code) { code = String(code || '').trim().toUpperCase(); if (code.length < 4) return toast('ใส่รหัสห้อง 4 ตัว'); return busy(W('duelJoin', { code: code }).then(function (r) { if (act(r)) { D.bal = r.bal != null ? r.bal : D.bal; startPlay(r.duel.id); } })); }
-  function startPlay(id) { return busy(W('duelPlay', { id: id }).then(function (r) { if (!act(r)) return refresh(); PLAY = { id: id, game: r.game, lang: r.lang, qs: r.qs, sec: r.sec, i: 0, ans: [], t0: Date.now() }; TAB = 'duel'; render(); if (r.game === 'listen') setTimeout(speak, 400); tick(); })); }
+  function startPlay(id) { return busy(W('duelPlay', { id: id }).then(function (r) { if (!act(r)) return refresh(); PLAY = { id: id, game: r.game, lang: r.lang, qs: r.qs, sec: r.sec, i: 0, ans: [], t0: Date.now(), cw: r.cw || null, grid: {}, sel: 0, pos: 0 }; TAB = 'duel'; render(); if (needSpeak()) setTimeout(speak, 400); tick(); })); }
   function tick() { if (!PLAY || !PLAY.sec || PLAY.result) return; var left = PLAY.sec - Math.floor((Date.now() - PLAY.t0) / 1000); var t = $('.timer'); if (t) t.textContent = Math.max(0, left) + ' วิ'; if (left <= 0) return submit(); setTimeout(tick, 500); }
+  function needSpeak() { return PLAY && !PLAY.cw && (PLAY.game === 'listen' || (PLAY.qs[PLAY.i] && PLAY.qs[PLAY.i].m === 'l')); }
   function speak() { if (!PLAY) return; var q = PLAY.qs[PLAY.i]; try { var ss = speechSynthesis; ss.cancel(); var u = new SpeechSynthesisUtterance(q.w); var L = LANGS.filter(function (l) { return l[0] === PLAY.lang; })[0]; u.lang = L ? L[2] : 'en-US'; u.rate = 0.85; ss.speak(u); } catch (e) { toast('เครื่องนี้เล่นเสียงไม่ได้'); } }
   function answer(i) {
     var P = PLAY; if (!P || P.result) return; P.ans[P.i] = i;
     var btn = document.querySelectorAll('.opts button')[i]; if (btn) btn.classList.add('pick');
-    setTimeout(function () { if (P.i < P.qs.length - 1) { P.i++; render(); if (P.game === 'listen') speak(); } else submit(); }, reduce ? 0 : 160);
+    setTimeout(function () { if (P.i < P.qs.length - 1) { P.i++; render(); if (needSpeak()) speak(); } else submit(); }, reduce ? 0 : 160);
   }
-  function submit() { var P = PLAY; if (!P || P.sending) return; P.sending = true; busy(W('duelSubmit', { id: P.id, ans: P.ans, ms: Date.now() - P.t0 }).then(function (r) { if (!act(r)) { PLAY = null; return refresh(); } P.result = r; if (r.duel.status === 'done' && r.duel.result && r.duel.result.winners && r.duel.result.winners.indexOf(D.me.u) >= 0 && !r.duel.result.draw) burst('ชนะ! +' + r.duel.result.prize + ' XP'); render(); })); }
+  function submit() { var P = PLAY; if (!P || P.sending) return; P.sending = true; busy(W('duelSubmit', { id: P.id, ans: P.cw ? P.cw.words.map(function (w, i) { return cwWord(i); }) : P.ans, ms: Date.now() - P.t0 }).then(function (r) { if (!act(r)) { PLAY = null; return refresh(); } P.result = r; var rr = r.duel.result, mr = rr && rr.ranks ? rr.ranks.filter(function (x) { return x.u === D.me.u; })[0] : null;
+      if (r.duel.status === 'done' && mr && mr.amt) burst('อันดับ ' + mr.place + ' +' + mr.amt + ' XP'); else if (r.duel.status === 'done' && rr && rr.winners && rr.winners.indexOf(D.me.u) >= 0 && !rr.draw) burst('ชนะ! +' + rr.prize + ' XP'); render(); })); }
 
   /* ---------------- เริ่ม ---------------- */
   if (!S || !S.token) { location.href = A.loginUrl('/apps/world.html'); return; }
