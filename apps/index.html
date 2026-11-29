@@ -68,7 +68,7 @@ h2{margin:0;font-size:22px}
  </div>
  <div class="sheet" id="v"><div class="spin"></div></div>
 </div>
-<script src="aloof.js?v=20261129a"></script>
+<script src="aloof.js?v=20261129ts"></script>
 <script>
 const A=AloofApps,$=s=>document.querySelector(s),v=$('#v');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -95,7 +95,7 @@ function login(note){hero('ยินดีต้อนรับสู่<br>Aloo
   $('#inv').onclick=()=>invite();
   const sub=async()=>{const u=$('#u').value.trim(),p=$('#p').value;if(!u||!p){$('#m').className='msg err';$('#m').textContent='กรอกชื่อผู้ใช้และรหัสผ่าน';return}
    const b=$('#go');busy(b,'กำลังเข้าสู่ระบบ…');$('#m').textContent='';
-   try{const ts=await A.turnstile($('#ts'));const pw=await A.derive(u,p);let r=await A.api('login',{username:u,pw,ts});if(r.legacy)r=await A.api('login',{username:u,pw,legacy:p,ts});busy(b);if(!r.ok){$('#m').className='msg err';$('#m').textContent=r.msg;return}after(r)}catch(e){busy(b);$('#m').className='msg err';$('#m').textContent='เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'}};
+   try{const ts=await A.turnstile($('#ts'));const pw=await A.derive(u,p);let r=await A.api('login',{username:u,pw,ts});if(r.legacy)r=await A.api('login',{username:u,pw,legacy:p,ts:await A.turnstile($('#ts'))});busy(b);if(!r.ok){$('#m').className='msg err';$('#m').textContent=r.msg;return}after(r)}catch(e){busy(b);$('#m').className='msg err';$('#m').textContent='เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง'}};
   $('#go').onclick=sub;$('#p').onkeydown=e=>{if(e.key==='Enter')sub()};setTimeout(()=>{const x=$('#u');if(x)x.focus()},300)})}
 
 /* ---------- โค้ดเชิญ ---------- */
