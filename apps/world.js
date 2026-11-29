@@ -5,8 +5,8 @@
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var fmt = function (n) { return Number(n || 0).toLocaleString('th-TH'); };
-  var RAR = { c: ['ธรรมดา', '#8C89A6', '#26243A'], r: ['หายาก', '#4EA8F2', '#14263F'], e: ['มหากาพย์', '#B074F5', '#2A1A45'], l: ['ตำนาน', '#F2C14E', '#3A2C0E'], x: ['ลิมิเต็ด', '#F2736B', '#3D1C22'], h: ['เกียรติยศ', '#3DD6B0', '#142E2A'] };
-  var SHOPS = [['wear', 'ห้องเสื้อดาวตก', '#F2736B'], ['home', 'บ้านช่างไม้เมฆ', '#F2C14E'], ['pet', 'ฟาร์มสัตว์วิเศษ', '#B074F5'], ['potion', 'ร้านยาวิเศษ', '#4EA8F2'], ['gacha', 'ตู้กาชาปอง', '#3DD6B0']];
+  var RAR = { c: ['ธรรมดา', '#8C89A6', '#26243A'], r: ['หายาก', '#4EA8F2', '#14263F'], e: ['มหากาพย์', '#B074F5', '#2A1A45'], l: ['ตำนาน', '#F2C14E', '#3A2C0E'], x: ['ลิมิเต็ด', '#F2736B', '#3D1C22'], h: ['เกียรติยศ', '#3DD6B0', '#142E2A'], m: ['ตำนานสูงสุด', '#FF7AB6', '#33123A'] };
+  var SHOPS = [['legend', 'หอตำนาน', '#FF7AB6'], ['fx', 'ร้านแสงสีเวทมนตร์', '#E879F9'], ['wear', 'ห้องเสื้อดาวตก', '#F2736B'], ['home', 'บ้านช่างไม้เมฆ', '#F2C14E'], ['pet', 'สัตว์วิเศษและพาหนะ', '#B074F5'], ['potion', 'ร้านยาวิเศษ', '#4EA8F2'], ['gacha', 'ตู้กาชาปอง', '#3DD6B0']];
   var LANGS = [['en', 'English', 'en-US'], ['zh', '中文', 'zh-CN'], ['ja', '日本語', 'ja-JP'], ['fr', 'Français', 'fr-FR']];
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   try { if (localStorage.getItem('aw_still') === '1') document.documentElement.classList.add('still'); } catch (e) {}
@@ -14,7 +14,7 @@
   /* ---------------- ตัวละคร (SVG ซ้อนชั้น วาดเองทั้งหมด) ---------------- */
   var SKIN = { s1: '#FBE3CF', s2: '#F7DCC4', s3: '#E9BE9A', s4: '#C98E66', s5: '#8D5A3B' };
   var OUT = { o_tee_orange: ['#F2736B', '#C8453F'], o_tee_blue: ['#4EA8F2', '#185FA5'], o_hoodie: ['#7F77DD', '#534AB7', 'hood'], o_explorer: ['#1D9E75', '#0F6E56', 'pockets'], o_sailor: ['#F4F1FF', '#185FA5', 'sailor'],
-    o_meteor: ['#3C3489', '#26215C', 'stars'], o_astro: ['#7F77DD', '#3C3489', 'planet'], o_king: ['#F2C14E', '#B8891F', 'royal'], o_krathong: ['#E24B4A', '#F2C14E', 'thai'] };
+    o_meteor: ['#3C3489', '#26215C', 'stars'], o_astro: ['#7F77DD', '#3C3489', 'planet'], o_king: ['#F2C14E', '#B8891F', 'royal'], o_krathong: ['#E24B4A', '#F2C14E', 'thai'], o_cosmos: ['#1B1650', '#FF7AB6', 'cosmos'] };
   var HAIR = { h_short: ['#2B1B4A', 's'], h_long: ['#7A3E1D', 'l'], h_bun: ['#1d1b33', 'b'], h_curly: ['#5A3A22', 'c'], h_rainbow: ['url(#rb)', 'l'] };
   function outfit(id) {
     var o = OUT[id] || OUT.o_tee_blue, deco = '';
@@ -24,6 +24,7 @@
     if (o[2] === 'thai') deco = '<path d="M76 190h48M78 206h44M80 222h40" stroke="#F2C14E" stroke-width="3" stroke-dasharray="4 4"/><path d="M100 178l8 10h-16z" fill="#F2C14E"/>';
     if (o[2] === 'sailor') deco = '<path d="M80 178l20 22 20-22" fill="#185FA5"/><path d="M96 200h8l-4 8z" fill="#E24B4A"/>';
     if (o[2] === 'pockets') deco = '<rect x="80" y="200" width="14" height="12" rx="2" fill="#0F6E56"/><rect x="106" y="200" width="14" height="12" rx="2" fill="#0F6E56"/><path d="M100 178v60" stroke="#9FE1CB" stroke-width="2"/>';
+    if (o[2] === 'cosmos') deco = '<path class="shine" d="M66 236q34-40 68-50" stroke="#7F77DD" stroke-width="10" fill="none" opacity=".55"/><circle class="tw" cx="84" cy="200" r="3" fill="#fff"/><circle class="tw" cx="116" cy="222" r="2.5" fill="#F7D98A" style="animation-delay:.7s"/><circle class="tw" cx="98" cy="236" r="2" fill="#5FD4F5" style="animation-delay:1.3s"/><g class="spin"><circle cx="104" cy="206" r="7" fill="#F2C14E"/><ellipse cx="104" cy="206" rx="13" ry="3" fill="none" stroke="#FF7AB6" stroke-width="2"/></g>';
     if (o[2] === 'hood') deco = '<path d="M78 180q22 10 44 0" stroke="#3C3489" stroke-width="6" fill="none"/><path d="M96 186v16M104 186v16" stroke="#EEEDFE" stroke-width="2"/>';
     return '<path d="M58 252c3-50 18-82 42-82s39 32 42 82z" fill="' + o[0] + '"/><path d="M58 252c3-50 18-82 42-82" fill="none" stroke="' + o[1] + '" stroke-width="3"/><path d="M142 252c-3-50-18-82-42-82" fill="none" stroke="' + o[1] + '" stroke-width="3"/>' + deco;
   }
@@ -61,15 +62,55 @@
     else return '';
     return '<g transform="translate(' + x + ' ' + y + ') scale(' + s + ')"><g class="hop">' + g + '</g></g>';
   }
+  /* ---------- ของสวยใหม่: ออร่า พาหนะ ท่าฉลอง กรอบ ฉายา (ไม่มีผลกับดวล) ---------- */
+  function aura(id) {
+    var c = '<g transform="translate(100 160)">', e = '</g>';
+    switch (id) {
+      case 'a_spark': return c + [[-70, -60], [66, -40], [-58, 40], [70, 50], [0, -100], [-80, -10]].map(function (p, i) { return '<path class="tw" style="animation-delay:' + (i * .35) + 's" d="M' + p[0] + ' ' + (p[1] - 8) + 'l3 5 5 3-5 3-3 5-3-5-5-3 5-3z" fill="#F7D98A"/>'; }).join('') + e;
+      case 'a_bubble': return c + [[-66, 40, '#5FD4F5'], [70, 20, '#FF7AB6'], [-74, -30, '#F2C14E'], [60, -70, '#4ADE80'], [-20, -98, '#B074F5']].map(function (p, i) { return '<circle class="rise" style="animation-delay:' + (i * .6) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="9" fill="none" stroke="' + p[2] + '" stroke-width="2.5"/>'; }).join('') + e;
+      case 'a_aurora': return c + '<g class="spin"><circle r="92" fill="none" stroke="#5DCAA5" stroke-width="6" stroke-dasharray="40 18" opacity=".8"/></g><g class="spinr"><circle r="78" fill="none" stroke="#B074F5" stroke-width="4" stroke-dasharray="22 14" opacity=".8"/></g>' + e;
+      case 'a_sakura': return c + '<g class="spin">' + [0, 60, 120, 180, 240, 300].map(function (a) { return '<ellipse transform="rotate(' + a + ') translate(0 -88)" rx="7" ry="4.5" fill="#F4C0D1"/>'; }).join('') + '</g><g class="spinr">' + [30, 150, 270].map(function (a) { return '<ellipse transform="rotate(' + a + ') translate(0 -70)" rx="6" ry="4" fill="#ED93B1"/>'; }).join('') + '</g>' + e;
+      case 'a_fire': return c + '<path class="flk" d="M-70 96q-22-60 6-96q2 34 18 44q-8-52 22-80q-4 50 24 72q10-24 4-46q34 40 14 106z" fill="#EF9F27" opacity=".75"/><path class="flk" style="animation-delay:.3s" d="M-46 96q-6-40 16-60q4 24 14 28q2-26 20-40q2 34 18 46q6 14 0 26z" fill="#FAC775" opacity=".85"/>' + e;
+      case 'a_thunder': return c + '<circle class="glow" r="88" fill="#4EA8F2" opacity=".18"/><path class="zap" d="M-76-70l22 30-14 6 24 34" stroke="#8CC8F7" stroke-width="5" fill="none" stroke-linejoin="round"/><path class="zap" style="animation-delay:.5s" d="M74-60l-20 26 14 8-22 32" stroke="#E6F1FB" stroke-width="5" fill="none" stroke-linejoin="round"/>' + e;
+      case 'a_galaxy': return c + '<circle r="96" fill="#2A1F6B" opacity=".55"/><g class="spin"><circle r="96" fill="none" stroke="#7F77DD" stroke-width="3" stroke-dasharray="4 12"/><circle cy="-96" r="6" fill="#F2C14E"/><circle cx="96" r="4.5" fill="#5FD4F5"/><circle cx="-96" r="4.5" fill="#FF7AB6"/></g><g class="spinr"><circle r="76" fill="none" stroke="#5FD4F5" stroke-width="2" stroke-dasharray="2 16"/><circle cy="76" r="4" fill="#fff"/></g>' +
+        [[-60, -84], [70, -70], [84, 60], [-86, 50], [10, -108]].map(function (p, i) { return '<circle class="tw" style="animation-delay:' + (i * .4) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="2.5" fill="#fff"/>'; }).join('') + e;
+    } return '';
+  }
+  function mount(id) {
+    switch (id) {
+      case 'm_cloud': return '<g class="bob2"><path d="M34 262q6-26 34-20q12-22 40-10q26-12 40 10q24-4 30 18q-2 10-12 10h-120q-14 0-12-8z" fill="#EEF4FF"/><path d="M40 262h140" stroke="#C9D8F7" stroke-width="3"/></g>';
+      case 'm_carpet': return '<g class="bob2"><path d="M26 238l148 0l14 18l-148 0z" fill="#B8241F"/><path d="M34 242l136 0l9 10l-136 0z" fill="none" stroke="#F2C14E" stroke-width="2.5" stroke-dasharray="6 4"/><path d="M26 238l-8 8M40 256l-8 8M174 238l8-6M188 256l8-6" stroke="#F2C14E" stroke-width="3"/></g>';
+      case 'm_tuktuk': return '<rect x="30" y="196" width="150" height="58" rx="14" fill="#F2C14E"/><path d="M30 196q75-34 150 0z" fill="#B8891F"/><rect x="150" y="206" width="26" height="22" rx="4" fill="#8CC8F7"/><path class="shine" d="M40 214h100" stroke="#FFF3C4" stroke-width="3"/><circle cx="56" cy="256" r="12" fill="#26215C"/><circle cx="56" cy="256" r="5" fill="#C9C6DD"/><circle cx="158" cy="256" r="12" fill="#26215C"/><circle cx="158" cy="256" r="5" fill="#C9C6DD"/>';
+      case 'm_longtail': return '<g class="bob2"><path d="M14 228q90 28 196-10l-12 26q-86 30-170 6z" fill="#B8891F"/><path d="M20 230q90 26 186-10" stroke="#FFF3C4" stroke-width="3" fill="none"/><path d="M200 220q10-30 2-44" stroke="#F2C14E" stroke-width="5" fill="none"/><path d="M196 178l14-8 2 14z" fill="#E24B4A"/><path d="M200 214l2-10M204 212l6-8" stroke="#4ADE80" stroke-width="3"/><path class="shine" d="M40 240q70 14 150-6" stroke="#FAC775" stroke-width="2.5" fill="none"/></g><path d="M0 262q30-8 60 0t60 0t60 0t60 0" stroke="#5FD4F5" stroke-width="3" fill="none" opacity=".7"/>';
+      case 'm_cosmodragon': return '<g class="bob2"><path d="M4 250q40-40 96-30q56-10 96 30q-24 14-48 6q-24 16-48 4q-24 12-48-2q-24 8-48-8z" fill="#3C3489"/><path d="M190 238q34-6 44-40q-2 30-24 46z" fill="#3C3489"/><circle cx="226" cy="196" r="15" fill="#534AB7"/><circle cx="231" cy="193" r="3.5" fill="#F2C14E"/><path d="M218 184l-5-14 11 10zM232 182l5-14 1 15z" fill="#F2C14E"/><path class="wl" d="M70 226q-10-40 20-56q-2 26 14 44z" fill="#7F77DD"/><circle class="tw" cx="40" cy="244" r="2.5" fill="#F7D98A"/><circle class="tw" style="animation-delay:.8s" cx="150" cy="248" r="2.5" fill="#5FD4F5"/></g>';
+    } return '';
+  }
+  var FRAME = { fr_mint: 'fr-mint', fr_rainbow: 'fr-rainbow', fr_gold: 'fr-gold', fr_diamond: 'fr-diamond' };
+  function mini(look, size) { var e = (look && look.equip) || {}; size = size || 44;
+    return '<span class="mini-av ' + (FRAME[e.frame] || '') + '" style="width:' + (size + 8) + 'px;height:' + (size + 8) + 'px">' + avatarSVG(look, { w: size, h: Math.round(size * 1.3), nopet: true, still: true, noaura: true }) + '</span>'; }
+  var TITLE_C = { n_traveler: 'tt-purple', n_wordking: 'tt-gold', n_mathsage: 'tt-teal', n_andaman: 'tt-rainbow' };
+  function nameHTML(name, look) { var t = ((look && look.equip) || {}).title, it = t && D.items[t];
+    return '<b class="' + (TITLE_C[t] ? 'nm-' + TITLE_C[t] : '') + '">' + esc(name) + '</b>' + (it ? ' <span class="ttl ' + TITLE_C[t] + '">' + esc(it.tt || '') + '</span>' : ''); }
+  function winFX(id) {
+    var svg = function (inner) { return '<svg class="winfx" viewBox="0 0 320 200" aria-hidden="true">' + inner + '</svg>'; };
+    switch (id) {
+      case 'w_confetti': return svg([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (i) { return '<rect class="fall" style="animation-delay:' + (i * .18) + 's" x="' + (14 + i * 26) + '" y="0" width="8" height="12" rx="2" fill="' + ['#F2736B', '#F2C14E', '#5FD4F5', '#4ADE80', '#B074F5', '#FF7AB6'][i % 6] + '"/>'; }).join(''));
+      case 'w_fireworks': return svg([[70, 60, '#FF7AB6', 0], [240, 70, '#F2C14E', .6], [160, 40, '#5FD4F5', 1.1]].map(function (f) { return '<circle class="fw" style="animation-delay:' + f[3] + 's" cx="' + f[0] + '" cy="' + f[1] + '" r="36" fill="none" stroke="' + f[2] + '" stroke-width="4" stroke-dasharray="3 7"/>'; }).join(''));
+      case 'w_sakura': return svg([0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map(function (i) { return '<ellipse class="fall" style="animation-delay:' + (i * .3) + 's" cx="' + (20 + i * 31) + '" cy="0" rx="7" ry="4.5" fill="' + (i % 2 ? '#F4C0D1' : '#ED93B1') + '"/>'; }).join(''));
+      case 'w_rainbow': return svg(['#F2736B', '#F2C14E', '#4ADE80', '#5FD4F5', '#B074F5'].map(function (c, i) { return '<path class="draw" style="animation-delay:' + (i * .12) + 's" d="M30 190a130 130 0 0 1 260 0" transform="translate(0 ' + (i * 9) + ')" stroke="' + c + '" stroke-width="8" fill="none"/>'; }).join(''));
+      case 'w_dragon': return svg('<g class="fly"><path d="M10 120q60-50 120-30q40 10 50-10q-6 40-50 44q-60 6-120-4z" fill="#E24B4A"/><circle cx="182" cy="82" r="14" fill="#F2736B"/><circle cx="186" cy="78" r="3" fill="#2A1F05"/><path d="M60 100q-6-40 26-50q-4 26 10 40z" fill="#F2C14E"/></g><path class="flk" d="M196 86q40-6 70 10q-30 4-70 0z" fill="#F2C14E"/><text class="shine" x="300" y="160" text-anchor="end" fill="#FFF3C4" font-size="30" font-weight="700" font-family="Prompt">ชนะ</text>');
+    } return '';
+  }
   function avatarSVG(look, o) {
     o = o || {}; look = look || {}; var e = look.equip || {}, skin = SKIN[look.skin] || SKIN.s2, w = o.w || 200, h = o.h || 270;
     var body = '<g class="' + (o.still ? '' : 'bob') + '">' + backItem(e.back) + hairBack(e.hair) + outfit(e.outfit) +
       '<circle cx="100" cy="122" r="46" fill="' + skin + '"/>' + hairFront(e.hair) +
       '<g class="blink"><circle cx="84" cy="126" r="5.5" fill="#1d1b33"/><circle cx="116" cy="126" r="5.5" fill="#1d1b33"/></g><circle cx="86" cy="124" r="1.8" fill="#fff"/><circle cx="118" cy="124" r="1.8" fill="#fff"/>' +
       '<ellipse cx="76" cy="140" rx="7" ry="4.5" fill="#F2A1A1" opacity=".55"/><ellipse cx="124" cy="140" rx="7" ry="4.5" fill="#F2A1A1" opacity=".55"/><path d="M92 144q8 7 16 0" stroke="#1d1b33" stroke-width="3" fill="none" stroke-linecap="round"/>' + headItem(e.head) + '</g>';
-    var petG = o.nopet ? '' : pet(e.pet, 150, 210, 0.95);
-    return '<svg viewBox="0 0 ' + (o.nopet ? 200 : 230) + ' 270" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(o.label || 'อวาตาร์') + '"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#F2736B"/><stop offset=".33" stop-color="#F2C14E"/><stop offset=".66" stop-color="#5DCAA5"/><stop offset="1" stop-color="#7F77DD"/></linearGradient></defs>' +
-      '<ellipse cx="100" cy="258" rx="58" ry="8" fill="#000" opacity=".25"/>' + body + petG + '</svg>';
+    var petG = o.nopet ? '' : pet(e.pet, 150, 210, 0.95), au = o.noaura ? '' : aura(e.aura), mo = o.nopet ? '' : mount(e.mount);
+    var vb = (au || mo) ? '-20 30 260 250' : '0 0 ' + (o.nopet ? 200 : 230) + ' 270';
+    return '<svg viewBox="' + vb + '" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(o.label || 'อวาตาร์') + '"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#F2736B"/><stop offset=".33" stop-color="#F2C14E"/><stop offset=".66" stop-color="#5DCAA5"/><stop offset="1" stop-color="#7F77DD"/></linearGradient></defs>' +
+      au + '<ellipse cx="100" cy="258" rx="58" ry="8" fill="#000" opacity=".25"/>' + body + mo + petG + '</svg>';
   }
 
   /* ---------------- บ้าน (ห้องสามมิติ) ---------------- */
@@ -86,6 +127,11 @@
       case 'f_moonlamp': return '<path d="M0 20v-46M-8 20h16" stroke="#C9C6DD" stroke-width="3"/><path d="M-12-34a14 14 0 1 0 24 0a10 10 0 1 1-24 0z" fill="#F2C14E"/><circle class="glow" cx="0" cy="-30" r="22" fill="#F2C14E" opacity=".25"/>';
       case 'f_observatory': return '<path d="M-24 18v-22h48v22z" fill="#3C3489"/><path d="M-24-4a24 24 0 0 1 48 0z" fill="#7F77DD"/><path d="M4-18l22-14" stroke="#EEEDFE" stroke-width="5"/><circle class="tw" cx="30" cy="-40" r="2.5" fill="#F7D98A"/>';
       case 'f_magicshelf': return '<path d="M-28 22v-60h56v60z" fill="#5A3A22"/><path d="M-28-18h56M-28 2h56" stroke="#3D2616" stroke-width="3"/><path d="M-22-36h6v16h-6zM-14-34h6v14h-6zM-4-37h6v17h-6zM6-35h6v15h-6zM16-36h6v16h-6z" fill="#B074F5"/><path d="M-22-16h6v16h-6zM-12-14h6v14h-6zM0-15h6v15h-6zM12-16h6v16h-6z" fill="#F2C14E"/><circle class="glow" cx="0" cy="-10" r="34" fill="#F2C14E" opacity=".18"/>';
+      case 'f_lanterns': return '<path d="M-36-40q36 14 72 0" stroke="#7A5C46" stroke-width="2" fill="none"/>' + [[-24, -30, '#F2736B'], [0, -24, '#F2C14E'], [24, -30, '#FF7AB6']].map(function (l, i) { return '<g class="sway" style="animation-delay:' + (i * .4) + 's"><ellipse cx="' + l[0] + '" cy="' + (l[1] + 12) + '" rx="8" ry="11" fill="' + l[2] + '"/><circle class="glow" cx="' + l[0] + '" cy="' + (l[1] + 12) + '" r="14" fill="' + l[2] + '" opacity=".25"/></g>'; }).join('');
+      case 'f_lighttree': return '<path d="M-4 22v-30h8v30z" fill="#5A3A22"/><circle cx="0" cy="-18" r="26" fill="#0F6E56"/><circle class="glow" cx="0" cy="-18" r="34" fill="#5DCAA5" opacity=".2"/>' + [[-12, -26], [10, -30], [14, -10], [-14, -8], [0, -40]].map(function (p, i) { return '<circle class="tw" style="animation-delay:' + (i * .3) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="#C8FFEA"/>'; }).join('');
+      case 'f_waterfall': return '<path d="M-26 20v-58h52v58z" fill="#5F5E5A"/><path d="M-14-38h28v56h-28z" fill="#5FD4F5" opacity=".75"/><path class="flow" d="M-8-36v52M0-38v54M8-36v52" stroke="#E6F1FB" stroke-width="2.5" stroke-dasharray="6 6"/><ellipse cx="0" cy="22" rx="30" ry="6" fill="#9FE1CB" opacity=".7"/>';
+      case 'f_milkyway': return '<ellipse cx="0" cy="-10" rx="40" ry="26" fill="#1B1640"/><path class="shine" d="M-36 0q36-30 72-12" stroke="#AFA9EC" stroke-width="9" fill="none" opacity=".4"/>' + [[-22, -20], [6, -26], [24, -8], [-8, 2], [16, -30]].map(function (p, i) { return '<circle class="tw" style="animation-delay:' + (i * .35) + 's" cx="' + p[0] + '" cy="' + p[1] + '" r="2" fill="' + (i % 2 ? '#F7D98A' : '#fff') + '"/>'; }).join('');
+      case 'f_throne': return '<circle class="glow" cx="0" cy="-16" r="40" fill="#FF7AB6" opacity=".18"/><path d="M-22 22v-54q22-20 44 0v54z" fill="#3C3489"/><path d="M-22-32q22-20 44 0" stroke="#F2C14E" stroke-width="4" fill="none"/><path d="M-26 22v-18h52v18z" fill="#F2C14E"/><path class="tw" d="M0-48l3 6 6 1-4 4 1 6-6-3-6 3 1-6-4-4 6-1z" fill="#FFF3C4"/><circle cx="-12" cy="-10" r="3" fill="#5FD4F5"/><circle cx="12" cy="-10" r="3" fill="#FF7AB6"/>';
     } return '';
   }
   function roomSVG(h, o) {
@@ -112,14 +158,23 @@
     else if (it.slot === 'pet') sv = '<svg viewBox="-6 -10 70 70" width="56" height="56">' + pet(id, 0, 0, 1) + '</svg>';
     else if (it.slot === 'theme') { var t = THEME[id] || THEME.t_basic; sv = '<svg viewBox="0 0 56 56" width="56" height="56"><path d="M28 6L52 18V40L28 52L4 40V18Z" fill="' + t[2] + '"/><path d="M28 6L4 18V34L28 22Z" fill="' + t[0] + '"/><path d="M28 6L52 18V34L28 22Z" fill="' + t[1] + '"/></svg>'; }
     else if (it.slot === 'furni') sv = '<svg viewBox="-42 -46 84 84" width="56" height="56">' + furni(id) + '</svg>';
+    else if (it.slot === 'aura') sv = '<svg viewBox="-10 50 220 220" width="56" height="56">' + aura(id) + '<circle cx="100" cy="150" r="26" fill="' + SKIN.s2 + '"/></svg>';
+    else if (it.slot === 'mount') sv = '<svg viewBox="0 150 240 120" width="56" height="56">' + mount(id) + '</svg>';
+    else if (it.slot === 'win') sv = winFX(id).replace('class="winfx" viewBox="0 0 320 200"', 'viewBox="0 0 320 200" width="56" height="56"');
+    else if (it.slot === 'frame') sv = '<span class="mini-av ' + FRAME[id] + '" style="width:48px;height:48px"></span>';
+    else if (it.slot === 'title') sv = '<span class="ttl big ' + TITLE_C[id] + '">' + esc(it.tt) + '</span>';
     else if (it.slot === 'use') sv = '<svg viewBox="0 0 56 56" width="56" height="56"><path d="M22 8h12v10l10 14v14a4 4 0 0 1-4 4H16a4 4 0 0 1-4-4V32l10-14z" fill="' + (id === 'c_boost2' ? '#B074F5' : '#4EA8F2') + '"/><path d="M22 8h12" stroke="#fff" stroke-width="3"/><path class="tw" d="M28 30l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#FFF3C4"/></svg>';
     return sv;
   }
+  function reqTxt(it) { if (!it.req) return ''; var need = [];
+    if (it.req.lv && D.me.lv < it.req.lv) need.push('เลเวล ' + it.req.lv); if (it.req.streak && (D.me.streak || 0) < it.req.streak) need.push('ไฟ ' + it.req.streak + ' วัน');
+    return need.length ? 'ปลดล็อก: ' + need.join(' + ') : ''; }
   function itemCard(id, act) {
-    var it = D.items[id], r = RAR[it.r], own = D.owned[id], st = D.stock[id];
+    var it = D.items[id], r = RAR[it.r], own = D.owned[id], st = D.stock[id], lock = !own && reqTxt(it);
     var price = it.shop === 'honor' ? 'ทำให้ได้เท่านั้น' : (own && it.slot !== 'use' ? 'มีแล้ว' : fmt(it.p) + ' XP');
-    return '<button type="button" class="ic" data-act="' + (act || 'item') + '" data-id="' + id + '" style="border-color:' + r[1] + ';background:' + r[2] + (it.r === 'l' ? ';box-shadow:0 0 18px rgba(242,193,78,.25)' : '') + '">' +
-      '<span class="th">' + thumb(id) + '</span><b>' + esc(it.n) + '</b><small style="color:' + r[1] + '">' + r[0] + (st != null ? ' · เหลือ ' + st : '') + '</small><small class="pr">' + price + (own && it.slot === 'use' ? ' · มี ' + own : '') + '</small></button>';
+    return '<button type="button" class="ic' + (it.r === 'm' ? ' myth' : '') + (lock ? ' lock' : '') + '" data-act="' + (act || 'item') + '" data-id="' + id + '" style="border-color:' + r[1] + ';background:' + r[2] + (it.r === 'l' ? ';box-shadow:0 0 18px rgba(242,193,78,.25)' : '') + '">' +
+      '<span class="th">' + thumb(id) + '</span><b>' + esc(it.n) + '</b><small style="color:' + r[1] + '">' + r[0] + (st != null ? ' · เหลือ ' + st + '/' + it.stock : '') + '</small>' +
+      (lock ? '<small class="lk">' + lock + '</small>' : '') + '<small class="pr">' + price + (own && it.slot === 'use' ? ' · มี ' + own : '') + '</small></button>';
   }
 
   /* ---------------- เรียก API ---------------- */
@@ -135,7 +190,7 @@
 
   /* ---------------- หน้าต่างๆ ---------------- */
   function head() {
-    return '<header class="top"><div class="me">' + avatarSVG(D.me.look, { w: 44, h: 58, nopet: true, still: true }) + '<div><b>' + esc(D.me.name) + '</b><small>เลเวล ' + D.me.lv + ' · ไฟ ' + (D.me.streak || 0) + ' วัน</small></div></div>' +
+    return '<header class="top"><div class="me">' + mini(D.me.look, 44) + '<div><span>' + nameHTML(D.me.name, D.me.look) + '</span><small>เลเวล ' + D.me.lv + ' · ไฟ ' + (D.me.streak || 0) + ' วัน</small></div></div>' +
       '<div class="wal"><svg width="16" height="16" viewBox="0 0 24 24" fill="#F2C14E" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z"/></svg><span>' + fmt(D.bal) + '</span></div></header>';
   }
   function vHome() {
@@ -143,11 +198,13 @@
     return '<section class="hero"><div class="scene">' + sceneSVG() + '</div>' +
       '<div class="pill-row"><span class="pill gold">XP ใช้ได้ ' + fmt(D.bal) + '</span><span class="pill">XP สะสม ' + fmt(D.me.xp) + '</span><span class="pill teal">พลัง +' + pct + '%</span></div></section>' +
       '<div class="grid2">' +
-      '<button type="button" class="tile" data-go="shop"><b>ถนนช้อปปิ้ง</b><small>5 ร้าน ของใหม่ทุกสัปดาห์</small></button>' +
+      '<button type="button" class="tile" data-go="shop"><b>ถนนช้อปปิ้ง</b><small>7 ร้าน มีหอตำนานด้วย</small></button>' +
       '<button type="button" class="tile" data-go="duel"><b>ลานดวล</b><small>' + (D.duels.filter(function (d) { return d.status !== 'done' && d.status !== 'cancel' && (!d.me || !d.me.done); }).length || 'ท้าเพื่อน') + (D.duels.length ? ' ดวลที่รออยู่' : '') + '</small></button>' +
       '<button type="button" class="tile" data-go="house"><b>บ้านของฉัน</b><small>ความงาม ' + fmt(D.me.beauty) + ' · ' + (D.likes || 0) + ' ถูกใจ</small></button>' +
       '<button type="button" class="tile" data-go="friends"><b>เพื่อนและทีม</b><small>' + D.friends.length + ' เพื่อน · โค้ด ' + esc(D.code) + '</small></button></div>' +
-      (D.gachaFree ? '<button type="button" class="cta teal" data-act="gacha">หมุนกาชาปองฟรีวันนี้</button>' : '') +
+      '<section class="card"><div class="row"><b>XP จากการเรียนวันนี้</b><b class="gold-t">' + fmt(D.today) + '/' + fmt(D.dayCap) + '</b></div><div class="bar"><i style="width:' + Math.min(100, Math.round(D.today / D.dayCap * 100)) + '%"></i></div>' +
+      '<p class="mut">รับได้วันละไม่เกิน ' + fmt(D.dayCap) + ' XP เพื่อให้ทุกคนเรียนสม่ำเสมอ' + (D.pending ? ' · ยังมี ' + fmt(D.pending) + ' XP รอเข้ากระเป๋าวันถัดไป ไม่หายไปไหน' : '') + '</p></section>' +
+      (D.gachaFree ? (D.today >= D.gachaNeed ? '<button type="button" class="cta teal" data-act="gacha">หมุนกาชาปองฟรีวันนี้</button>' : '<p class="mut center">เรียนให้ได้ ' + D.gachaNeed + ' XP วันนี้ แล้วหมุนกาชาปองฟรีได้ 1 ครั้ง (ตอนนี้ ' + D.today + ')</p>') : '') +
       '<section class="card"><h3>พลังที่ใช้อยู่</h3>' + (pk.parts.length ? pk.parts.map(function (p) { return '<div class="row"><span>' + esc(p[0]) + '</span><b class="teal-t">+' + Math.round(p[1] * 100) + '%</b></div>'; }).join('') : '<p class="mut">ยังไม่มี — ใส่สัตว์เลี้ยงหรือวางของพลังในบ้าน แล้วเรียนจะได้ XP มากขึ้น</p>') +
       '<p class="mut">พลังรวมสูงสุด +30% (ไม่นับยา) · ช่วยการเรียนเท่านั้น ไม่มีผลกับการดวล</p></section>' +
       '<section class="card"><h3>สมุดสะสมเซ็ต</h3>' + D.sets.map(function (s) { return '<div class="setrow"><div class="row"><span>' + esc(s.n) + '</span><b>' + s.have + '/' + s.items.length + '</b></div><div class="bar"><i style="width:' + Math.round(s.have / s.items.length * 100) + '%"></i></div><small class="mut">ครบเซ็ต: XP ทุกอย่าง +' + Math.round(s.bonus * 100) + '% ถาวร · ' + s.items.map(function (id) { return (D.owned[id] ? '✓ ' : '') + esc(D.items[id].n); }).join(' · ') + '</small></div>'; }).join('') + '</section>' +
@@ -167,20 +224,26 @@
     if (cur === 'gacha') {
       var tot = D.gachaOdds.reduce(function (a, g) { return a + g.w; }, 0);
       return tabs + '<section class="card center"><h3>ตู้กาชาปองนักเรียนขยัน</h3><svg viewBox="0 0 120 150" width="140" aria-hidden="true"><rect x="20" y="10" width="80" height="80" rx="40" fill="#14302A" stroke="#3DD6B0" stroke-width="3"/><circle class="tw" cx="44" cy="44" r="10" fill="#F2736B"/><circle class="tw" cx="70" cy="38" r="10" fill="#F2C14E" style="animation-delay:.4s"/><circle class="tw" cx="60" cy="64" r="10" fill="#B074F5" style="animation-delay:.8s"/><rect x="26" y="88" width="68" height="52" rx="10" fill="#3DD6B0"/><circle cx="60" cy="112" r="10" fill="#142E2A"/></svg>' +
-        (D.gachaFree ? '<button type="button" class="cta teal" data-act="gacha">หมุนฟรี</button>' : '<p class="mut">วันนี้หมุนแล้ว มาใหม่พรุ่งนี้</p>') +
+        (!D.gachaFree ? '<p class="mut">วันนี้หมุนแล้ว มาใหม่พรุ่งนี้</p>' : D.today >= D.gachaNeed ? '<button type="button" class="cta teal" data-act="gacha">หมุนฟรี</button>' : '<p class="mut">เรียนให้ได้ ' + D.gachaNeed + ' XP วันนี้ก่อน (ตอนนี้ ' + D.today + ') แล้วกลับมาหมุนฟรี</p>') +
         '<p class="mut">หมุนฟรีวันละ 1 ครั้งเท่านั้น ใช้ XP หมุนไม่ได้</p><div class="odds">' + D.gachaOdds.map(function (g) { return '<span>' + (g.item ? 'ของธรรมดา 1 ชิ้น' : '+' + g.xp + ' XP') + ' <b>' + Math.round(g.w / tot * 100) + '%</b></span>'; }).join('') + '</div></section>';
     }
+    var intro = cur === 'legend' ? '<section class="card myth-card"><h3>หอตำนาน</h3><p class="mut">ของระดับตำนานสูงสุดมีชิ้นละ 50 ชิ้นในโลก หมดแล้วหมดเลย ไม่ผลิตเพิ่ม ทุกชิ้นมีเลขประจำ และชื่อเจ้าของขึ้นหอเกียรติยศ · ต้องเลเวล 30 และเรียนต่อเนื่อง 30 วันจึงซื้อได้</p></section>'
+      : cur === 'fx' ? '<p class="mut center">ของในร้านนี้เพื่อความสวยและความเท่เท่านั้น ไม่เพิ่มคะแนนดวล · เพื่อนเห็นในลีก ห้องดวล และตอนมาเยี่ยมบ้าน</p>' : '';
+    var fame = cur === 'legend' ? '<section class="card"><h3>หอเกียรติยศ</h3>' + (SUB.fame ? (SUB.fame.length ? SUB.fame.map(function (f) { var rr = RAR[f.r]; return '<div class="row"><span><b style="color:' + rr[1] + '">' + esc(f.n) + (f.no ? ' #' + String(f.no).padStart(3, '0') : '') + '</b><br><small class="mut">' + esc(f.name) + ' · ' + new Date(f.t).toLocaleDateString('th-TH') + '</small></span></div>'; }).join('') : '<p class="mut">ยังไม่มีใครเป็นเจ้าของ คนแรกจะได้เลข #001</p>') : '<p class="mut">กำลังโหลด…</p>') + '</section>' : '';
+    if (cur === 'legend' && !SUB.fame && !SUB.fameLoading) { SUB.fameLoading = true; W('fame').then(function (r) { SUB.fameLoading = false; SUB.fame = (r && r.list) || []; if (TAB === 'shop' && SUB.shop === 'legend') render(); }); }
     var ids = Object.keys(D.items).filter(function (id) { var it = D.items[id]; return it.shop === cur && it.p > 0; }).sort(function (a, b) { return D.items[a].p - D.items[b].p; });
     var lim = Object.keys(D.stock || {}).filter(function (id) { return D.items[id].shop === cur; });
-    return tabs + (lim.length ? '<div class="limited">' + lim.map(function (id) { return '<span><b>ลิมิเต็ด</b> ' + esc(D.items[id].n) + ' เหลือ ' + D.stock[id] + '/' + D.items[id].stock + ' ชิ้น</span>'; }).join('') + '</div>' : '') +
+    return tabs + intro + (lim.length && cur !== 'legend' ? '<div class="limited">' + lim.map(function (id) { return '<span><b>ลิมิเต็ด</b> ' + esc(D.items[id].n) + ' เหลือ ' + D.stock[id] + '/' + D.items[id].stock + ' ชิ้น</span>'; }).join('') + '</div>' : '') +
       '<div class="items">' + ids.map(function (id) { return itemCard(id); }).join('') + '</div>' +
-      (cur === 'potion' && D.boost && new Date(D.boost.until) > new Date() ? '<p class="mut center">กำลังออกฤทธิ์: ' + esc(D.boost.n) + ' ถึง ' + new Date(D.boost.until).toLocaleString('th-TH') + '</p>' : '');
+      fame + (cur === 'potion' && D.boost && new Date(D.boost.until) > new Date() ? '<p class="mut center">กำลังออกฤทธิ์: ' + esc(D.boost.n) + ' ถึง ' + new Date(D.boost.until).toLocaleString('th-TH') + '</p>' : '');
   }
   function vMe() {
     var cur = SUB.me || 'outfit';
-    var slots = [['outfit', 'ชุด'], ['hair', 'ผม'], ['head', 'หัว'], ['back', 'หลัง'], ['pet', 'สัตว์']];
+    var slots = [['outfit', 'ชุด'], ['hair', 'ผม'], ['head', 'หัว'], ['back', 'หลัง'], ['pet', 'สัตว์'], ['aura', 'ออร่า'], ['mount', 'พาหนะ'], ['frame', 'กรอบ'], ['title', 'ฉายา'], ['win', 'ท่าฉลอง']];
     var owned = Object.keys(D.owned).filter(function (id) { return D.items[id] && D.items[id].slot === cur; });
-    return '<section class="dress">' + avatarSVG(D.me.look, { w: 220, h: 260 }) + '</section>' +
+    var winPrev = cur === 'win' && (D.equip || {}).win ? '<section class="card center winbox">' + winFX(D.equip.win) + '<p class="mut">คู่ดวลจะเห็นท่านี้ตอนคุณชนะ</p></section>' : '';
+    var framePrev = (cur === 'frame' || cur === 'title') ? '<section class="card center">' + mini(D.me.look, 60) + '<div style="margin-top:6px">' + nameHTML(D.me.name, D.me.look) + '</div><p class="mut">แบบที่เพื่อนเห็นในลีกและรายชื่อเพื่อน</p></section>' : '';
+    return '<section class="dress">' + avatarSVG(D.me.look, { w: 220, h: 260 }) + '</section>' + winPrev + framePrev +
       '<div class="skins">' + Object.keys(SKIN).map(function (k) { return '<button type="button" aria-label="สีผิว ' + k + '" data-skin="' + k + '" class="' + (D.me.look.skin === k ? 'on' : '') + '" style="background:' + SKIN[k] + '"></button>'; }).join('') + '</div>' +
       '<div class="tabs">' + slots.map(function (s) { return '<button type="button" data-me="' + s[0] + '" class="' + (s[0] === cur ? 'on' : '') + '">' + s[1] + '</button>'; }).join('') + '</div>' +
       '<div class="items">' + (cur !== 'outfit' ? '<button type="button" class="ic" data-act="wear" data-id=""><span class="th"></span><b>ไม่ใส่</b><small>&nbsp;</small><small>&nbsp;</small></button>' : '') +
@@ -230,8 +293,9 @@
     var P = PLAY;
     if (P.result) { var r = P.result, d = r.duel, res = d.result;
       var head = d.status === 'done' ? (res && res.draw ? 'เสมอ คืนค่าเข้า' : res && res.winners && res.winners.indexOf(D.me.u) >= 0 ? 'ชนะ! +' + res.prize + ' XP' : res && res.refund ? 'คืนค่าเข้า' : 'แพ้ไปนิดเดียว') : 'ส่งคำตอบแล้ว รอคนอื่นเล่น';
-      return '<section class="card center"><h2 class="big">' + head + '</h2><p class="score">' + r.score + '/' + r.total + '</p>' +
-        d.players.map(function (p) { return '<div class="row"><span>' + esc(p.name) + '</span><b>' + (p.score != null ? p.score : p.done ? '✓' : 'ยังไม่เล่น') + '</b></div>'; }).join('') +
+      var wl = res && res.winners && !res.draw ? d.players.filter(function (p) { return res.winners.indexOf(p.u) >= 0 && p.look && p.look.equip && p.look.equip.win; })[0] : null;
+      return '<section class="card center' + (wl ? ' winbox' : '') + '">' + (wl ? winFX(wl.look.equip.win) + '<p class="mut">ท่าฉลองของ ' + esc(wl.name) + '</p>' : '') + '<h2 class="big">' + head + '</h2><p class="score">' + r.score + '/' + r.total + '</p>' +
+        d.players.map(function (p) { return '<div class="row"><span class="lm">' + (p.look ? mini(p.look, 28) : '') + nameHTML(p.name, p.look) + '</span><b>' + (p.score != null ? p.score : p.done ? '✓' : 'ยังไม่เล่น') + '</b></div>'; }).join('') +
         (r.wrong.length ? '<h3>คำที่ควรทบทวน</h3>' + r.wrong.map(function (w) { return '<div class="row"><span>' + esc(w.w) + (w.rd && w.rd !== w.w ? ' <small class="mut">' + esc(w.rd) + '</small>' : '') + '</span><b>' + esc(w.ok) + '</b></div>'; }).join('') : '<p class="teal-t">ถูกทุกข้อ ยอดเยี่ยม</p>') +
         '<button type="button" class="cta" data-act="donePlay">กลับลานดวล</button></section>';
     }
@@ -245,13 +309,13 @@
     var L = SUB.league;
     return '<section class="card"><h3>โค้ดเพื่อนของฉัน</h3><div class="code">' + esc(D.code) + '</div><button type="button" class="cta ghost sm" data-act="copy">คัดลอกโค้ด</button>' +
       '<div class="join"><input id="fcode" maxlength="8" placeholder="ใส่โค้ดเพื่อน AL-XXXXX" autocapitalize="characters"><button type="button" class="cta sm" data-act="addFriend">เพิ่ม</button></div><p class="mut">เป็นเพื่อนกันได้ด้วยโค้ดเท่านั้น ไม่มีแชต ส่งได้แค่ตราประทับ</p></section>' +
-      '<h3 class="h3">เพื่อน ' + D.friends.length + ' คน</h3>' + (D.friends.map(function (f) { return '<div class="friend">' + (f.look ? avatarSVG(f.look, { w: 40, h: 52, nopet: true, still: true }) : '') + '<div><b>' + esc(f.name) + '</b><small>เลเวล ' + (f.lv || 1) + ' · ไฟ ' + (f.streak || 0) + ' วัน · บ้าน ' + fmt(f.beauty || 0) + '</small></div><button type="button" class="mini" data-act="visit" data-u="' + esc(f.u) + '">เยี่ยมบ้าน</button><button type="button" class="mini gold" data-act="challenge" data-u="' + esc(f.u) + '">ท้าดวล</button></div>'; }).join('') || '<p class="mut center">ยังไม่มีเพื่อน แลกโค้ดกันได้เลย</p>') +
+      '<h3 class="h3">เพื่อน ' + D.friends.length + ' คน</h3>' + (D.friends.map(function (f) { return '<div class="friend">' + (f.look ? mini(f.look, 40) : '') + '<div><span>' + nameHTML(f.name, f.look) + '</span><small>เลเวล ' + (f.lv || 1) + ' · ไฟ ' + (f.streak || 0) + ' วัน · บ้าน ' + fmt(f.beauty || 0) + '</small></div><button type="button" class="mini" data-act="visit" data-u="' + esc(f.u) + '">เยี่ยมบ้าน</button><button type="button" class="mini gold" data-act="challenge" data-u="' + esc(f.u) + '">ท้าดวล</button></div>'; }).join('') || '<p class="mut center">ยังไม่มีเพื่อน แลกโค้ดกันได้เลย</p>') +
       '<h3 class="h3">ทีมและลีกประจำสัปดาห์</h3>' + (L ? vLeague(L) : '<p class="mut center">กำลังโหลด…</p>');
   }
   function vLeague(L) {
     var mine = L.mine;
     return (mine ? '<section class="card goldc"><div class="row"><b>' + esc(mine.name) + '</b><span class="gold-t">อันดับ ' + L.rank + '</span></div><p class="mut">โค้ดทีม <b>' + esc(L.code) + '</b> · ' + mine.n + '/6 คน · แต้ม ' + fmt(mine.pts) + '</p>' +
-      mine.members.map(function (m) { return '<div class="row"><span>' + esc(m.name) + '</span><b>' + fmt(m.pts) + '</b></div>'; }).join('') + '<button type="button" class="mini" data-act="leaveTeam">ออกจากทีม</button></section>'
+      mine.members.map(function (m) { return '<div class="row"><span class="lm">' + (m.look ? mini(m.look, 28) : '') + nameHTML(m.name, m.look) + '</span><b>' + fmt(m.pts) + '</b></div>'; }).join('') + '<button type="button" class="mini" data-act="leaveTeam">ออกจากทีม</button></section>'
       : '<section class="card"><div class="join"><input id="tname" maxlength="30" placeholder="ชื่อทีมใหม่"><button type="button" class="cta sm" data-act="newTeam">สร้าง</button></div><div class="join"><input id="tcode" maxlength="5" placeholder="โค้ดทีม" autocapitalize="characters"><button type="button" class="cta sm ghost" data-act="joinTeam">เข้าทีม</button></div></section>') +
       '<section class="card"><div class="row"><b>อันดับลีก</b><small class="mut">จบ ' + new Date(L.ends).toLocaleDateString('th-TH') + '</small></div>' +
       (L.board.map(function (t, i) { return '<div class="row' + (t.mine ? ' gold-t' : '') + '"><span>' + (i + 1) + '. ' + esc(t.name) + ' (' + t.n + ')</span><b>' + fmt(t.pts) + '</b></div>'; }).join('') || '<p class="mut">ยังไม่มีทีม</p>') +
@@ -288,6 +352,7 @@
     switch (a) {
       case 'item': { var id = ds.id, it = D.items[id]; if (D.owned[id] && it.slot !== 'use') { if (it.slot === 'theme' || it.slot === 'furni') { TAB = 'house'; SUB.edit = JSON.parse(JSON.stringify(D.house)); SUB.edit.slots = SUB.edit.slots || []; return render(); } SUB.me = it.slot; return go('me'); }
         if (it.slot === 'use' && D.owned[id]) { if (!confirm('ใช้ ' + it.n + ' ตอนนี้เลยไหม')) return; return busy(W('use', { id: id }).then(function (r) { if (act(r, 'ใช้ยาแล้ว')) refresh(); })); }
+        if (reqTxt(it)) return toast(reqTxt(it) + ' · เรียนสม่ำเสมอแล้วกลับมานะ');
         if (D.bal < it.p) return toast('ขาดอีก ' + fmt(it.p - D.bal) + ' XP · ไปเรียนต่อแล้วกลับมาซื้อ');
         if (!confirm('ซื้อ ' + it.n + ' ' + fmt(it.p) + ' XP ?')) return;
         return busy(W('buy', { id: id }).then(function (r) { if (act(r)) { burst(r.msg); D.bal = r.bal; D.owned = r.owned; refresh(); } })); }
