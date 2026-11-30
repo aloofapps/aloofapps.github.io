@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14112B">
+<title>ต่อคำทอง — Aloof World</title>
+<link rel="icon" type="image/png" sizes="32x32" href="/icons/store-32.png">
+<link rel="apple-touch-icon" href="/icons/store-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{background:#0E0B22}body{margin:0;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;font-weight:500;color:#fff;background:#0E0B22;-webkit-tap-highlight-color:transparent}
+#app{max-width:520px;margin:0 auto;min-height:100vh;background:#14112B;padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+h2,h3,h4,.top b,.code,.rt,.cl{font-family:'Prompt',sans-serif}h2{margin:4px 0}h3{margin:0 0 10px;font-size:18px;display:flex;align-items:center;gap:8px}h4{margin:10px 0 6px;font-size:15px;color:#DCD7FF}
+button,a{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;text-decoration:none}
+.top{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:calc(8px + env(safe-area-inset-top)) 12px 8px;background:#1B1740;border-bottom:1px solid #2E2864}.top b{font-size:19px;color:#F7D98A}
+main{padding:12px;display:flex;flex-direction:column;gap:12px}
+.card{background:#1E1A3D;border:1px solid #3B3470;border-radius:20px;padding:14px}.card.goldc{background:#26204D;border-color:#F2C14E}
+.mut{color:#C3BDF0;font-size:13px;line-height:1.55;margin:6px 0}.center{text-align:center}.gold-t{color:#F7D98A}.bad{color:#FFB0A8}
+.row{display:flex;justify-content:space-between;align-items:center;padding:4px 0}
+.cta{display:block;width:100%;border:none;border-radius:16px;background:#F2C14E;color:#2A1F05;font-weight:700;font-size:16px;padding:13px;margin-top:8px;font-family:'Prompt',sans-serif}.cta.ghost{background:transparent;border:1px solid #4A4290;color:#fff}.cta.sm{width:auto;margin:0;padding:10px 18px}.cta:disabled{opacity:.45}
+.mini{border:1px solid #4A4290;background:#26204D;border-radius:12px;padding:8px 12px;font-size:14px;min-height:40px}.mini.red{border-color:#F2736B;color:#FFB0A8}.mini:disabled{opacity:.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid2 .cta{margin-top:0}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{flex:1 1 30%;border:1px solid #4A4290;background:transparent;border-radius:12px;padding:9px 6px;font-size:14px;min-height:42px}.seg button.on{background:#F2C14E;color:#2A1F05;border-color:#F2C14E;font-weight:700}
+.lbl{font-size:13px;color:#DCD7FF;margin:10px 0 6px}.chk{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:15px}.chk input{width:22px;height:22px}
+.joinrow{display:flex;gap:8px}.joinrow input{flex:1;background:#14112B;border:1px solid #4A4290;border-radius:14px;color:#fff;font-size:18px;padding:10px 14px;text-transform:uppercase;letter-spacing:3px}
+.guide-btn{border:1px dashed #F2C14E;background:#2A2150;border-radius:16px;padding:12px;font-size:16px;color:#F7D98A}
+.gm{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;text-align:left;border:1px solid #3B3470;background:#14112B;border-radius:14px;padding:10px 12px;margin-top:8px}.gm span{display:flex;flex-direction:column}.gm small{color:#C3BDF0;font-size:12px}.gm em{font-style:normal;font-size:13px;color:#DCD7FF;text-align:right}.gm.my{border-color:#F2C14E;background:#2A2150}.gm.my em{color:#F7D98A;font-weight:700}
+.ghead{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px}
+.players{display:flex;gap:6px}.tm{flex:1;border:1px solid #3B3470;border-radius:12px;padding:6px 8px;background:#1E1A3D}.tm small{display:block;font-size:11px;color:#DCD7FF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tm b{font-size:20px;font-family:'Prompt'}.tm.on{border-color:#F2C14E;background:#3A2C0E}.tm.out{opacity:.5}.tm.t0{border-color:#5FD4F5}.tm.t1{border-color:#FF7AB6}
+.status{text-align:center;font-size:15px;min-height:22px}
+.bwrap{overflow:auto;margin:0 -4px;padding:2px}.bwrap.zoom{max-height:70vh}
+.board{display:grid;gap:1px;background:#2D2770;padding:2px;border-radius:8px;width:max-content;margin:0 auto}
+.cl{border:none;border-radius:3px;background:#332E5E;color:#C3BDF0;display:flex;align-items:center;justify-content:center;padding:0;font-size:.55em;font-weight:600;position:relative;line-height:1}
+.cl.L2{background:#2A6F9E;color:#DDF1FF}.cl.L3{background:#534AB7;color:#EEEDFE}.cl.W2{background:#B8506E;color:#FFE3EC}.cl.W3{background:#C9772E;color:#FFF1DC}.cl.star{background:#F2C14E;color:#2A1F05;font-size:.9em}
+.cl.t{background:#FFF3D6;color:#2A1F05;font-size:1em;font-weight:700}.cl.t i{position:absolute;right:1px;bottom:0;font-size:.42em;font-style:normal}.cl.last{background:#FFE7A8}.cl.pend{background:#F7D98A;box-shadow:inset 0 0 0 2px #fff}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:11px;color:#DCD7FF;justify-content:center}.legend span{display:flex;gap:4px;align-items:center}.legend em{width:12px;height:12px;border-radius:3px;display:inline-block}.legend em.L2{background:#2A6F9E}.legend em.L3{background:#534AB7}.legend em.W2{background:#B8506E}.legend em.W3{background:#C9772E}.legend.big{font-size:14px;justify-content:flex-start}.legend.big em{width:16px;height:16px}
+.rack{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}.rt{width:44px;height:48px;border:none;border-radius:9px;background:#FFF3D6;color:#2A1F05;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center;position:relative;box-shadow:0 3px 0 #C9A77E;transition:transform .12s}.rt i{position:absolute;right:4px;bottom:2px;font-size:10px;font-style:normal}.rt.sel{transform:translateY(-8px);background:#F7D98A;box-shadow:0 0 0 3px #fff}.rt.sw{background:#FFB0A8}.rt.ghost{background:transparent;box-shadow:inset 0 0 0 2px #3B3470}.rt.small{width:34px;height:36px;font-size:16px;display:inline-flex;margin:2px}
+.preview{text-align:center;background:#26204D;border:1px solid #4A4290;border-radius:12px;padding:9px;font-size:14px;line-height:1.5}
+.acts{display:flex;gap:6px;flex-wrap:wrap}.acts .cta{flex:2;margin:0}.acts .mini{flex:1}
+.emo{display:flex;gap:6px;overflow-x:auto}.emo button{flex:none;border:1px solid #3B3470;background:#1E1A3D;border-radius:99px;padding:6px 12px;font-size:16px}
+.mv{display:grid;grid-template-columns:70px 1fr auto;gap:6px;padding:6px 0;border-bottom:1px solid #2E2864;font-size:14px}.mv small{color:#C3BDF0}.mv em{color:#F7D98A;font-style:normal}
+.wl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.wl span{background:#14112B;border-radius:10px;padding:5px 10px;font-size:13px}
+.code{font-size:42px;letter-spacing:8px;color:#F7D98A;margin:6px 0}
+.guide p,.guide li{font-size:15px;line-height:1.65;color:#EEEAFF}.guide ul,.guide ol{padding-left:20px;margin:6px 0}.guide .num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:#F2C14E;color:#2A1F05;align-items:center;justify-content:center;font-size:15px}.guide .ex{background:#14112B;border-radius:12px;padding:10px}.vals{display:flex;flex-wrap:wrap;justify-content:center}.credit a{text-decoration:underline}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:40}.sheet{background:#1E1A3D;border-radius:22px 22px 0 0;padding:16px;width:100%;max-width:520px;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.az{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.az button{border:none;border-radius:10px;background:#FFF3D6;color:#2A1F05;font-weight:700;font-size:18px;min-height:44px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#26204D;border:1px solid #3B3470;color:#F4F1FF;padding:10px 16px;border-radius:99px;z-index:50;font-size:14px;max-width:90%;text-align:center}.toast.ok{border-color:#3DD6B0}.toast.err{border-color:#F2736B}
+body.busy{cursor:progress}body.busy main{opacity:.85}
+</style>
+</head>
+<body>
+<div id="app"><p class="center mut" style="padding:60px 20px">กำลังเปิดต่อคำทอง…</p></div>
+<script src="aloof.js?v=20261129ts"></script>
+<script src="wordtiles.js?v=20261130a"></script>
+</body>
+</html>
