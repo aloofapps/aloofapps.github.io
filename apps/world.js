@@ -371,7 +371,7 @@
         '<div class="row"><span>จำนวนผู้เล่น</span><div class="seg">' + (x.maxP ? [3, 4, 5, 6, 8] : [2, 3, 4, 6]).map(function (k) { return '<button type="button" data-max="' + k + '" class="' + (n.max === k ? 'on' : '') + '">' + k + '</button>'; }).join('') + '</div></div>' +
         '<h4>ชวนเพื่อน</h4><div class="seg wrap">' + (D.friends.length ? D.friends.map(function (f) { return '<button type="button" data-inv="' + esc(f.u) + '" class="' + ((n.invite || []).indexOf(f.u) >= 0 ? 'on' : '') + '">' + esc(f.name) + '</button>'; }).join('') : '<span class="mut">ยังไม่มีเพื่อน ส่งรหัสห้องให้เพื่อนเข้าแทนได้</span>') + '</div>' +
         '<label class="chk"><input type="checkbox" data-act="fun"' + (n.fun || D.fun || D.test ? ' checked' : '') + (D.fun || D.test ? ' disabled' : '') + '> เล่นเพื่อสนุก ไม่มีค่าเข้า</label>' +
-        (n.game === 'iq180' ? '<p class="mut">กติกาแบบ 180 IQ: ใช้เลขโดดทุกตัว ตัวละครั้งเดียว ให้ได้คำตอบตรงเป้า · ง่าย: + − × ÷ · กลาง: เพิ่มยกกำลัง ถอดราก แฟกทอเรียล · ยาก: เพิ่ม Σ และคำตอบ 3 หลัก · 5 ข้อใน 5 นาที ทำได้มากข้อสุดชนะ ถ้าเท่ากันใครเร็วกว่าชนะ · ข้ามข้อบวกเวลา 30 วินาที</p>'
+        (n.game === 'iq180' ? '<p class="mut">กติกาแบบรายการ 180 IQ: เลขโดด 5 ตัวไม่ซ้ำ ใช้ครบทุกตัว ตัวละครั้งเดียว · คิดทีละคู่ พักผลไว้แล้วค่อยรวมทีหลังได้ · ง่าย + − × · ปกติ + − × ÷ · เซียน เพิ่ม ^ √ ! และข้อ 3–5 คำตอบ 3 หลัก · ตรงเป้า 10 แต้ม ห่าง 1–5 ได้ 5–1 แต้ม · 5 ข้อใน 5 นาที แต้มเท่ากันใครเร็วกว่าชนะ · ข้ามข้อบวกเวลา 30 วินาที</p>'
           : n.game === 'target' ? '<p class="mut">ตัวเลข 6 ตัวกับเลขเป้าหมาย ใช้ + − × ÷ ไม่ต้องใช้ครบทุกตัว · 3 ข้อ ข้อละ 90 วินาที · ตรงเป้า 10 แต้ม ห่างไม่เกิน 5 ได้ 7 ห่างไม่เกิน 10 ได้ 5 · แต้มเท่ากันใครเร็วกว่าชนะ</p>'
           : n.game === 'legend' ? '<p class="mut">อ่าน 10 ข้อ + ฟัง 10 ข้อ ภายใน 150 วินาที · 5 คนขึ้นไป: อันดับ 1–3 ได้ 50/30/20% ของกองกลางหลังหัก 10% · 3–4 คน: อันดับ 1–2 ได้ 65/35% · คะแนนเท่ากันใครเร็วกว่าชนะ</p>'
           : n.game === 'crossword' ? '<p class="mut">เติมคำศัพท์ลงตาราง คำใบ้เป็นภาษาไทย · ถูกมากสุดชนะ คะแนนเท่ากันใครเร็วกว่าชนะ · ผู้ชนะได้ 90% ของกองกลาง</p>'
@@ -417,49 +417,72 @@
       '<p class="mut">แต้มทีม = XP ที่สมาชิกเรียนได้ในสัปดาห์ + ชนะดวลครั้งละ 50 · อันดับ 1–3 ได้คนละ ' + L.prizes.join(' / ') + ' XP</p></section>';
   }
 
-  /* ---------------- เกมตัวเลข: 180 IQ / ปริศนาเลขเป้าหมาย (แตะเลข → เครื่องหมาย → เลข เหมือนแอปคณิต) ---------------- */
-  var NOPS = { '+': '+', '-': '−', '*': '×', '/': '÷', '^': 'xʸ', r: '√', '!': 'n!', s: 'Σ' };
-  var FACT = [1, 1, 2, 6, 24, 120, 720, 5040, 40320];
-  function nAllow() { var P = PLAY; return P.game === 'target' ? '+-*/' : P.lvl <= 1 ? '+-*/' : P.lvl === 2 ? '+-*/^r!' : '+-*/^r!s'; }
-  function nBin(a, op, b) { var v = null; if (op === '+') v = a + b; else if (op === '-') v = a - b; else if (op === '*') v = a * b; else if (op === '/') v = b !== 0 && a % b === 0 ? a / b : null; else if (op === '^') v = b >= 0 && b <= 10 && Math.abs(a) <= 100 ? Math.pow(a, b) : null; return v != null && Number.isInteger(v) && Math.abs(v) <= 1e7 ? v : null; }
-  function nUn(a, op) { if (op === 'r') { var q = Math.round(Math.sqrt(a)); return a >= 0 && q * q === a ? q : null; } if (op === '!') return a >= 0 && a <= 8 ? FACT[a] : null; if (op === 's') return a >= 1 && a <= 20 ? a * (a + 1) / 2 : null; return null; }
-  function nStart(i) { var P = PLAY; P.i = i; P.pool = P.qs[i].d.slice(); P.steps = []; P.hist = []; P.sel = null; P.op = null; P.qt0 = Date.now(); P.msg = ''; nProg(); }
+  /* ---------------- เกมตัวเลข: 180 IQ / ปริศนาเลขเป้าหมาย — แบบเดียวกับ 180IQ "คิดทีละขั้น" ในแอปคณิต ----------------
+   * แตะเลข → เครื่องหมาย → เลข ได้ป้ายผลลัพธ์สีม่วง (มีสูตรเล็กกำกับ) ซึ่ง "พักไว้" ไปคิดคู่อื่นก่อนแล้วค่อยกลับมารวมได้
+   * √ และ ! ใช้กับเลขตัวเดียว · กระดาษทด ①②③ + ปุ่มย้อน · ระหว่างทางเป็นเศษส่วนได้ (180 IQ) ผลสุดท้ายต้องเป็นจำนวนเต็ม */
+  var NOPS = { '+': '+', '-': '−', '*': '×', '/': '÷', '^': '^', r: '√', '!': '!' };
+  var NOPL = { '+': ['บวก', '#2B8A3E'], '-': ['ลบ', '#1971C2'], '*': ['คูณ', '#E8590C'], '/': ['หาร', '#9C36B5'], '^': ['ยกกำลัง', '#C2255C'], r: ['ถอดราก', '#0C8599'], '!': ['แฟกทอเรียล', '#5C940D'] };
+  var FACT = [1, 1, 2, 6, 24, 120, 720, 5040, 40320], CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫';
+  function nAllow() { var P = PLAY; return P.game === 'target' ? '+-*/' : P.lvl <= 1 ? '+-*' : P.lvl === 2 ? '+-*/' : '+-*/^r!'; }
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
+  function nF(n, d) { d = d == null ? 1 : d; if (!d || !isFinite(n)) return null; if (d < 0) { n = -n; d = -d; } var g = gcd(n, d) || 1; n /= g; d /= g; return Math.abs(n) <= 1e9 && d <= 1e6 ? { n: n, d: d } : null; }
+  function nS(f) { return f.d === 1 ? String(f.n) : f.n + '/' + f.d; }
+  function nBin(a, op, b, intOnly) { var v = null;
+    if (op === '+') v = nF(a.n * b.d + b.n * a.d, a.d * b.d); else if (op === '-') v = nF(a.n * b.d - b.n * a.d, a.d * b.d); else if (op === '*') v = nF(a.n * b.n, a.d * b.d);
+    else if (op === '/') v = b.n !== 0 ? nF(a.n * b.d, a.d * b.n) : null;
+    else if (op === '^') v = b.d === 1 && b.n >= 0 && b.n <= 10 && Math.abs(a.n) <= 100 && a.d <= 100 ? nF(Math.pow(a.n, b.n), Math.pow(a.d, b.n)) : null;
+    return v && intOnly && v.d !== 1 ? null : v; }
+  function nUn(a, op) { if (op === 'r') { var p = Math.round(Math.sqrt(a.n)), q = Math.round(Math.sqrt(a.d)); return a.n >= 0 && p * p === a.n && q * q === a.d ? nF(p, q) : null; }
+    if (op === '!') return a.d === 1 && a.n >= 0 && a.n <= 8 ? nF(FACT[a.n]) : null; return null; }
+  function nWrap(e) { return /[ ]/.test(e) ? '(' + e + ')' : e; }
+  function nStart(i) { var P = PLAY; P.i = i; P.pool = P.qs[i].d.map(function (x) { return { v: nF(x), e: String(x), base: true }; }); P.steps = []; P.hist = []; P.snap = []; P.sel = null; P.op = null; P.qt0 = Date.now(); P.msg = ''; P.fin = null; nProg(); }
   function nNext(ans) { var P = PLAY; P.ans[P.i] = ans; if (P.i < P.qs.length - 1) { nStart(P.i + 1); render(); } else { nProg(P.qs.length); submit(); } }
   function nProg(force) { var P = PLAY; if (!P || !P.num) return; W('duelProg', { id: P.id, n: force != null ? force : P.i }).then(function (r) { if (r && r.ok && PLAY === P) { P.prog = r.prog; var el = document.getElementById('nrace'); if (el) el.innerHTML = nRace(); } }).catch(function () {}); }
   function nRace() { var P = PLAY, tot = P.qs.length; return (P.prog || []).map(function (p) { var n = p.n < 0 ? tot : p.n, me = p.u === D.me.u;
     return '<div class="ln"><span>' + (me ? 'คุณ' : esc(p.name)) + '</span><div class="nbar"><i style="width:' + Math.round(n / tot * 100) + '%;background:' + (me ? '#F2C14E' : '#FF7AB6') + '"></i></div><span>' + (p.n < 0 ? 'เสร็จ' : n + '/' + tot) + '</span></div>'; }).join(''); }
+  function nOpBtn(o, attr, dis, sel) { var L = NOPL[o];
+    return '<button type="button" class="nob' + (sel ? ' sel' : '') + '" ' + attr + '="' + o + '"' + (dis ? ' disabled' : '') + ' style="--c:' + L[1] + '"><b>' + (o === '^' ? 'x<sup>y</sup>' : NOPS[o]) + '</b><small>' + L[0] + '</small></button>'; }
+  function nPts(v, t) { var d = Math.abs(v - t); return d === 0 ? 10 : d <= 5 ? 6 - d : 0; }
   function vNum() {
     var P = PLAY, q = P.qs[P.i], iq = P.game === 'iq180', allow = nAllow(), tot = P.qs.length;
     var left = iq ? Math.max(0, P.sec - Math.floor((Date.now() - P.t0) / 1000)) : Math.max(0, 90 - Math.floor((Date.now() - P.qt0) / 1000));
-    var bins = ['+', '-', '*', '/', '^'].filter(function (o) { return allow.indexOf(o) >= 0; }), uns = ['r', '!', 's'].filter(function (o) { return allow.indexOf(o) >= 0; });
-    var best = null; if (!iq) P.pool.forEach(function (v) { if (best == null || Math.abs(v - q.t) < Math.abs(best - q.t)) best = v; });
+    var bins = ['+', '-', '*', '/', '^'].filter(function (o) { return allow.indexOf(o) >= 0; }), uns = ['r', '!'].filter(function (o) { return allow.indexOf(o) >= 0; });
+    var best = null; if (!iq) P.pool.forEach(function (x) { if (x.v.d === 1 && (best == null || Math.abs(x.v.n - q.t) < Math.abs(best - q.t))) best = x.v.n; });
+    var one = P.pool.length === 1 ? P.pool[0] : null, oneInt = one && one.v.d === 1, pts = oneInt ? nPts(one.v.n, q.t) : 0;
     return '<section class="card play num"><div class="row"><span>' + esc(D.games[P.game].n) + ' · ข้อ ' + (P.i + 1) + '/' + tot + '</span><b class="timer" id="ntimer">' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + '</b></div>' +
       '<div id="nrace" class="nrace">' + nRace() + '</div>' +
-      '<div class="ntg"><small>เลขเป้าหมาย</small><b>' + q.t + '</b><small>' + (iq ? 'ใช้ตัวเลขทุกตัว ตัวละครั้งเดียว' : 'ไม่ต้องใช้ครบ ได้ตรงหรือใกล้ที่สุดชนะ') + '</small></div>' +
-      '<div class="nnums">' + P.pool.map(function (v, k) { return '<button type="button" data-nn="' + k + '" class="' + (P.sel === k ? 'sel' : '') + '">' + v + '</button>'; }).join('') + '</div>' +
-      '<div class="nops">' + bins.map(function (o) { return '<button type="button" data-nop="' + o + '" class="' + (P.op === o ? 'sel' : '') + '">' + NOPS[o] + '</button>'; }).join('') + '</div>' +
-      (uns.length ? '<div class="nops un">' + uns.map(function (o) { return '<button type="button" data-nun="' + o + '">' + NOPS[o] + '</button>'; }).join('') + '</div><p class="mut center">' + uns.map(function (o) { return NOPS[o]; }).join(' ') + ' ใช้กับเลขที่เลือกอยู่ได้ทันที</p>' : '') +
-      '<div class="nhist">' + (P.hist.length ? P.hist.join('<br>') : 'แตะเลข → เครื่องหมาย → เลข เพื่อรวมกัน') + '</div>' + (P.msg ? '<div class="nmsg">' + P.msg + '</div>' : '') +
+      '<div class="ntg"><small>เลขเป้าหมาย</small><b>' + q.t + '</b><small>' + (iq ? 'ใช้เลขโดดครบทั้ง ' + q.d.length + ' ตัว ตัวละครั้งเดียว · ห่างไม่เกิน ±5 ยังได้แต้ม' : 'ไม่ต้องใช้ครบ ได้ตรงหรือใกล้ที่สุดชนะ') + '</small></div>' +
+      '<div class="nnums">' + P.pool.map(function (x, k) { return '<button type="button" data-nn="' + k + '" class="' + (x.base ? '' : 'res ') + (P.sel === k ? 'sel' : '') + '">' + nS(x.v) + (x.base ? '' : '<small>' + esc(x.e) + '</small>') + '</button>'; }).join('') + '</div>' +
+      (P.pool.some(function (x) { return !x.base; }) && P.pool.length > 1 ? '<p class="mut center">ป้ายสีม่วงคือผลที่พักไว้ ไปคิดคู่อื่นก่อนแล้วค่อยกลับมารวมได้</p>' : '') +
+      '<div class="nops">' + bins.map(function (o) { return nOpBtn(o, 'data-nop', P.sel == null, P.op === o); }).join('') + uns.map(function (o) { return nOpBtn(o, 'data-nun', P.sel == null, false); }).join('') + '</div>' +
+      '<div class="nhist"><div class="nh-t"><span>กระดาษทด</span>' + (P.steps.length ? '<button type="button" class="mini" data-act="nUndo">↶ ย้อน</button>' : '') + '</div>' +
+      (P.hist.length ? P.hist.map(function (h, k) { return '<div>' + CIRC.charAt(k) + ' ' + h + '</div>'; }).join('') : '<div class="mut">แตะเลข → เครื่องหมาย → เลข · √ ! แตะเลขตัวเดียวแล้วกดได้เลย</div>') +
+      (P.steps.length ? '<div class="neq">สมการตอนนี้: ' + P.pool.map(function (x) { return esc(x.e); }).join(' &nbsp;·&nbsp; ') + '</div>' : '') + '</div>' +
+      (P.fin ? '<div class="nmsg win">' + P.fin + '</div>' : P.msg ? '<div class="nmsg">' + P.msg + '</div>' : '') +
       '<div class="acts"><button type="button" class="mini" data-act="nReset">เริ่มข้อนี้ใหม่</button>' +
-      (iq ? '<button type="button" class="mini" data-act="nSkip">ข้ามข้อ (+30 วิ)</button>' : '<button type="button" class="cta" data-act="nPick"' + (P.sel == null ? '' : '') + '>ส่ง ' + (P.sel != null ? P.pool[P.sel] : best) + ' (ห่าง ' + Math.abs((P.sel != null ? P.pool[P.sel] : best) - q.t) + ')</button>') + '</div></section>';
+      (iq ? (one && !P.fin && oneInt && pts > 0 ? '<button type="button" class="cta" data-act="nSend">ส่ง ' + one.v.n + ' (ได้ ' + pts + ' แต้ม)</button>' : '') + '<button type="button" class="mini" data-act="nSkip">ข้ามข้อ (+30 วิ)</button>'
+        : '<button type="button" class="cta" data-act="nPick">ส่ง ' + (P.sel != null && P.pool[P.sel].v.d === 1 ? P.pool[P.sel].v.n : best) + ' (ห่าง ' + Math.abs((P.sel != null && P.pool[P.sel].v.d === 1 ? P.pool[P.sel].v.n : best) - q.t) + ')</button>') + '</div></section>';
   }
-  function nTapNum(k) { var P = PLAY; if (P.sel == null || P.op == null) { P.sel = P.sel === k ? null : k; P.op = null; return render(); }
+  function nPush(step, newPool, line) { var P = PLAY; P.snap.push({ pool: P.pool, sel: P.sel }); P.steps.push(step); P.hist.push(line); P.pool = newPool; P.op = null; P.msg = ''; nCheck(); render(); }
+  function nTapNum(k) { var P = PLAY; if (P.fin) return; if (P.sel == null || P.op == null) { P.sel = P.sel === k ? null : k; P.op = null; return render(); }
     if (k === P.sel) { P.sel = null; P.op = null; return render(); }
-    var a = P.pool[P.sel], b = P.pool[k], v = nBin(a, P.op, b);
-    if (v == null) { P.msg = P.op === '/' ? 'หารไม่ลงตัว ลองแบบอื่น' : P.op === '^' ? 'ยกกำลังได้ไม่เกิน 10 และฐานไม่เกิน 100' : 'ใช้ไม่ได้ ลองแบบอื่น'; P.op = null; return render(); }
-    P.steps.push({ i: P.sel, op: P.op, j: k }); P.hist.push(a + ' ' + NOPS[P.op].replace('xʸ', '^') + ' ' + b + ' = ' + v);
-    var keep = P.pool.filter(function (x, n) { return n !== P.sel && n !== k; }); keep.push(v); P.pool = keep; P.sel = P.pool.length - 1; P.op = null; P.msg = ''; nCheck(); render(); }
-  function nTapUn(op) { var P = PLAY; if (P.sel == null) { P.msg = 'เลือกเลขก่อน แล้วค่อยกด ' + NOPS[op]; return render(); } var a = P.pool[P.sel], v = nUn(a, op);
-    if (v == null) { P.msg = op === 'r' ? a + ' ถอดรากไม่ลงตัว' : op === '!' ? 'แฟกทอเรียลใช้ได้กับ 0–8' : 'Σ ใช้ได้กับ 1–20'; return render(); }
-    P.steps.push({ i: P.sel, op: op }); P.hist.push((op === 'r' ? '√' + a : op === '!' ? a + '!' : 'Σ' + a) + ' = ' + v); P.pool[P.sel] = v; P.msg = ''; nCheck(); render(); }
-  function nCheck() { var P = PLAY, q = P.qs[P.i]; if (P.game !== 'iq180' || P.pool.length !== 1) return;
-    if (P.pool[0] === q.t) { P.msg = '<span class="teal-t">ถูกต้อง! ใช้ ' + Math.round((Date.now() - P.qt0) / 1000) + ' วินาที</span>'; var st = P.steps.slice(); setTimeout(function () { if (PLAY === P) nNext({ steps: st }); }, 700); }
-    else P.msg = 'ได้ ' + P.pool[0] + ' ยังไม่ตรงเป้า กด "เริ่มข้อนี้ใหม่"'; }
-  function nBestAns() { var P = PLAY, q = P.qs[P.i], k = 0; P.pool.forEach(function (v, n) { if (Math.abs(v - q.t) < Math.abs(P.pool[k] - q.t)) k = n; }); return { steps: P.steps.slice(), pick: P.sel != null ? P.sel : k }; }
+    var A = P.pool[P.sel], B = P.pool[k], v = nBin(A.v, P.op, B.v, P.game !== 'iq180');
+    if (v == null) { P.msg = P.op === '/' ? (B.v.n === 0 ? 'หารด้วย 0 ไม่ได้' : 'หารไม่ลงตัว ลองแบบอื่น') : P.op === '^' ? 'ยกกำลังได้ไม่เกิน 10 (เลขชี้กำลังต้องเป็นจำนวนเต็ม)' : 'ตัวเลขใหญ่เกินไป ลองแบบอื่น'; P.op = null; return render(); }
+    var e = nWrap(A.e) + ' ' + NOPS[P.op] + ' ' + nWrap(B.e), keep = P.pool.filter(function (x, n) { return n !== P.sel && n !== k; });
+    keep.push({ v: v, e: e }); var line = nS(A.v) + ' ' + NOPS[P.op] + ' ' + nS(B.v) + ' = <b>' + nS(v) + '</b>'; var st = { i: P.sel, op: P.op, j: k }; P.sel = keep.length - 1; nPush(st, keep, line); }
+  function nTapUn(op) { var P = PLAY; if (P.fin) return; if (P.sel == null) { P.msg = 'เลือกเลขก่อน แล้วค่อยกด ' + NOPS[op]; return render(); } var A = P.pool[P.sel], v = nUn(A.v, op);
+    if (v == null) { P.msg = op === 'r' ? nS(A.v) + ' ถอดรากที่สองไม่ลงตัว' : 'แฟกทอเรียลใช้ได้กับ 0–8'; return render(); }
+    var e = op === 'r' ? '√' + nWrap(A.e) : nWrap(A.e) + '!', np = P.pool.slice(); np[P.sel] = { v: v, e: e }; nPush({ i: P.sel, op: op }, np, (op === 'r' ? '√' + nS(A.v) : nS(A.v) + '!') + ' = <b>' + nS(v) + '</b>'); }
+  function nUndo() { var P = PLAY, s = P.snap.pop(); if (!s) return; P.pool = s.pool; P.sel = s.sel; P.steps.pop(); P.hist.pop(); P.op = null; P.msg = ''; P.fin = null; render(); }
+  function nCheck() { var P = PLAY, q = P.qs[P.i]; if (P.game !== 'iq180' || P.pool.length !== 1) return; var x = P.pool[0];
+    if (x.v.d !== 1) { P.msg = 'ได้ ' + nS(x.v) + ' ยังเป็นเศษส่วน กด "↶ ย้อน" แล้วลองใหม่'; return; }
+    if (x.v.n === q.t) { P.fin = 'ถูกต้อง! ' + esc(x.e) + ' = ' + q.t + ' · ใช้ ' + Math.round((Date.now() - P.qt0) / 1000) + ' วินาที'; var st = P.steps.slice(); setTimeout(function () { if (PLAY === P && P.fin) nNext({ steps: st }); }, 1400); }
+    else { var p = nPts(x.v.n, q.t); P.msg = 'ได้ ' + x.v.n + ' ห่างเป้า ' + Math.abs(x.v.n - q.t) + (p ? ' · ส่งได้ ' + p + ' แต้ม หรือย้อนไปหาให้ตรงเป้า (10 แต้ม)' : ' · ห่างเกิน 5 ไม่ได้แต้ม กด "↶ ย้อน" ลองใหม่'); } }
+  function nBestAns() { var P = PLAY, q = P.qs[P.i], k = -1; P.pool.forEach(function (x, n) { if (x.v.d === 1 && (k < 0 || Math.abs(x.v.n - q.t) < Math.abs(P.pool[k].v.n - q.t))) k = n; }); return { steps: P.steps.slice(), pick: P.sel != null && P.pool[P.sel].v.d === 1 ? P.sel : k }; }
   function nTick() { var P = PLAY; if (!P || !P.num || P.result) return; var iq = P.game === 'iq180';
     var left = iq ? P.sec - Math.floor((Date.now() - P.t0) / 1000) : 90 - Math.floor((Date.now() - P.qt0) / 1000), t = document.getElementById('ntimer');
     if (t) t.textContent = Math.floor(Math.max(0, left) / 60) + ':' + String(Math.max(0, left) % 60).padStart(2, '0');
-    if (left <= 0) { if (iq) { for (var k = P.i; k < P.qs.length; k++) if (!P.ans[k]) P.ans[k] = { skip: 1 }; return submit(); } nNext(nBestAns()); }
+    if (left <= 0) { if (iq) { if (!P.ans[P.i] && P.pool.length === 1 && P.pool[0].v.d === 1) P.ans[P.i] = { steps: P.steps.slice() }; for (var k = P.i; k < P.qs.length; k++) if (!P.ans[k]) P.ans[k] = { skip: 1 }; return submit(); } nNext(nBestAns()); }
     if (!P.lastProg || Date.now() - P.lastProg > 3000) { P.lastProg = Date.now(); nProg(); }
     setTimeout(nTick, 500); }
   /* ---------------- ครอสเวิร์ด ---------------- */
@@ -567,6 +590,8 @@
       case 'cancel': return busy(W('duelCancel', { id: ds.id }).then(function (r) { if (act(r, 'ยกเลิกแล้ว คืนค่าเข้า')) refresh(); }));
       case 'speak': return speak();
       case 'nReset': nStart(PLAY.i); return render();
+      case 'nUndo': return nUndo();
+      case 'nSend': if (PLAY.pool.length === 1) return nNext({ steps: PLAY.steps.slice() }); return;
       case 'nSkip': if (!confirm('ข้ามข้อนี้? จะถูกบวกเวลา 30 วินาที')) return; return nNext({ skip: 1 });
       case 'nPick': return nNext(nBestAns());
       case 'cwSubmit': { var empty = PLAY.cw.words.filter(function (w, i) { return cwWord(i).indexOf(' ') >= 0; }).length; if (empty && !confirm('ยังเติมไม่ครบ ' + empty + ' คำ ส่งเลยไหม')) return; return submit(); }
