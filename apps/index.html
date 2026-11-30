@@ -57,6 +57,7 @@ body{margin:0;font-family:'IBM Plex Sans Thai',system-ui,sans-serif;background:#
 @keyframes sp{to{transform:rotate(360deg)}}
 h2{margin:0;font-size:22px}
 .sub{color:#6B6890;font-size:14px;margin-top:-6px}
+.wonl{display:flex;width:max-content;align-items:center;gap:6px;margin-top:6px;background:#173A2B;color:#7EE2B0;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600}.wonl[hidden]{display:none}.wonl i{width:8px;height:8px;border-radius:50%;background:#3DD68C;box-shadow:0 0 0 3px rgba(61,214,140,.25)}
 </style>
 </head>
 <body>
@@ -68,7 +69,7 @@ h2{margin:0;font-size:22px}
  </div>
  <div class="sheet" id="v"><div class="spin"></div></div>
 </div>
-<script src="aloof.js?v=20261129ts"></script>
+<script src="aloof.js?v=20261201on"></script>
 <script>
 const A=AloofApps,$=s=>document.querySelector(s),v=$('#v');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -147,7 +148,7 @@ function home(u){const t=A.TYPE[u.type]||A.TYPE.tester;hero('สวัสดี<
  show(`<div style="display:flex;align-items:center;gap:12px">${A.avatar(u.avatar,52)}<div style="flex:1"><div style="font-weight:700;font-size:18px">${esc(u.name)}</div><div style="font-size:13px;color:#6B6890">${esc(u.username)}</div></div><span class="chip" style="background:${t[1]};color:${t[2]}">${t[0]}</span></div>
  ${u.expires?`<div style="font-size:13px;color:${u.expired?'#A32D2D':'#6B6890'}"><i class="ti ti-calendar"></i> ${u.expired?'หมดอายุแล้ว':'ใช้ได้ถึง'} ${new Date(u.expires).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})}</div>`:''}
  <h2 style="font-size:18px;margin-top:6px">แอปของฉัน</h2>
- ${apps.length&&!u.expired?`<a class="card" href="/apps/world.html" style="background:#14112B;border-color:#F2C14E;color:#F4F1FF"><span class="ai" style="background:#F2C14E;color:#2A1F05;animation:none;width:52px;height:52px"><i class="ti ti-sparkles"></i></span><span style="flex:1"><b style="font-size:17px">Aloof World</b> <span class="chip" style="background:#F2C14E;color:#2A1F05">ใหม่</span><br><span style="font-size:13px;color:#BDB6E8">ใช้ XP จากการเรียน แต่งตัว แต่งบ้าน ท้าดวลเพื่อน</span></span><i class="ti ti-chevron-right" style="font-size:22px;color:#F2C14E"></i></a>`:''}
+ ${apps.length&&!u.expired?`<a class="card" href="/apps/world.html" style="background:#14112B;border-color:#F2C14E;color:#F4F1FF"><span class="ai" style="background:#F2C14E;color:#2A1F05;animation:none;width:52px;height:52px"><i class="ti ti-sparkles"></i></span><span style="flex:1"><b style="font-size:17px">Aloof World</b> <span class="chip" style="background:#F2C14E;color:#2A1F05">ใหม่</span><br><span style="font-size:13px;color:#BDB6E8">ใช้ XP จากการเรียน แต่งตัว แต่งบ้าน ท้าดวลเพื่อน</span><span class="wonl" id="wonl"${AloofApps.online&&AloofApps.online.n?'':' hidden'}><i></i>เพื่อนออนไลน์ <b>${AloofApps.online?AloofApps.online.n:0}</b> คน</span></span><i class="ti ti-chevron-right" style="font-size:22px;color:#F2C14E"></i></a>`:''}
  ${apps.map(k=>{const a=A.APPS[k];return `<a class="card" href="${a.url}"><span class="ai" style="background:${a.color};animation:none;width:52px;height:52px"><i class="ti ${a.icon}"></i></span><span style="flex:1"><b style="font-size:17px">${a.name}</b><br><span style="font-size:13px;color:#6B6890">${a.desc}</span><br>${k==='english'?langChips(u.apps):''}</span><i class="ti ti-chevron-right" style="font-size:22px;color:#AFA9EC"></i></a>`}).join('')||'<div class="msg">ยังไม่มีแอปในบัญชีนี้ ติดต่อผู้ดูแล</div>'}
  <div style="display:flex;justify-content:center;gap:8px"><button class="link" id="out" style="color:#8A87A8"><i class="ti ti-logout"></i> ออกจากระบบ</button><button class="link" id="outall" style="color:#8A87A8"><i class="ti ti-devices"></i> ออกจากทุกเครื่อง</button></div>
  <div style="font-size:12px;color:#8A87A8;text-align:center">1 บัญชีใช้ได้พร้อมกันสูงสุด 2 เครื่อง</div>`,()=>{$('#outall').onclick=async()=>{const a=A.get();if(a)await A.api('logoutAll',{token:a.token}).catch(()=>{});A.set(null);login()};$('#out').onclick=()=>{const a=A.get();if(a)A.api('logout',{token:a.token}).catch(()=>{});A.set(null);login()}})}
@@ -158,6 +159,8 @@ function home(u){const t=A.TYPE[u.type]||A.TYPE.tester;hero('สวัสดี<
  if(!a)return login();
  try{const r=await A.api('me',{token:a.token});if(!r.ok){A.set(null);return login(r.msg)}A.set({token:a.token,user:r.user});if(NEXT&&!r.user.expired)return go(NEXT);home(r.user)}
  catch(e){if(a.user)home(a.user);else login('เชื่อมต่อไม่ได้ ลองใหม่อีกครั้ง')}})();
+
+window.addEventListener('aloof:online',function(e){var el=document.getElementById('wonl');if(!el)return;var n=e.detail.n||0;el.hidden=!n;var b=el.querySelector('b');if(b)b.textContent=n;});
 </script>
 </body>
 </html>

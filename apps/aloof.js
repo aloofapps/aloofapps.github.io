@@ -32,6 +32,11 @@ function loginUrl(next){return '/apps/?next='+encodeURIComponent(next||location.
 var tsP=null;function turnstile(el){if(!TURNSTILE_SITEKEY)return Promise.resolve('');
  tsP=tsP||new Promise(function(res){var s=document.createElement('script');s.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';s.onload=res;document.head.appendChild(s)});
  return tsP.then(function(){return new Promise(function(res){el.innerHTML='';window.turnstile.render(el,{sitekey:TURNSTILE_SITEKEY,callback:res,'error-callback':function(){res('')}})})})}
+/* สถานะออนไลน์: ส่งสัญญาณทุก 1 นาทีขณะเปิดแอปอยู่ แล้วแจ้งจำนวนเพื่อนออนไลน์ผ่านอีเวนต์ aloof:online */
+var PAPP=/english-step/.test(location.pathname)?'english':/mathquest/.test(location.pathname)?'math':/\/apps\/(world|wordtiles)/.test(location.pathname)?'world':'hub';
+function ping(){var a=get();if(!a||!a.token||document.hidden||/\/apps\/admin/.test(location.pathname))return;
+ api('ping',{token:a.token,app:PAPP}).then(function(r){if(r&&r.ok){window.AloofApps.online=r;try{window.dispatchEvent(new CustomEvent('aloof:online',{detail:r}))}catch(e){}}}).catch(function(){})}
+setTimeout(ping,1200);setInterval(ping,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)ping()});
 window.AloofApps={API:API,KEY:KEY,AV:AV,TYPE:TYPE,APPS:APPS,get:get,set:set,api:api,avatar:avatar,loginUrl:loginUrl,derive:derive,decrypt:decrypt,device:device,turnstile:turnstile,hasTurnstile:!!TURNSTILE_SITEKEY,
  logout:function(next){var a=get();if(a&&a.token)api('logout',{token:a.token}).catch(function(){});set(null);location.href=loginUrl(next||'/apps/')}};
 })();
