@@ -190,13 +190,14 @@ function refOwedBox(){const o=(SALES&&SALES.refOwed)||{},k=Object.keys(o).filter
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-refpaid]');if(!b)return;if(!confirm('ยืนยันว่าโอนเงินคืน '+b.dataset.refpaid+' แล้ว'))return;b.disabled=true;const r=await call('refPaid',{username:b.dataset.refpaid});toast(r.ok?'บันทึกแล้ว':r.msg);load()});
 function saleForm(u){if(!SALES)return'';return `<div style="border-top:2px solid #EEEDFE;margin-top:4px;padding-top:12px;display:flex;flex-direction:column;gap:8px"><b><i class="ti ti-cash"></i> บันทึกการขาย</b>
  <div class="seg" data-seg="pk" style="flex-wrap:wrap">${PKG.map(p=>`<button type="button" data-v="${p[0]}" style="flex:1 1 45%;text-align:left;line-height:1.35"><b>${p[1]}</b><br><small>${p[2]}${promoTxt(p[0])?' · '+promoTxt(p[0]):''}</small></button>`).join('')}</div>
- <div id="sl" style="display:none"><div class="mut">ภาษาที่ซื้อ</div>${seg('sl1',LGS,'en')}</div>
+ <div id="sl" style="display:none"><div class="mut">ภาษาที่ซื้อ</div>${seg('sl1',SALE_LGS,'en')}</div>
  <div id="so" style="display:none"><input id="spr" inputmode="numeric" placeholder="ราคาที่ตกลง (บาท)"><div class="mut">โปรแกรมที่เปิดให้ ใช้ตามที่เลือกด้านบน</div></div>
  <input id="sref" maxlength="40" placeholder="ชื่อผู้ใช้ของเพื่อนที่ชวนมา (ถ้ามี) ลด ฿${(SALES.ref||{}).discount||50}">
  <input id="snt" maxlength="80" placeholder="บันทึกช่วยจำ เช่น เลขท้ายสลิป (ไม่บังคับ)">
  <div class="mut">กดแล้วบัญชีจะเป็นสมาชิกแบบไม่หมดอายุ เปิดโปรแกรมตามแพ็กเกจ และจดยอดขายให้เอง</div>
  <button class="btn" id="sale"><i class="ti ti-cash"></i> บันทึกการขายและเปิดสิทธิ์</button></div>`}
-function saleApps(u,pk){const all=LGS.map(l=>l[0]),o=u.type==='paid'?JSON.parse(JSON.stringify(u.apps||{})):{};const addEn=ls=>{const cur=(o.english&&o.english.langs)||[];o.english={langs:[...new Set(cur.concat(ls))]}};
+const SALE_LGS=LGS.filter(l=>l[0]!=='ko');/* เกาหลี: เก็บไว้ก่อน ยังไม่ขาย — ให้สิทธิ์ได้เฉพาะติ๊กเองในแผงผู้ใช้ */
+function saleApps(u,pk){const all=SALE_LGS.map(l=>l[0]),o=u.type==='paid'?JSON.parse(JSON.stringify(u.apps||{})):{};const addEn=ls=>{const cur=(o.english&&o.english.langs)||[];o.english={langs:[...new Set(cur.concat(ls))]}};
  if(pk==='en1'){const l=segVal('sl1');if(!l){toast('เลือกภาษาที่ซื้อ');return null}addEn([l])}else if(pk==='en4'||pk==='pair'||pk==='family')addEn(all);else if(pk==='math')o.math={langs:['th']};else if(pk==='bundle'){addEn(all);o.math={langs:['th']}}else if(pk==='org'){const a=pickApps();if(!a)return null;Object.assign(o,a)}return o}
 function bindSale(u){if(!SALES||!$('#sale'))return;const box=document.querySelector('[data-seg="pk"]');segBind(document.getElementById('up'));
  box.querySelectorAll('button').forEach(b=>{const f=b.onclick;b.onclick=()=>{f&&f();$('#sl').style.display=b.dataset.v==='en1'?'':'none';$('#so').style.display=b.dataset.v==='org'?'':'none'}});
