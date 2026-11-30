@@ -108,6 +108,10 @@ body.busy{cursor:progress}body.busy main{opacity:.85}
 .hwalk .hpose{transition:transform .4s}.hwalk.sit .hpose{transform:translateY(8px) scaleY(.9)}.hwalk.sleep .hpose{transform:translate(-6px,14px) rotate(-70deg)}.hwalk.read .hpose,.hwalk.look .hpose{transform:rotate(-4deg)}.hwalk.play .hpose{animation:bob 0.6s ease-in-out infinite}
 .hbin{animation:bubin .35s ease-out both}@keyframes bubin{0%{opacity:0;transform:translateY(6px)}100%{opacity:1;transform:none}}
 .hstars{display:flex;flex-direction:column;align-items:center;gap:2px;margin:6px 0}.hstars>div{display:flex;align-items:center;gap:3px}.hst{font-size:22px;color:#3D3770}.hst.on{color:#F2C14E;text-shadow:0 0 8px rgba(242,193,78,.6)}.hstars b{margin-left:6px;color:#F7D98A}.hstars small{color:#DCD7FF;font-size:13px;text-align:center}
+.hsndr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 2px 6px}.hsndr small{font-size:12px}.hsnd{white-space:nowrap}
+.hpet{cursor:pointer}.hjump{animation:hjump .6s ease-out}@keyframes hjump{0%,100%{transform:translateY(0)}35%{transform:translateY(-14px)}60%{transform:translateY(0)}80%{transform:translateY(-4px)}}
+.hcats{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.hcath{margin:14px 2px 6px;display:flex;align-items:baseline;gap:8px}.hcath small{font-size:12px;font-weight:400}
+.htcat{font-size:13px;color:#F7D98A;margin:10px 2px 4px;font-weight:600}
 .hauto{gap:8px;border-color:#7F77DD;background:#231C4A}.hauto .chips{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid #5A5394;background:#1B1640;color:#DCD7FF;border-radius:99px;padding:6px 12px;min-height:34px;font:inherit;font-size:13px}.chip.on{background:#7F77DD;border-color:#AFA9EC;color:#fff}
 .htag{display:inline-block;background:#3A2C0E;color:#F7D98A;border-radius:99px;padding:0 6px;font-size:10.5px}
 .hq{gap:6px}.hqr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #2E2860}.hqr .th svg{width:40px;height:40px}.hqt{flex:1;display:flex;flex-direction:column}.hqt small{color:#AFA9EC;font-size:12px}.hqr.done{opacity:.6}.hqr .ok{color:#63E6BE;font-size:13px}
@@ -133,6 +137,6 @@ html.still *,html.still *::before{animation:none!important}
 <body>
 <div id="app"><p class="center mut" style="padding:60px 20px">กำลังเปิด Aloof World…</p></div>
 <script src="aloof.js?v=20261129ts"></script>
-<script src="world.js?v=20261201a"></script>
+<script src="world.js?v=20261201b"></script>
 </body>
 </html>

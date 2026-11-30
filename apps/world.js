@@ -248,6 +248,88 @@
       return r;
     });
   }
+  /* ---------------- เสียงในบ้าน (สร้างจากโค้ด ไม่ต้องโหลดไฟล์) ---------------- */
+  var SND = (function () {
+    var C = null, M = null, on = true; try { on = localStorage.getItem('aw_snd') !== '0'; } catch (e) {}
+    function ac() { if (!C) { var K = window.AudioContext || window.webkitAudioContext; if (!K) return null; C = new K(); M = C.createGain(); M.gain.value = 0.45; M.connect(C.destination); } if (C.state === 'suspended') C.resume(); return C; }
+    function T(t) { return C.currentTime + t; }
+    function tone(f, t, d, o) { o = o || {}; var x = C.createOscillator(), g = C.createGain(), v = o.v || 0.25; x.type = o.type || 'sine'; x.frequency.setValueAtTime(f, T(t)); if (o.f2) x.frequency.exponentialRampToValueAtTime(o.f2, T(t + d));
+      g.gain.setValueAtTime(0, T(t)); g.gain.linearRampToValueAtTime(v, T(t + (o.at || 0.006))); g.gain.exponentialRampToValueAtTime(0.001, T(t + d)); x.connect(g); g.connect(M); x.start(T(t)); x.stop(T(t + d + 0.05)); }
+    function noise(t, d, o) { o = o || {}; var n = Math.floor(C.sampleRate * d), b = C.createBuffer(1, n, C.sampleRate), a = b.getChannelData(0), fade = o.fade !== 0;
+      for (var i = 0; i < n; i++) { var k = i / n; a[i] = (Math.random() * 2 - 1) * (fade ? 1 - k : Math.sin(Math.PI * k)); }
+      var s = C.createBufferSource(); s.buffer = b; var f = C.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(o.lp || 2000, T(t)); if (o.sw) f.frequency.exponentialRampToValueAtTime(o.sw, T(t + d));
+      var h = C.createBiquadFilter(); h.type = 'highpass'; h.frequency.value = o.hp || 20; var g = C.createGain(); g.gain.value = o.v || 0.2; s.connect(f); f.connect(h); h.connect(g); g.connect(M); s.start(T(t)); }
+    function arp(fs, st, d, o) { fs.forEach(function (f, i) { tone(f, i * st, d, o); }); }
+    function bub(n, t0, sp) { for (var i = 0; i < n; i++) { var f = 300 + Math.random() * 500; tone(f, t0 + i * sp + Math.random() * 0.04, 0.1, { f2: f * 2.4, v: 0.14 }); } }
+    var P = 0, S = {
+      cloudcat: function () { tone(700, 0, 0.45, { type: 'triangle', f2: 1150, v: 0.2, at: 0.08 }); tone(1100, 0.3, 0.35, { type: 'triangle', f2: 620, v: 0.18 }); for (var i = 0; i < 6; i++) noise(0.75 + i * 0.09, 0.07, { v: 0.08, lp: 300 }); },
+      fox: function () { tone(900, 0, 0.25, { type: 'triangle', f2: 1400, v: 0.18, at: 0.04 }); tone(1300, 0.22, 0.2, { type: 'triangle', f2: 800, v: 0.15 }); noise(0.4, 0.5, { v: 0.15, lp: 3000, hp: 600, fade: 0 }); },
+      turtle: function () { bub(5, 0, 0.11); tone(220, 0, 0.3, { f2: 260, v: 0.08 }); },
+      dragon: function () { tone(90, 0, 0.9, { type: 'sawtooth', f2: 60, v: 0.16, at: 0.15 }); noise(0, 0.9, { v: 0.12, lp: 500, fade: 0 }); arp([1568, 2093, 2637], 0.12, 0.4, { v: 0.06 }); },
+      pet: function () { tone(1200, 0, 0.12, { type: 'triangle', f2: 1700, v: 0.15 }); tone(1500, 0.14, 0.15, { type: 'triangle', f2: 1100, v: 0.13 }); },
+      bed: function () { noise(0, 0.4, { v: 0.4, lp: 350 }); tone(95, 0, 0.35, { f2: 60, v: 0.2 }); },
+      hammock: function () { [0, 0.7].forEach(function (t) { tone(500, t, 0.35, { type: 'triangle', f2: 380, v: 0.05, at: 0.12 }); noise(t, 0.6, { v: 0.08, lp: 900, fade: 0 }); }); },
+      sofa: function () { noise(0, 0.35, { v: 0.35, lp: 420 }); tone(115, 0, 0.3, { f2: 75, v: 0.2 }); },
+      cushion: function () { noise(0, 0.18, { v: 0.3, lp: 600 }); tone(180, 0, 0.15, { f2: 120, v: 0.12 }); },
+      stool: function () { tone(420, 0, 0.12, { type: 'triangle', f2: 300, v: 0.25 }); noise(0, 0.05, { v: 0.2, lp: 2500 }); },
+      rug: function () { noise(0, 0.45, { v: 0.12, lp: 1800, hp: 300, fade: 0 }); },
+      desk: function () { for (var i = 0; i < 7; i++) noise(i * 0.07, 0.05, { v: 0.1, lp: 6000, hp: 2500 }); },
+      books: function () { [0, 0.18, 0.36].forEach(function (t) { noise(t, 0.14, { v: 0.18, lp: 5000, hp: 1200, fade: 0 }); }); },
+      bookcase: function () { noise(0, 0.25, { v: 0.15, lp: 1500, fade: 0 }); tone(200, 0.25, 0.1, { type: 'triangle', v: 0.2 }); },
+      magicshelf: function () { arp([880, 1175, 1397, 1760, 2349], 0.07, 0.5, { type: 'triangle', v: 0.12 }); noise(0, 0.6, { v: 0.04, lp: 9000, hp: 4000, fade: 0 }); },
+      globe: function () { for (var i = 0; i < 9; i++) tone(1800, i * 0.06 * (1 + i * 0.12), 0.03, { type: 'square', v: 0.05 }); },
+      observatory: function () { tone(300, 0, 0.7, { type: 'sawtooth', f2: 500, v: 0.04, at: 0.1 }); tone(1320, 0.7, 0.3, { v: 0.12 }); },
+      teaset: function () { noise(0, 0.6, { v: 0.1, lp: 3000, hp: 800, fade: 0 }); tone(2093, 0.65, 0.9, { v: 0.14 }); tone(3136, 0.65, 0.6, { v: 0.06 }); },
+      bbq: function () { noise(0, 1.1, { v: 0.18, lp: 7000, hp: 2500 }); noise(0, 0.4, { v: 0.1, lp: 500 }); },
+      piano: function () { P++; arp(P % 2 ? [523, 659, 784, 1046] : [392, 440, 523, 587, 523], P % 2 ? 0.13 : 0.15, 0.8, { type: 'triangle', v: 0.2 }); },
+      lamp: function () { noise(0, 0.03, { v: 0.4, lp: 6000, hp: 1500 }); tone(1200, 0, 0.05, { type: 'square', v: 0.05 }); },
+      moonlamp: function () { tone(1568, 0, 1.4, { v: 0.12 }); tone(2352, 0, 1, { v: 0.05 }); },
+      lanterns: function () { noise(0, 0.8, { v: 0.06, lp: 1200, fade: 0 }); [1760, 2217, 1975, 2637].forEach(function (f, i) { tone(f, 0.1 + i * 0.17, 0.6, { v: 0.07 }); }); },
+      neon: function () { tone(120, 0, 0.6, { type: 'sawtooth', v: 0.05 }); noise(0, 0.08, { v: 0.2, lp: 8000, hp: 2000 }); noise(0.15, 0.06, { v: 0.15, lp: 8000, hp: 2000 }); },
+      lampost: function () { noise(0, 0.03, { v: 0.3, lp: 5000, hp: 1000 }); tone(1047, 0.05, 0.5, { v: 0.12 }); },
+      lighttree: function () { for (var i = 0; i < 8; i++) tone(1500 + Math.random() * 1500, i * 0.07, 0.25, { v: 0.06 }); },
+      frame: function () { noise(0, 1.2, { v: 0.14, lp: 900, sw: 300, fade: 0 }); },
+      clock: function () { [0, 0.4, 0.8, 1.2].forEach(function (t, i) { tone(i % 2 ? 1600 : 2000, t, 0.04, { type: 'square', v: 0.08 }); }); },
+      shelfw: function () { noise(0, 0.35, { v: 0.1, lp: 4000, hp: 1500, fade: 0 }); noise(0.3, 0.25, { v: 0.07, lp: 4000, hp: 1500, fade: 0 }); },
+      starmap: function () { arp([1319, 1568, 1976], 0.09, 0.5, { v: 0.1 }); },
+      aquarium: function () { bub(7, 0, 0.09); },
+      pond: function () { tone(400, 0, 0.15, { f2: 1300, v: 0.25 }); noise(0.05, 0.3, { v: 0.15, lp: 1500 }); bub(3, 0.35, 0.1); },
+      waterfall: function () { noise(0, 1.4, { v: 0.2, lp: 2500, hp: 200, fade: 0 }); },
+      plant: function () { noise(0, 0.3, { v: 0.12, lp: 3000, hp: 900, fade: 0 }); },
+      cactus: function () { tone(1760, 0, 0.2, { type: 'triangle', v: 0.15 }); },
+      flowerbed: function () { tone(220, 0, 0.8, { type: 'sawtooth', f2: 240, v: 0.04, at: 0.1 }); tone(225, 0, 0.8, { type: 'sawtooth', v: 0.03, at: 0.1 }); },
+      mailbox: function () { tone(300, 0, 0.08, { type: 'square', v: 0.08 }); arp([784, 1047], 0.12, 0.4, { v: 0.15 }); },
+      swing: function () { [0, 0.6].forEach(function (t) { noise(t, 0.5, { v: 0.12, lp: 1200, hp: 200, fade: 0 }); }); tone(450, 0.25, 0.3, { type: 'triangle', f2: 350, v: 0.04 }); },
+      door: function () { [0, 0.18].forEach(function (t) { tone(180, t, 0.08, { f2: 120, v: 0.4 }); noise(t, 0.05, { v: 0.25, lp: 1200 }); }); },
+      milkyway: function () { tone(220, 0, 1.6, { v: 0.08, at: 0.4 }); tone(330, 0.2, 1.4, { v: 0.06, at: 0.4 }); arp([1760, 2093, 2637, 3136], 0.2, 0.6, { v: 0.05 }); },
+      throne: function () { arp([523, 659, 784], 0.12, 0.25, { type: 'sawtooth', v: 0.08 }); tone(1047, 0.36, 0.8, { type: 'sawtooth', v: 0.1 }); },
+      thing: function () { arp([1047, 1319], 0.08, 0.3, { type: 'triangle', v: 0.1 }); },
+      place: function () { tone(600, 0, 0.1, { f2: 300, v: 0.25 }); },
+      remove: function () { noise(0, 0.25, { v: 0.15, lp: 6000, sw: 500, fade: 0 }); },
+      auto: function () { for (var i = 0; i < 10; i++) tone(800 + i * 120, i * 0.05, 0.15, { type: 'triangle', v: 0.08 }); },
+      buy: function () { arp([1319, 1760], 0.08, 0.4, { type: 'square', v: 0.06 }); },
+      star: function () { arp([784, 988, 1175, 1568], 0.07, 0.35, { type: 'triangle', v: 0.15 }); },
+      quest: function () { arp([523, 523, 523, 659], 0.12, 0.2, { type: 'square', v: 0.06 }); tone(784, 0.5, 0.7, { type: 'square', v: 0.07 }); },
+      tap: function () { tone(1400, 0, 0.05, { type: 'square', v: 0.06 }); },
+      lvl: function () { arp([392, 523, 659, 784, 1047], 0.08, 0.3, { type: 'triangle', v: 0.14 }); }
+    };
+    function play(k) { if (!on || !S[k]) return; try { if (ac()) S[k](); } catch (e) {} }
+    return {
+      play: play,
+      item: function (id) { var k = String(id || '').replace(/^[a-z]+_/, ''); play(S[k] ? k : (/^p_/.test(id) ? 'pet' : 'thing')); },
+      on: function () { return on; },
+      toggle: function () { on = !on; try { localStorage.setItem('aw_snd', on ? '1' : '0'); } catch (e) {} if (on) play('tap'); return on; }
+    };
+  })();
+  /* หมวดของแต่งบ้าน: ใช้แยกในร้านและถาดของ */
+  var HCAT = [['rest', 'ที่นอน ที่นั่ง', 'bed hammock sofa cushion stool rug'], ['study', 'หนังสือ เรียนรู้', 'desk books bookcase magicshelf globe observatory'], ['kitchen', 'ครัว ของกิน', 'teaset bbq'],
+    ['music', 'ดนตรี', 'piano'], ['light', 'แสงไฟ', 'lamp moonlamp lanterns neon lampost lighttree'], ['wall', 'ของติดผนัง', 'frame clock shelfw starmap'],
+    ['nature', 'น้ำ ต้นไม้', 'aquarium pond waterfall plant cactus flowerbed'], ['outdoor', 'นอกบ้าน', 'mailbox swing'], ['special', 'ของพิเศษ', 'milkyway throne']];
+  function hcatOf(id) { var it = D.items[id] || {}; if (it.slot === 'theme') return 'theme'; var k = String(id).replace(/^[a-z]+_/, ''); for (var i = 0; i < HCAT.length; i++) if ((' ' + HCAT[i][2] + ' ').indexOf(' ' + k + ' ') >= 0) return HCAT[i][0];
+    return it.wall ? 'wall' : it.light ? 'light' : it.out ? 'outdoor' : 'other'; }
+  function hcatName(c) { if (c === 'theme') return 'ธีมห้อง'; if (c === 'other') return 'อื่นๆ'; for (var i = 0; i < HCAT.length; i++) if (HCAT[i][0] === c) return HCAT[i][1]; return c; }
+  function hcatGroup(ids) { var order = HCAT.map(function (x) { return x[0]; }).concat(['theme', 'other']), g = {}; ids.forEach(function (id) { var c = hcatOf(id); (g[c] = g[c] || []).push(id); });
+    return order.filter(function (c) { return g[c]; }).map(function (c) { return [c, g[c]]; }); }
   function toast(m, kind) { var t = document.createElement('div'); t.className = 'toast ' + (kind || ''); t.textContent = m; document.body.appendChild(t); setTimeout(function () { t.remove(); }, 2600); }
   function burst(txt) { if (reduce) return toast(txt, 'ok'); var b = document.createElement('div'); b.className = 'burst'; b.innerHTML = '<span>' + esc(txt) + '</span>'; for (var i = 0; i < 14; i++) { var s = document.createElement('i'); s.style.setProperty('--a', (i * 360 / 14) + 'deg'); b.appendChild(s); } document.body.appendChild(b); setTimeout(function () { b.remove(); }, 1600); }
   function refresh() { return W('get').then(function (r) { if (!r.ok) { toast(r.msg || 'โหลดไม่สำเร็จ', 'err'); return; } D = r; if (r.got > 0) burst('+' + fmt(r.got) + ' XP จากการเรียน'); render(); }); }
@@ -298,7 +380,10 @@
     var ids = Object.keys(D.items).filter(function (id) { var it = D.items[id]; return it.shop === cur && it.p > 0; }).sort(function (a, b) { return D.items[a].p - D.items[b].p; });
     var lim = Object.keys(D.stock || {}).filter(function (id) { return D.items[id].shop === cur; });
     return tabs + intro + (lim.length && cur !== 'legend' ? '<div class="limited">' + lim.map(function (id) { return '<span><b>ลิมิเต็ด</b> ' + esc(D.items[id].n) + ' เหลือ ' + D.stock[id] + '/' + D.items[id].stock + ' ชิ้น</span>'; }).join('') + '</div>' : '') +
-      '<div class="items">' + ids.map(function (id) { return itemCard(id); }).join('') + '</div>' +
+      (cur === 'home' ? (function () { var gs = hcatGroup(ids), f = SUB.hcat && gs.some(function (g) { return g[0] === SUB.hcat; }) ? SUB.hcat : 'all';
+        return '<div class="chips hcats"><button type="button" class="chip' + (f === 'all' ? ' on' : '') + '" data-hcat="all">ทั้งหมด ' + ids.length + '</button>' + gs.map(function (g) { return '<button type="button" class="chip' + (f === g[0] ? ' on' : '') + '" data-hcat="' + g[0] + '">' + esc(hcatName(g[0])) + ' ' + g[1].length + '</button>'; }).join('') + '</div>' +
+          gs.filter(function (g) { return f === 'all' || f === g[0]; }).map(function (g) { return '<h3 class="hcath">' + esc(hcatName(g[0])) + ' <small class="mut">' + g[1].length + ' ชิ้น</small></h3><div class="items">' + g[1].map(function (id) { return itemCard(id); }).join('') + '</div>'; }).join(''); })()
+        : '<div class="items">' + ids.map(function (id) { return itemCard(id); }).join('') + '</div>') +
       fame + (cur === 'potion' && D.boost && new Date(D.boost.until) > new Date() ? '<p class="mut center">กำลังออกฤทธิ์: ' + esc(D.boost.n) + ' ถึง ' + new Date(D.boost.until).toLocaleString('th-TH') + '</p>' : '');
   }
   function vMe() {
@@ -329,7 +414,7 @@
   function walker(look, c, r, cls) { var p = tileXY(c, r);
     return '<g class="' + cls + '" style="transform:translate(' + p[0] + 'px,' + p[1] + 'px)"><ellipse cx="0" cy="2" rx="13" ry="4" fill="#000" opacity=".3"/>' +
       '<g class="hpose"><svg x="-26" y="-64" width="52" height="68" overflow="visible">' + avatarSVG(look, { w: 52, h: 68, nopet: true, noaura: true }).replace(/^<svg /, '<svg x="0" y="0" ') + '</svg></g></g>'; }
-  function petWalker(id, c, r) { if (!id) return ''; var p = tileXY(c, r); return '<g class="hpet" style="transform:translate(' + (p[0] + 22) + 'px,' + (p[1] + 4) + 'px)"><g class="hop"><g transform="scale(.55)">' + pet(id, 0, -20, 1) + '</g></g></g>'; }
+  function petWalker(id, c, r) { if (!id) return ''; var p = tileXY(c, r); return '<g class="hpet" data-pet="' + id + '" style="transform:translate(' + (p[0] + 22) + 'px,' + (p[1] + 4) + 'px)"><g class="hop"><g transform="scale(.55)">' + pet(id, 0, -20, 1) + '</g></g></g>'; }
   function isWall(id) { return !!(D.items[id] || {}).wall; }
   function wallItem(x, o) { var w = wallXY(x.c, x.r), m = w[2] === 'L' ? '1,-0.5,0,1,' : '1,0.5,0,1,', sel = o.sel === x.id;
     return '<g data-hsel="' + x.id + '" style="cursor:pointer" transform="matrix(' + m + w[0].toFixed(1) + ',' + w[1].toFixed(1) + ') scale(.85)">' + (sel ? '<rect x="-34" y="-24" width="68" height="48" rx="6" fill="#F2C14E" opacity=".45"/>' : '') + furni(x.id) + '</g>'; }
@@ -464,7 +549,8 @@
     if (cur !== 'ext' && rooms.indexOf(cur) < 0) cur = 'ext';
     var tabs = '<div class="tabs hrt"><button type="button" data-room="ext" class="' + (cur === 'ext' ? 'on' : '') + '">หน้าบ้าน</button>' + rooms.map(function (k) { var st = roomInfo(home.rooms[k] || {}).stars;
       return '<button type="button" data-room="' + k + '" class="' + (cur === k ? 'on' : '') + '">' + esc(D.roomNames[k]) + (st ? ' <small class="gold-t">' + st + '★</small>' : '') + '</button>'; }).join('') +
-      (nx && !opt.visit ? nx.rooms.filter(function (k) { return rooms.indexOf(k) < 0; }).map(function (k) { return '<button type="button" class="lockd" data-room="ext">🔒 ' + esc(D.roomNames[k]) + '</button>'; }).join('') : '') + '</div>';
+      (nx && !opt.visit ? nx.rooms.filter(function (k) { return rooms.indexOf(k) < 0; }).map(function (k) { return '<button type="button" class="lockd" data-room="ext">🔒 ' + esc(D.roomNames[k]) + '</button>'; }).join('') : '') + '</div>' +
+      '<div class="hsndr"><small class="mut">แตะของหรือสัตว์เลี้ยงเพื่อฟังเสียง</small><button type="button" class="mini hsnd" data-act="snd" aria-label="เปิดปิดเสียง">' + (SND.on() ? '🔊 เสียงเปิด' : '🔇 เสียงปิด') + '</button></div>';
     var look = opt.look, scene, below = '';
     if (cur === 'ext') {
       scene = exterior(home, { look: look });
@@ -488,7 +574,7 @@
           : '<p class="mut center">แตะของในห้องเพื่อย้าย หมุน หรือเก็บ · เลือกของด้านล่างแล้วแตะพื้น (ห้องละไม่เกิน ' + ROOM_MAX + ' ชิ้น)</p>';
         var auto = '<section class="card hauto"><div class="row"><b>✨ จัดห้องอัตโนมัติ</b><small class="mut">ใช้ของที่มีอยู่</small></div><div class="chips">' + STYLES.map(function (s) { return '<button type="button" class="chip' + ((SUB.hstyle || 'balance') === s[0] ? ' on' : '') + '" data-act="hStyle" data-v="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</div>' +
           '<div class="grid2"><button type="button" class="cta" data-act="hAuto">จัดให้สวย</button><button type="button" class="cta ghost" data-act="hAuto" data-v="re">สุ่มแบบใหม่</button></div>' + (SUB.hprev ? '<button type="button" class="mini" data-act="hUndo">↶ ย้อนกลับแบบก่อนหน้า</button>' : '') + '</section>';
-        below = starRow(E) + selBar + auto + '<h3>ของที่มี</h3><div class="htray">' + (furn.map(function (id) { return '<button type="button" class="ic' + (SUB.hpick === id ? ' on' : '') + '" data-hpick="' + id + '"><span class="th">' + thumb(id) + '</span><b>' + esc(D.items[id].n) + '</b>' + tag(D.items[id]) + (elsewhere[id] ? '<small class="mut">อยู่ใน' + esc(elsewhere[id]) + '</small>' : '') + '</button>'; }).join('') || '<p class="mut">ไม่มีของเหลือ ไปช้อปของแต่งบ้านได้เลย</p>') + '</div>' +
+        below = starRow(E) + selBar + auto + '<h3>ของที่มี</h3>' + (furn.length ? hcatGroup(furn).map(function (g) { return '<div class="htcat">' + esc(hcatName(g[0])) + ' · ' + g[1].length + '</div><div class="htray">' + g[1].map(function (id) { return '<button type="button" class="ic' + (SUB.hpick === id ? ' on' : '') + '" data-hpick="' + id + '"><span class="th">' + thumb(id) + '</span><b>' + esc(D.items[id].n) + '</b>' + tag(D.items[id]) + (elsewhere[id] ? '<small class="mut">อยู่ใน' + esc(elsewhere[id]) + '</small>' : '') + '</button>'; }).join('') + '</div>'; }).join('') : '<div class="htray">' + '<p class="mut">ไม่มีของเหลือ ไปช้อปของแต่งบ้านได้เลย</p>' + '</div>') + '' +
           (OUTDOOR[cur] ? '' : '<h3>ธีมห้อง</h3><div class="items">' + themes.map(function (id) { return itemCard(id, 'hTheme').replace('class="ic', 'class="ic' + (E.theme === id ? ' on' : '')); }).join('') + '</div>') +
           '<div class="grid2"><button type="button" class="cta ghost" data-act="hCancel">ยกเลิก</button><button type="button" class="cta" data-act="hSave">บันทึกห้อง</button></div>';
       } else below = starRow(home.rooms[cur] || {}) + '<p class="mut center">แตะพื้นเพื่อเดิน · แตะเฟอร์นิเจอร์เพื่อใช้งาน' + (opt.visit ? '' : ' · ' + ((home.rooms[cur].items || []).length) + '/' + ROOM_MAX + ' ชิ้น') + '</p>' + (opt.visit ? '' : '<button type="button" class="cta" data-act="hEdit">จัด' + esc(D.roomNames[cur]) + '</button>');
@@ -528,7 +614,7 @@
     var tc = isWall(x.id) ? (x.c === -1 ? [0, x.r] : [x.c, 0]) : [x.c, x.r], adj = [[tc[0], tc[1] + 1], [tc[0] + 1, tc[1]], [tc[0], tc[1] - 1], [tc[0] - 1, tc[1]]].filter(function (p) { return p[0] >= 0 && p[0] < HG && p[1] >= 0 && p[1] < HG; });
     var onTop = f && /sit|sleep/.test(f[0]) && !isWall(x.id), dest = onTop ? tc : adj[0] || tc;
     hWalk(dest[0], dest[1], function () { var w = document.querySelector('.hwalk'), sv = document.querySelector('.hroom'); if (!w || !sv) return;
-      if (f) w.classList.add(f[0]); var p = tileXY(dest[0], dest[1]), msg = f ? f[1] : (it.light ? 'ไฟสวยจัง' : 'สวยจัง ' + (it.n || ''));
+      if (f) w.classList.add(f[0]); SND.item(x.id); var p = tileXY(dest[0], dest[1]), msg = f ? f[1] : (it.light ? 'ไฟสวยจัง' : 'สวยจัง ' + (it.n || ''));
       var g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'hbub'); g.setAttribute('transform', 'translate(' + p[0] + ' ' + (p[1] - 78) + ')');
       var wdt = Math.min(170, 18 + msg.length * 8.5); g.innerHTML = '<g class="hbin"><rect x="' + (-wdt / 2) + '" y="-14" width="' + wdt + '" height="24" rx="12" fill="#FFF7E8"/><path d="M-5 9l5 7 5-7z" fill="#FFF7E8"/><text x="0" y="3" text-anchor="middle" font-size="11" font-weight="700" fill="#2A1F05" font-family="Prompt">' + esc(msg) + '</text>' +
         (f && f[0] === 'sleep' ? '<text class="zz" x="' + (wdt / 2 - 6) + '" y="-18" font-size="12" fill="#AFA9EC">z</text>' : '') + '</g>';
@@ -536,13 +622,13 @@
   function hTile(c, r) { var E = SUB.hedit;
     if (!E || E.room !== (SUB.room || 'ext')) return hWalk(c, r);
     var taken = E.items.filter(function (x) { return x.c === c && x.r === r; })[0];
-    if (SUB.hsel) { if (isWall(SUB.hsel)) return toast('ของชิ้นนี้ต้องแขวนบนผนัง แตะจุดสีทองบนผนัง'); if (taken && taken.id !== SUB.hsel) return toast('ช่องนี้มีของแล้ว'); E.items.forEach(function (x) { if (x.id === SUB.hsel) { x.c = c; x.r = r; } }); SUB.hsel = null; return render(); }
-    if (SUB.hpick) { if (isWall(SUB.hpick)) return toast('ของชิ้นนี้ต้องแขวนบนผนัง แตะจุดสีทองบนผนัง'); if (taken) return toast('ช่องนี้มีของแล้ว'); if (E.items.length >= ROOM_MAX) return toast('ห้องนี้วางได้สูงสุด ' + ROOM_MAX + ' ชิ้น'); E.items.push({ id: SUB.hpick, c: c, r: r, rot: 0 }); SUB.hpick = null; return render(); }
+    if (SUB.hsel) { if (isWall(SUB.hsel)) return toast('ของชิ้นนี้ต้องแขวนบนผนัง แตะจุดสีทองบนผนัง'); if (taken && taken.id !== SUB.hsel) return toast('ช่องนี้มีของแล้ว'); E.items.forEach(function (x) { if (x.id === SUB.hsel) { x.c = c; x.r = r; } }); SUB.hsel = null; SND.play('place'); return render(); }
+    if (SUB.hpick) { if (isWall(SUB.hpick)) return toast('ของชิ้นนี้ต้องแขวนบนผนัง แตะจุดสีทองบนผนัง'); if (taken) return toast('ช่องนี้มีของแล้ว'); if (E.items.length >= ROOM_MAX) return toast('ห้องนี้วางได้สูงสุด ' + ROOM_MAX + ' ชิ้น'); E.items.push({ id: SUB.hpick, c: c, r: r, rot: 0 }); SUB.hpick = null; SND.play('place'); return render(); }
     if (taken) { SUB.hsel = taken.id; return render(); }
   }
   function hWallTap(c, r) { var E = SUB.hedit; if (!E) return;
-    if (SUB.hsel && isWall(SUB.hsel)) { E.items.forEach(function (x) { if (x.id === SUB.hsel) { x.c = c; x.r = r; } }); SUB.hsel = null; return render(); }
-    if (SUB.hpick && isWall(SUB.hpick)) { if (E.items.length >= ROOM_MAX) return toast('ห้องนี้วางได้สูงสุด ' + ROOM_MAX + ' ชิ้น'); E.items.push({ id: SUB.hpick, c: c, r: r, rot: 0 }); SUB.hpick = null; return render(); } }
+    if (SUB.hsel && isWall(SUB.hsel)) { E.items.forEach(function (x) { if (x.id === SUB.hsel) { x.c = c; x.r = r; } }); SUB.hsel = null; SND.play('place'); return render(); }
+    if (SUB.hpick && isWall(SUB.hpick)) { if (E.items.length >= ROOM_MAX) return toast('ห้องนี้วางได้สูงสุด ' + ROOM_MAX + ' ชิ้น'); E.items.push({ id: SUB.hpick, c: c, r: r, rot: 0 }); SUB.hpick = null; SND.play('place'); return render(); } }
   function vDuel() {
     if (PLAY) return vPlay();
     var g = D.games, lv = D.me.lv, n = SUB.new;
@@ -717,7 +803,8 @@
   function busy(p) { if (BUSY) return Promise.resolve(); BUSY = true; document.body.classList.add('busy'); return p.finally(function () { BUSY = false; document.body.classList.remove('busy'); }); }
   function act(r, okMsg) { if (!r || !r.ok) { toast((r && r.msg) || 'ทำไม่สำเร็จ', 'err'); return false; } if (okMsg) toast(okMsg, 'ok'); return true; }
   document.addEventListener('click', function (ev) {
-    var b = ev.target.closest('button, a, input[type=checkbox], g[data-slot], g[data-room], g[data-hsel], g[data-wall], path[data-tile]'); if (!b) return; var ds = b.dataset || {};
+    var b = ev.target.closest('button, a, input[type=checkbox], g[data-slot], g[data-room], g[data-hsel], g[data-wall], g[data-pet], path[data-tile]'); if (!b) return; var ds = b.dataset || {};
+    if (ds.pet) { SND.item(ds.pet); var hp = b.querySelector('.hop'); if (hp) { hp.classList.remove('hjump'); void hp.getBBox(); hp.classList.add('hjump'); } return; }
     if (ds.wall) { var wc = ds.wall.split(','); return hWallTap(+wc[0], +wc[1]); }
     if (ds.room) { SUB.room = ds.room; SUB.hsel = SUB.hpick = null; if (SUB.hedit && SUB.hedit.room !== ds.room) SUB.hedit = null; return render(); }
     if (ds.tile) { var tc = ds.tile.split(','); return hTile(+tc[0], +tc[1]); }
@@ -727,6 +814,7 @@
     if (ds.tab) return go(ds.tab);
     if (ds.go) { if (ds.go === 'shop') SUB.shop = SUB.shop || 'wear'; return go(ds.go); }
     if (ds.shop) { SUB.shop = ds.shop; return render(); }
+    if (ds.hcat) { SUB.hcat = ds.hcat; return render(); }
     if (ds.me) { SUB.me = ds.me; return render(); }
     if (ds.skin) return busy(W('equip', { skin: ds.skin }).then(function (r) { if (act(r)) { D.me.look.skin = r.skin; render(); } }));
     if (ds.game) { var g = D.games[ds.game]; if (g.soon) return toast('เกมนี้กำลังจะเปิดเร็วๆ นี้'); if (D.me.lv < g.lv && !D.test) return toast('ต้องเลเวล ' + g.lv + ' ขึ้นไป'); SUB.new = { game: ds.game, lang: (g.langs && g.langs.indexOf('en') < 0 ? g.langs[0] : 'en'), max: g.maxP ? 8 : 2, mlv: 2, invite: SUB.inviteOne ? [SUB.inviteOne] : [] }; SUB.inviteOne = null; return render(); }
@@ -749,27 +837,28 @@
         if (reqTxt(it)) return toast(reqTxt(it) + ' · เรียนสม่ำเสมอแล้วกลับมานะ');
         if (!D.test && D.bal < it.p) return toast('ขาดอีก ' + fmt(it.p - D.bal) + ' XP · ไปเรียนต่อแล้วกลับมาซื้อ');
         if (!confirm(D.test ? 'รับ ' + it.n + ' (โหมดทดสอบ ไม่หัก XP) ?' : 'ซื้อ ' + it.n + ' ' + fmt(it.p) + ' XP ?')) return;
-        return busy(W('buy', { id: id }).then(function (r) { if (act(r)) { burst(r.msg); D.bal = r.bal; D.owned = r.owned; refresh(); } })); }
+        return busy(W('buy', { id: id }).then(function (r) { if (act(r)) { SND.play('buy'); burst(r.msg); D.bal = r.bal; D.owned = r.owned; refresh(); } })); }
       case 'wear': { var e = {}; e[SUB.me || 'outfit'] = ds.id || ''; return busy(W('equip', { equip: e }).then(function (r) { if (act(r)) { D.equip = r.equip; D.me.look.equip = r.equip; D.perk = r.perk; render(); } })); }
-      case 'gacha': return busy(W('gacha').then(function (r) { if (act(r)) { burst(r.item ? 'ได้ ' + r.n : '+' + r.xp + ' XP'); refresh(); } }));
+      case 'gacha': return busy(W('gacha').then(function (r) { if (act(r)) { SND.play('star'); burst(r.item ? 'ได้ ' + r.n : '+' + r.xp + ' XP'); refresh(); } }));
       case 'still': { var on = b.checked; document.documentElement.classList.toggle('still', on); try { localStorage.setItem('aw_still', on ? '1' : '0'); } catch (x) {} return; }
       case 'hEdit': { var RR = D.house.rooms[SUB.room]; SUB.hedit = { room: SUB.room, theme: RR.theme, items: JSON.parse(JSON.stringify(RR.items || [])) }; SUB.hsel = SUB.hpick = null; return render(); }
       case 'hCancel': SUB.hedit = null; SUB.hsel = SUB.hpick = SUB.hprev = null; return render();
       case 'hStyle': SUB.hstyle = ds.v; return render();
+      case 'snd': SND.toggle(); toast(SND.on() ? 'เปิดเสียงในบ้านแล้ว' : 'ปิดเสียงในบ้านแล้ว'); return render();
       case 'hAuto': { var EE = SUB.hedit; if (!EE) return; SUB.hprev = JSON.parse(JSON.stringify({ items: EE.items, theme: EE.theme })); SUB.hseed = ds.v === 're' ? ((SUB.hseed || 1) * 7 + 13) % 99991 : 0;
         var lay = autoDecor(EE.room, SUB.hstyle || 'balance', SUB.hseed); if (!lay.length) { SUB.hprev = null; return toast('ยังไม่มีของที่วางในห้องนี้ได้ ไปช้อปของแต่งบ้านก่อนนะ'); }
         EE.items = lay; if (!OUTDOOR[EE.room] && (!EE.theme || EE.theme === 't_basic')) { var tb = Object.keys(D.owned).filter(function (id) { return D.items[id] && D.items[id].slot === 'theme'; }).sort(function (a, b) { return (RV[D.items[b].r] || 0) - (RV[D.items[a].r] || 0); })[0]; if (tb) EE.theme = tb; }
-        SUB.hsel = SUB.hpick = null; render(); return toast('จัดห้องให้แล้ว ' + lay.length + ' ชิ้น · ' + roomInfo(EE).stars + ' ดาว — ชอบแล้วกดบันทึกห้อง'); }
+        SUB.hsel = SUB.hpick = null; SND.play('auto'); render(); return toast('จัดห้องให้แล้ว ' + lay.length + ' ชิ้น · ' + roomInfo(EE).stars + ' ดาว — ชอบแล้วกดบันทึกห้อง'); }
       case 'hUndo': if (SUB.hprev && SUB.hedit) { SUB.hedit.items = SUB.hprev.items; SUB.hedit.theme = SUB.hprev.theme; SUB.hprev = null; } return render();
-      case 'hq': return busy(W('hquest', { id: ds.id }).then(function (r) { if (act(r, r.msg)) { D.owned = r.owned || D.owned; if (r.bal != null) D.bal = r.bal; D.hq = r.hq; render(); } }));
+      case 'hq': return busy(W('hquest', { id: ds.id }).then(function (r) { if (act(r, r.msg)) { SND.play('quest'); D.owned = r.owned || D.owned; if (r.bal != null) D.bal = r.bal; D.hq = r.hq; render(); } }));
       case 'hUnpick': SUB.hpick = null; return render();
       case 'hRot': SUB.hedit.items.forEach(function (x) { if (x.id === SUB.hsel) x.rot = x.rot ? 0 : 1; }); return render();
-      case 'hStore': SUB.hedit.items = SUB.hedit.items.filter(function (x) { return x.id !== SUB.hsel; }); SUB.hsel = null; return render();
+      case 'hStore': SND.play('remove'); SUB.hedit.items = SUB.hedit.items.filter(function (x) { return x.id !== SUB.hsel; }); SUB.hsel = null; return render();
       case 'hTheme': SUB.hedit.theme = ds.id; return render();
-      case 'hSave': return busy(W('house', { house: SUB.hedit }).then(function (r) { if (act(r, 'บันทึกห้องแล้ว')) { D.house = r.house; D.me.beauty = r.beauty; D.perk = r.perk || D.perk; if (r.hq) D.hq = r.hq; SUB.hedit = null; SUB.hprev = null; SUB.hsel = SUB.hpick = null; render(); } }));
+      case 'hSave': return busy(W('house', { house: SUB.hedit }).then(function (r) { if (act(r, 'บันทึกห้องแล้ว')) { SND.play('star'); D.house = r.house; D.me.beauty = r.beauty; D.perk = r.perk || D.perk; if (r.hq) D.hq = r.hq; SUB.hedit = null; SUB.hprev = null; SUB.hsel = SUB.hpick = null; render(); } }));
       case 'houseUp': { var nx = D.houseDefs[(D.house.lvl || 1)]; if (!nx) return; if (!D.test && D.me.lv < nx.lv) return toast('ต้องเลเวล ' + nx.lv + ' ก่อน เรียนต่ออีกนิดนะ'); if (!D.test && D.bal < nx.p) return toast('ขาดอีก ' + fmt(nx.p - D.bal) + ' XP');
         if (!confirm(D.test ? 'อัปเกรดเป็น ' + nx.n + ' (โหมดทดสอบ)?' : 'อัปเกรดเป็น ' + nx.n + ' ' + fmt(nx.p) + ' XP ?')) return;
-        return busy(W('houseUp').then(function (r) { if (act(r)) { D.house = r.house; D.bal = r.bal; burst(r.msg); render(); } })); }
+        return busy(W('houseUp').then(function (r) { if (act(r)) { SND.play('lvl'); D.house = r.house; D.bal = r.bal; burst(r.msg); render(); } })); }
       case 'cancelEdit': SUB.edit = null; SUB.pick = null; return render();
       case 'place': if (SUB.pick != null) { SUB.edit.slots[SUB.pick] = ds.id; SUB.pick = null; } return render();
       case 'theme': SUB.edit.theme = ds.id; return render();
