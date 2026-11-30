@@ -371,7 +371,7 @@
         '<div class="row"><span>จำนวนผู้เล่น</span><div class="seg">' + (x.maxP ? [3, 4, 5, 6, 8] : [2, 3, 4, 6]).map(function (k) { return '<button type="button" data-max="' + k + '" class="' + (n.max === k ? 'on' : '') + '">' + k + '</button>'; }).join('') + '</div></div>' +
         '<h4>ชวนเพื่อน</h4><div class="seg wrap">' + (D.friends.length ? D.friends.map(function (f) { return '<button type="button" data-inv="' + esc(f.u) + '" class="' + ((n.invite || []).indexOf(f.u) >= 0 ? 'on' : '') + '">' + esc(f.name) + '</button>'; }).join('') : '<span class="mut">ยังไม่มีเพื่อน ส่งรหัสห้องให้เพื่อนเข้าแทนได้</span>') + '</div>' +
         '<label class="chk"><input type="checkbox" data-act="fun"' + (n.fun || D.fun || D.test ? ' checked' : '') + (D.fun || D.test ? ' disabled' : '') + '> เล่นเพื่อสนุก ไม่มีค่าเข้า</label>' +
-        (n.game === 'iq180' ? '<p class="mut">กติกาแบบรายการ 180 IQ: เลขโดด 5 ตัวไม่ซ้ำ ใช้ครบทุกตัว ตัวละครั้งเดียว · คิดทีละคู่ พักผลไว้แล้วค่อยรวมทีหลังได้ · ง่าย + − × · ปกติ + − × ÷ · เซียน เพิ่ม ^ √ ! และข้อ 3–5 คำตอบ 3 หลัก · ตรงเป้า 10 แต้ม ห่าง 1–5 ได้ 5–1 แต้ม · 5 ข้อใน 5 นาที แต้มเท่ากันใครเร็วกว่าชนะ · ข้ามข้อบวกเวลา 30 วินาที</p>'
+        (n.game === 'iq180' ? '<p class="mut">กติกาแบบรายการ 180 IQ: เลขโดด 5 ตัวไม่ซ้ำ ใช้ครบทุกตัว ตัวละครั้งเดียว · คิดทีละคู่ พักผลไว้แล้วค่อยรวมทีหลังได้ · ใช้ + − × ÷ ยกกำลัง √ ! ได้ทุกระดับ · เซียน ข้อ 3–5 คำตอบ 3 หลัก · ตรงเป้า 10 แต้ม ห่าง 1–5 ได้ 5–1 แต้ม · 5 ข้อใน 5 นาที แต้มเท่ากันใครเร็วกว่าชนะ · ข้ามข้อบวกเวลา 30 วินาที</p>'
           : n.game === 'target' ? '<p class="mut">ตัวเลข 6 ตัวกับเลขเป้าหมาย ใช้ + − × ÷ ไม่ต้องใช้ครบทุกตัว · 3 ข้อ ข้อละ 90 วินาที · ตรงเป้า 10 แต้ม ห่างไม่เกิน 5 ได้ 7 ห่างไม่เกิน 10 ได้ 5 · แต้มเท่ากันใครเร็วกว่าชนะ</p>'
           : n.game === 'legend' ? '<p class="mut">อ่าน 10 ข้อ + ฟัง 10 ข้อ ภายใน 150 วินาที · 5 คนขึ้นไป: อันดับ 1–3 ได้ 50/30/20% ของกองกลางหลังหัก 10% · 3–4 คน: อันดับ 1–2 ได้ 65/35% · คะแนนเท่ากันใครเร็วกว่าชนะ</p>'
           : n.game === 'crossword' ? '<p class="mut">เติมคำศัพท์ลงตาราง คำใบ้เป็นภาษาไทย · ถูกมากสุดชนะ คะแนนเท่ากันใครเร็วกว่าชนะ · ผู้ชนะได้ 90% ของกองกลาง</p>'
@@ -423,7 +423,7 @@
   var NOPS = { '+': '+', '-': '−', '*': '×', '/': '÷', '^': '^', r: '√', '!': '!' };
   var NOPL = { '+': ['บวก', '#2B8A3E'], '-': ['ลบ', '#1971C2'], '*': ['คูณ', '#E8590C'], '/': ['หาร', '#9C36B5'], '^': ['ยกกำลัง', '#C2255C'], r: ['ถอดราก', '#0C8599'], '!': ['แฟกทอเรียล', '#5C940D'] };
   var FACT = [1, 1, 2, 6, 24, 120, 720, 5040, 40320], CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫';
-  function nAllow() { var P = PLAY; return P.game === 'target' ? '+-*/' : P.lvl <= 1 ? '+-*' : P.lvl === 2 ? '+-*/' : '+-*/^r!'; }
+  function nAllow() { return PLAY.game === 'target' ? '+-*/' : '+-*/^r!'; }
   function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { var t = a % b; a = b; b = t; } return a; }
   function nF(n, d) { d = d == null ? 1 : d; if (!d || !isFinite(n)) return null; if (d < 0) { n = -n; d = -d; } var g = gcd(n, d) || 1; n /= g; d /= g; return Math.abs(n) <= 1e9 && d <= 1e6 ? { n: n, d: d } : null; }
   function nS(f) { return f.d === 1 ? String(f.n) : f.n + '/' + f.d; }
@@ -451,11 +451,11 @@
     var one = P.pool.length === 1 ? P.pool[0] : null, oneInt = one && one.v.d === 1, pts = oneInt ? nPts(one.v.n, q.t) : 0;
     return '<section class="card play num"><div class="row"><span>' + esc(D.games[P.game].n) + ' · ข้อ ' + (P.i + 1) + '/' + tot + '</span><b class="timer" id="ntimer">' + Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0') + '</b></div>' +
       '<div id="nrace" class="nrace">' + nRace() + '</div>' +
-      '<div class="ntg"><small>เลขเป้าหมาย</small><b>' + q.t + '</b><small>' + (iq ? 'ใช้เลขโดดครบทั้ง ' + q.d.length + ' ตัว ตัวละครั้งเดียว · ห่างไม่เกิน ±5 ยังได้แต้ม' : 'ไม่ต้องใช้ครบ ได้ตรงหรือใกล้ที่สุดชนะ') + '</small></div>' +
+      '<div class="ntg"><small>เลขเป้าหมาย</small><b>' + q.t + '</b><small>' + (iq ? 'ใช้ตัวเลขครบทั้ง ' + q.d.length + ' ตัว ตัวละครั้ง · ใช้ + − × ÷ ยกกำลัง รูท แฟกทอเรียล ได้หมด · ห่างไม่เกิน ±5 ยังได้แต้ม' : 'ไม่ต้องใช้ครบ ได้ตรงหรือใกล้ที่สุดชนะ') + '</small></div>' +
       '<div class="nnums">' + P.pool.map(function (x, k) { return '<button type="button" data-nn="' + k + '" class="' + (x.base ? '' : 'res ') + (P.sel === k ? 'sel' : '') + '">' + nS(x.v) + (x.base ? '' : '<small>' + esc(x.e) + '</small>') + '</button>'; }).join('') + '</div>' +
-      (P.pool.some(function (x) { return !x.base; }) && P.pool.length > 1 ? '<p class="mut center">ป้ายสีม่วงคือผลที่พักไว้ ไปคิดคู่อื่นก่อนแล้วค่อยกลับมารวมได้</p>' : '') +
-      '<div class="nops">' + bins.map(function (o) { return nOpBtn(o, 'data-nop', P.sel == null, P.op === o); }).join('') + uns.map(function (o) { return nOpBtn(o, 'data-nun', P.sel == null, false); }).join('') + '</div>' +
-      '<div class="nhist"><div class="nh-t"><span>กระดาษทด</span>' + (P.steps.length ? '<button type="button" class="mini" data-act="nUndo">↶ ย้อน</button>' : '') + '</div>' +
+      '<p class="nstep">' + (P.fin ? 'เยี่ยม!' : P.sel == null ? 'แตะตัวเลขเพื่อเริ่ม' : P.op == null ? 'เลือกเครื่องหมาย (√ ! กดได้เลย)' : 'แตะตัวเลขอีกตัว') + '</p>' + (P.pool.some(function (x) { return !x.base; }) && P.pool.length > 1 ? '<p class="mut center">ป้ายสีม่วงคือผลที่พักไว้ ไปคิดคู่อื่นก่อนแล้วค่อยกลับมารวมได้</p>' : '') +
+      '<div class="nops">' + bins.map(function (o) { return nOpBtn(o, 'data-nop', P.sel == null, P.op === o); }).join('') + uns.map(function (o) { return nOpBtn(o, 'data-nun', P.sel == null, false); }).join('') + '<button type="button" class="nob nundo" data-act="nUndo"' + (P.steps.length ? '' : ' disabled') + '><b>↶</b><small>ย้อน</small></button></div>' +
+      '<div class="nhist"><div class="nh-t"><span>กระดาษทด</span></div>' +
       (P.hist.length ? P.hist.map(function (h, k) { return '<div>' + CIRC.charAt(k) + ' ' + h + '</div>'; }).join('') : '<div class="mut">แตะเลข → เครื่องหมาย → เลข · √ ! แตะเลขตัวเดียวแล้วกดได้เลย</div>') +
       (P.steps.length ? '<div class="neq">สมการตอนนี้: ' + P.pool.map(function (x) { return esc(x.e); }).join(' &nbsp;·&nbsp; ') + '</div>' : '') + '</div>' +
       (P.fin ? '<div class="nmsg win">' + P.fin + '</div>' : P.msg ? '<div class="nmsg">' + P.msg + '</div>' : '') +
