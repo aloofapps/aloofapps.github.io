@@ -2,8 +2,8 @@
    ชั้นที่ 1: ค้นประโยคจากบทเรียน (ตรวจแล้ว มีคำอ่านไทย) · ชั้นที่ 2: แปลอัตโนมัติผ่านเซิร์ฟเวอร์ (Google แปลภาษา ฟรี มีโควตาต่อวัน) */
 (function(){
 const SKEY='es_tr_msgs_',CKEY='es_tr_cache';
-const TAPS={en:'Tap the mic and speak English',zh:'点击麦克风说中文',ja:'マイクを押して日本語で話してください',fr:'Touchez le micro et parlez français'};
-const THEIR={en:'Your side',zh:'您这边',ja:'あなた側',fr:'Votre côté'};
+const TAPS={en:'Tap the mic and speak English',zh:'点击麦克风说中文',ja:'マイクを押して日本語で話してください',fr:'Touchez le micro et parlez français',ko:'마이크를 누르고 한국어로 말하세요'};
+const THEIR={en:'Your side',zh:'您这边',ja:'あなた側',fr:'Votre côté',ko:'상대방'};
 let MODE='chat',MSGS=[],BANK=null,BANKL='',liveT=null,liveSeq=0,busy=false;
 const st=document.createElement('style');st.textContent=`
 .trw{display:flex;flex-direction:column;gap:10px;margin:8px 0 120px}
@@ -56,6 +56,10 @@ let JM=null;async function jmap(){if(JM)return JM;const J=await dj('ja/all.json'
 const XRD={be:'บี',as:'แอซ',by:'บาย',an:'แอน',would:'วุด',up:'อัพ',out:'เอาท์',which:'วิช',into:'อิน-ทู',could:'คุด',its:'อิทซ',over:'โอ-เวอร์',these:'ดีซ',been:'บีน',has:'แฮซ',should:'ชุด',might:'ไมท์',must:'มัสท์',shall:'แชล',"can't":'แคนท์',"don't":'โดนท์',"won't":'โวนท์',"isn't":'อิซ-เซินท์',"aren't":'อาร์นท์',"didn't":'ดิด-เดินท์',"doesn't":'ดัซ-เซินท์',"i'm":'ไอม์',"you're":'ยัวร์',"it's":'อิทซ',"that's":'แดทซ',"let's":'เลทซ',little:'ลิท-เทิล',thanks:'แธงคซ',hi:'ไฮ',bye:'บาย',whose:'ฮูซ',"i'll":'ไอล์',"we're":'เวียร์',"they're":'แดร์',"he's":'ฮีซ',"she's":'ชีซ'};
 /* ---------- สร้างคำอ่าน + ความหมายรายคำ จากประโยคที่แปลอัตโนมัติ ---------- */
 async function analyse(text){const words=[];
+ if(LANG==='ko'){const rd=LP.readText?LP.readText(text):'';
+  // หาความหมายรายคำ: ตัดคำช่วยท้ายออกทีละตัวจนเจอในคลังศัพท์
+  String(text).split(/\s+/).forEach(t=>{const c=t.replace(/[^가-힣]/g,'');for(let L=c.length;L>=1&&words.length<10;L--){const k=c.slice(0,L),e=BYW[k]||BYW[k+'다'];if(e&&e.th){if(!words.some(x=>x.w===e.w))words.push({w:e.w,th:String(e.th).split(/[,;\/]/)[0].trim()});break}}});
+  return{rd,py:'',words}}
  if(LANG==='en'||LANG==='fr'){const parts=String(text).match(/[\p{L}\p{N}]+(?:['’][\p{L}]+)?|[^\p{L}\p{N}]+/gu)||[];const rd=[];
   for(let p of parts){if(!/[\p{L}\p{N}]/u.test(p)){continue}
    let seg=[p];if(LANG==='fr'){const m=p.match(/^([cdjlmnst]|qu)['’](.+)$/i);if(m)seg=[m[1]+"'",m[2]]}
@@ -117,7 +121,7 @@ function bubble(m,i){if(m.me)return `<div class="trme">${esc(m.th)}</div>`;
  if(m.src==='err')return `<div class="trbot"><span class="trsrc" style="background:#FCEBEB;color:#791F1F">แปลไม่ได้</span><div style="margin-top:6px">${esc(m.msg)}</div></div>`;
  const tag=m.src==='bank'?`<span class="trsrc" style="background:#E1F5EE;color:#085041">✓ จากบทเรียน${m.word?' · คำศัพท์':''}</span>`:`<span class="trsrc" style="background:#FAEEDA;color:#633806">แปลอัตโนมัติ · ตรวจกับครูได้ถ้าสำคัญ</span>`;
  const saved=phr().some(p=>p.t===m.text);
- return `<div class="trbot" data-i="${i}">${tag}<div class="tx">${esc(m.text)}</div>${m.py&&LANG!=='fr'?`<div class="py">${esc(m.py)}</div>`:''}${m.rd&&D.showRD!==false?`<div class="rr">${rdHTML(m.rd)}</div>`:''}
+ return `<div class="trbot" data-i="${i}">${tag}<div class="tx">${esc(m.text)}</div>${m.py&&LANG!=='fr'&&LANG!=='ko'?`<div class="py">${esc(m.py)}</div>`:''}${m.rd&&D.showRD!==false?`<div class="rr">${rdHTML(m.rd)}</div>`:''}
  ${m.word&&m.th?`<div class="mut" style="margin-top:3px">${esc(m.th)}</div>`:''}${m.word&&m.ex?`<div style="margin-top:6px;font-size:14px"><b>${esc(m.ex)}</b><br><span class="mut">${esc(m.exth||'')}</span></div>`:''}
  ${(m.words||[]).length?`<div>${m.words.map(w=>`<span class="trw2">${esc(w.w)} = ${esc(w.th)}</span>`).join('')}</div>`:''}
  <div><button class="trbt" data-a="say">🔊 ฟัง</button><button class="trbt" data-a="slow">🐢 ช้า</button><button class="trbt" data-a="prac">🎙 ฝึกพูด</button><button class="trbt ${saved?'on':''}" data-a="star">${saved?'★ เก็บแล้ว':'☆ เก็บ'}</button></div></div>`}
@@ -146,7 +150,7 @@ async function send(){const inp=$('#trIn');if(!inp||busy)return;const v=inp.valu
  try{await loadAll()}catch(e){}const r=await toTarget(v);busy=false;const w=$('#trWait');if(w)w.remove();MSGS.push(r);saveMsgs();
  L.insertAdjacentHTML('beforeend',bubble(r,MSGS.length-1));bindList();scrollEnd();if(r.text)setTimeout(()=>say(r.text),150);try{touch()}catch(e){}}
 function savedList(){const L=phr();app.innerHTML=`<button class="back" id="trBk">‹ ห้องแปลภาษา</button><h1 style="margin-top:6px">ประโยคที่เก็บไว้ (${L.length})</h1>
- ${L.length?L.map((p,i)=>`<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><span><b style="font-size:17px">${esc(p.t)}</b>${p.p&&LANG!=='fr'?`<br><span class="mut">${esc(p.p)}</span>`:''}${p.r?`<br><span style="color:#534AB7">${rdHTML(p.r)}</span>`:''}<br><span class="mut">${esc(p.th)}</span></span>
+ ${L.length?L.map((p,i)=>`<div class="item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px"><span><b style="font-size:17px">${esc(p.t)}</b>${p.p&&LANG!=='fr'&&LANG!=='ko'?`<br><span class="mut">${esc(p.p)}</span>`:''}${p.r?`<br><span style="color:#534AB7">${rdHTML(p.r)}</span>`:''}<br><span class="mut">${esc(p.th)}</span></span>
  <span style="display:flex;flex-direction:column;gap:6px"><button class="trbt" data-s="${i}" style="margin:0">🔊</button><button class="trbt" data-d="${i}" style="margin:0">ลบ</button></span></div></div>`).join(''):'<div class="note">ยังไม่มีประโยคที่เก็บไว้ กด ☆ เก็บ ใต้คำแปลเพื่อเก็บไว้ทบทวน</div>'}`;
  $('#trBk').onclick=()=>render();app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>say(L[+b.dataset.s].t));
  app.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{L.splice(+b.dataset.d,1);save(D);savedList()})}
@@ -162,7 +166,7 @@ function interp(){app.innerHTML=`<div class="trmode"><button id="trC">💬 แ�
  $('#trC').onclick=()=>{MODE='chat';render()};
  const top=$('#ipTop'),tops=$('#ipTopSub'),bot=$('#ipBot'),bots=$('#ipBotSub');
  const ours=async t=>{bot.textContent=t;bots.textContent='กำลังแปล…';try{await loadAll()}catch(e){}const r=await toTarget(t);
-  if(r.src==='err'){bots.textContent=r.msg;return}top.textContent=r.text;tops.textContent=(r.py&&LANG!=='fr'?r.py:'');bots.innerHTML='พูดให้แล้ว: <b>'+esc(r.text)+'</b>'+(r.rd?'<br><span style="color:#534AB7">'+rdHTML(r.rd)+'</span>':'');say(r.text)};
+  if(r.src==='err'){bots.textContent=r.msg;return}top.textContent=r.text;tops.textContent=(r.py&&LANG!=='fr'&&LANG!=='ko'?r.py:'');bots.innerHTML='พูดให้แล้ว: <b>'+esc(r.text)+'</b>'+(r.rd?'<br><span style="color:#534AB7">'+rdHTML(r.rd)+'</span>':'');say(r.text)};
  const theirs=async t=>{top.textContent=t;tops.textContent='…';const r=await toThai(t);tops.textContent='';
   if(r.src==='err'){bot.textContent='(แปลไม่ได้) '+t;bots.textContent=r.msg;return}bot.textContent=r.th;bots.innerHTML='อีกฝ่ายพูดว่า: '+esc(t);sayTh(r.th)};
  $('#ipMicB').onclick=function(){rec('th-TH',t=>{bot.textContent=t},ours,this)};

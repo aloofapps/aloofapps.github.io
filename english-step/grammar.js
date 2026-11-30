@@ -30,7 +30,7 @@ function lesson(i){const G=GRAMMAR[LANG],g=G[i];if(!g)return list();
  app.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>say(g.ex[+b.dataset.x][0]));
  app.querySelector('#gQuiz').onclick=()=>{window.scrollTo(0,0);quiz(i)};
  const pv=app.querySelector('#gPrev'),nx=app.querySelector('#gNext');if(pv)pv.onclick=()=>{window.scrollTo(0,0);lesson(i-1)};if(nx)nx.onclick=()=>{window.scrollTo(0,0);lesson(i+1)}}
-function toks(s){return (LANG==='en'||LANG==='fr')?s.replace(/[.!?。？！]+$/,'').split(/\s+/):s.split('|')}
+function toks(s){return (LANG==='en'||LANG==='fr'||LANG==='ko')?s.replace(/[.!?。？！]+$/,'').split(/\s+/):s.split('|')}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function quiz(i){const g=GRAMMAR[LANG][i],Q=g.q||[];let n=0,ok=0;
  const head=()=>`<button class="back" id="gBack">‹ ${esc(g.t)}</button><div class="mut" style="margin:6px 0">ข้อ ${n+1}/${Q.length} · ถูก ${ok}</div>`;
@@ -48,7 +48,7 @@ function quiz(i){const g=GRAMMAR[LANG][i],Q=g.q||[];let n=0,ok=0;
     app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{pick.splice(+b.dataset.u,1);draw()});
     app.querySelector('#gChk').onclick=()=>{if(pick.length<W.length){alertBox('ใช้ให้ครบทุกคำก่อน');return}
      const got=pick.map(p=>p.w).join(' '),want=W.join(' ');app.querySelector('#gChk').remove();app.querySelectorAll('[data-p],[data-u]').forEach(b=>b.onclick=null);
-     say(q.order.replace(/\|/g,''));after(got===want,q.why,W.join(LANG==='en'||LANG==='fr'?' ':''))}};draw();return}
+     say(q.order.replace(/\|/g,''));after(got===want,q.why,W.join(LANG==='en'||LANG==='fr'||LANG==='ko'?' ':''))}};draw();return}
   const opts=q.o.map((t,k)=>({t,k})),sh=q.keep?opts:shuffle(opts);
   app.innerHTML=head()+`<div class="card"><div style="font-size:19px;line-height:1.6">${esc(q.q)}</div>${q.th?`<div class="mut">${esc(q.th)}</div>`:''}</div>`+
    sh.map(o=>`<button class="item" data-o="${o.k}" style="justify-content:center;font-size:17px">${esc(o.t)}</button>`).join('');bindBack();

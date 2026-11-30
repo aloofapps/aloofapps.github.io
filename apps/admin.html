@@ -57,7 +57,7 @@ input,select{font:inherit;font-size:16px;border:2px solid #E6E4F5;border-radius:
 <script>
 const A=AloofApps,$=s=>document.querySelector(s),B=$('#b');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LN={en:'English',zh:'中文',ja:'日本語',fr:'Français'},LC={en:['#E6F1FB','#0C447C'],zh:['#FCEBEB','#791F1F'],ja:['#FBEAF0','#72243E'],fr:['#EEEDFE','#3C3489']};
+const LN={en:'English',zh:'中文',ja:'日本語',fr:'Français',ko:'한국어'},LC={en:['#E6F1FB','#0C447C'],zh:['#FCEBEB','#791F1F'],ja:['#FBEAF0','#72243E'],fr:['#EEEDFE','#3C3489'],ko:['#E1F5EE','#085041']};
 const KEY='aloof_admin';let TOK=null,DATA=null,TAB='users',OPEN=null,SALES=null;
 const toast=t=>{const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)};
 const ago=iso=>{if(!iso)return 'ยังไม่เคยใช้';const m=Math.round((Date.now()-new Date(iso))/6e4);return m<1?'เมื่อสักครู่':m<60?m+' นาทีที่แล้ว':m<1440?Math.round(m/60)+' ชม.ที่แล้ว':Math.round(m/1440)+' วันที่แล้ว'};
@@ -108,7 +108,7 @@ function drawReport(L){const r=REP,us=r.users.filter(u=>u.type!=='staff');const 
  const a7=act.filter(u=>u.days7>0||daysAgo(lastUse(u))<7).length;const learned=us.reduce((s,u)=>s+tot(u.p).learned,0);
  const soon=act.filter(u=>u.expires&&(new Date(u.expires)-Date.now())<7*864e5).length;
  const mx=Math.max(1,...r.series.map(x=>x.n));const lx={};us.forEach(u=>{if(u.p)for(const k in u.p.L)lx[k]=(lx[k]||0)+(u.p.L[k].xp||0)+(u.p.L[k].learned||0)});const lsum=Object.values(lx).reduce((a,b)=>a+b,0)||1;
- const LCOL={en:'#378ADD',zh:'#D85A30',ja:'#D4537E',fr:'#7F77DD'},LTH={en:'อังกฤษ',zh:'จีน',ja:'ญี่ปุ่น',fr:'ฝรั่งเศส'};
+ const LCOL={en:'#378ADD',zh:'#D85A30',ja:'#D4537E',fr:'#7F77DD',ko:'#1D9E75'},LTH={en:'อังกฤษ',zh:'จีน',ja:'ญี่ปุ่น',fr:'ฝรั่งเศส',ko:'เกาหลี'};
  const rows=us.slice().sort((a,b)=>tot(b.p).xp-tot(a.p).xp);
  const dshort=d=>{const x=new Date(d+'T12:00:00+07:00');return x.toLocaleDateString('th-TH',{day:'numeric',month:'short'})};
  L.innerHTML=`<div style="display:flex;gap:6px">${[7,30,90].map(n=>`<button class="btn ${n===RDAYS?'':'ghost'}" data-rd="${n}" style="flex:1;padding:8px">${n} วัน</button>`).join('')}</div>
@@ -127,7 +127,7 @@ function drawReport(L){const r=REP,us=r.users.filter(u=>u.type!=='staff');const 
    <span style="text-align:right;font-size:13px"><b>${t.xp.toLocaleString()}</b> XP<br><span class="mut">${t.learned} คำ</span></span></button>${ROPEN===i?repPanel(u):''}`}).join('')||'<div class="mut" style="text-align:center;padding:20px">ยังไม่มีผู้ใช้</div>'}`;
  L.querySelectorAll('[data-rd]').forEach(b=>b.onclick=()=>{RDAYS=+b.dataset.rd;ROPEN=null;report(L)});
  L.querySelectorAll('[data-ru]').forEach(b=>b.onclick=()=>{const i=+b.dataset.ru;ROPEN=ROPEN===i?null:i;drawReport(L)})}
-function repPanel(u){const p=u.p,LTH={en:'อังกฤษ',zh:'จีน',ja:'ญี่ปุ่น',fr:'ฝรั่งเศส'};
+function repPanel(u){const p=u.p,LTH={en:'อังกฤษ',zh:'จีน',ja:'ญี่ปุ่น',fr:'ฝรั่งเศส',ko:'เกาหลี'};
  const ls=p?Object.keys(p.L):[];return `<div class="pnl" style="font-size:14px">${ls.length?ls.map(k=>{const v=p.L[k];return `<div style="margin-bottom:8px"><b>${LTH[k]||k}</b> · ${v.xp} XP<br><span class="mut">จำได้ ${v.learned} คำ (เคยเห็น ${v.seen}) · ออกเสียงผ่าน ${v.snd} บท · ไวยากรณ์ผ่าน ${v.gram} บท</span></div>`}).join(''):'<div class="mut">ยังไม่เริ่มเรียน</div>'}
  <div class="mut">เข้าใช้ ${u.daysActive} วันในช่วง ${REP.days} วัน · เริ่มใช้ ${u.created?new Date(u.created).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):'-'}${u.expires?' · หมดอายุ '+new Date(u.expires).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'2-digit'}):''}</div></div>`}
 function list(){const L=$('#ls');
@@ -143,7 +143,7 @@ function share(c){const t=link(c);(navigator.clipboard?navigator.clipboard.write
 function seg(name,opts,cur){return `<div class="seg" data-seg="${name}">${opts.map(o=>`<button type="button" data-v="${o[0]}" class="${[].concat(cur).includes(o[0])?'on':''}">${o[1]}</button>`).join('')}</div>`}
 function segVal(name,multi){const on=[...document.querySelectorAll(`[data-seg="${name}"] .on`)].map(b=>b.dataset.v);return multi?on:on[0]}
 function segBind(root){root.querySelectorAll('[data-seg]').forEach(s=>{const multi=s.dataset.seg==='lg'||s.dataset.seg==='ap';s.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(multi)b.classList.toggle('on');else s.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))})})}
-const TYPES=[['tester','ผู้ทดสอบ'],['trial','ทดลองใช้'],['paid','สมาชิก'],['staff','ทีมงาน']],LGS=[['en','English'],['zh','中文'],['ja','日本語'],['fr','Français']],APS=[['english','English Step'],['math','Math Quest']];
+const TYPES=[['tester','ผู้ทดสอบ'],['trial','ทดลองใช้'],['paid','สมาชิก'],['staff','ทีมงาน']],LGS=[['en','English'],['zh','中文'],['ja','日本語'],['fr','Français'],['ko','한국어']],APS=[['english','English Step'],['math','Math Quest']];
 function pickApps(){const ap=segVal('ap',true),lg=segVal('lg',true),o={};if(!ap.length){toast('เลือกอย่างน้อย 1 โปรแกรม');return null}if(ap.includes('english')){if(!lg.length){toast('เลือกภาษาของ English Step อย่างน้อย 1 ภาษา');return null}o.english={langs:lg}}if(ap.includes('math'))o.math={langs:['th']};return o}
 function newInvite(){const p=$('#np');if(p.innerHTML){p.innerHTML='';return}
  p.innerHTML=`<div class="pnl"><b>ออกโค้ดเชิญใหม่</b>
