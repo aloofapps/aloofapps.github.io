@@ -375,6 +375,7 @@
           : n.game === 'crossword' ? '<p class="mut">เติมคำศัพท์ลงตาราง คำใบ้เป็นภาษาไทย · ถูกมากสุดชนะ คะแนนเท่ากันใครเร็วกว่าชนะ · ผู้ชนะได้ 90% ของกองกลาง</p>'
           : '<p class="mut">ผู้ชนะได้ 90% ของกองกลาง · 10% เข้ากองทุนอีเวนต์ · เสมอคืนค่าเข้า · ไม่เล่นใน 48 ชม. ถือว่าแพ้</p>') + '<button type="button" class="cta" data-act="create">สร้างห้อง' + (n.fun || D.fun || D.test ? '' : ' · จ่าย ' + x.fee + ' XP') + '</button></section>'; }
     return '<section class="card"><div class="row"><h3>เข้าห้องด้วยรหัส</h3></div><div class="join"><input id="jcode" maxlength="4" placeholder="รหัส 4 ตัว" autocapitalize="characters"><button type="button" class="cta sm" data-act="joinCode">เข้า</button></div></section>' +
+      '<a class="wtcard" href="/apps/wordtiles.html"><b>ต่อคำทอง</b><small>เกมต่อคำบนกระดาน 11×11 / 15×15 · คนเดียว ดวล หลายคน ทีม · เรียลไทม์</small><span>เล่นเลย →</span></a>' +
       '<h3 class="h3">เลือกเกม</h3><div class="games">' + games + '</div>' + form + '<h3 class="h3">การดวลของฉัน</h3>' + list;
   }
   function langName(k) { var l = LANGS.filter(function (x) { return x[0] === k; })[0]; return l ? l[1] : k; }
