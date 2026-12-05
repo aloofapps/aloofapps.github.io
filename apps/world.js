@@ -675,8 +675,17 @@
     return '<section class="card play"><div class="row"><span>ข้อ ' + (P.i + 1) + '/' + P.qs.length + '</span>' + (P.sec ? '<b class="timer">' + left + ' วิ</b>' : '') + '</div><div class="bar"><i style="width:' + Math.round(P.i / P.qs.length * 100) + '%"></i></div>' +
       (listen ? '<button type="button" class="speak" data-act="speak" aria-label="ฟังอีกครั้ง"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg><span>แตะเพื่อฟัง</span></button>' :
         '<div class="qw">' + esc(q.w) + '</div>' + (q.rd && q.rd !== q.w ? '<div class="qr">' + esc(q.rd) + '</div>' : '')) +
-      '<div class="opts">' + q.o.map(function (o, i) { return '<button type="button" data-ans="' + i + '">' + esc(o) + '</button>'; }).join('') + '</div></section>';
+      countRow(q.w, P.i) +
+      '<div class="opts">' + q.o.map(function (o, i) { var c = thImg(o); return '<button type="button" data-ans="' + i + '"' + (c ? ' class="wimg"' : '') + '>' + (c ? '<img src="/english-step/img/e/' + c + '.svg" width="34" height="34" alt="" loading="lazy">' : '') + '<span>' + esc(o) + '</span></button>'; }).join('') + '</div></section>';
   }
+  /* รูปประกอบ: ความหมายภาษาไทย → รูป (ใช้ชุดรูปเดียวกับ English Step) */
+  function imgH(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16); }
+  function thImg(t) { var I = window.ES_IMG; if (!I || /^-?\d+$/.test(String(t))) return ''; var k = String(t || '').replace(/\([^)]*\)/g, '').split('/')[0].split(',')[0].split('·')[0].trim(), i = I.m[imgH('t:' + k)]; return i == null ? '' : I.c[i]; }
+  /* โจทย์บวกลบเลขเล็ก: วาดของให้นับ */
+  var CNT = ['1f34e', '1f34c', '1f353', '2b50', '1f41f', '1f388', '1f36a', '1f697'];
+  function countRow(w, qi) { var m = /^(\d+) ([+−]) (\d+)$/.exec(String(w || '')); if (!m) return ''; var x = +m[1], y = +m[3], minus = m[2] === '−';
+    if (minus ? x > 10 : (x > 10 || y > 10)) return ''; var c = CNT[qi % CNT.length], im = function (cls) { return '<img class="' + cls + '" src="/english-step/img/e/' + c + '.svg" width="30" height="30" alt="">'; }, rep = function (n, cls) { var o = ''; for (var i = 0; i < n; i++) o += im(cls || ''); return o; };
+    return '<div class="cnt" aria-hidden="true">' + (minus ? '<span>' + rep(x - y) + rep(y, 'gone') + '</span>' : '<span>' + rep(x) + '</span><b>+</b><span>' + rep(y) + '</span>') + '</div>'; }
   function vFriends() {
     var L = SUB.league;
     return '<section class="card"><h3>โค้ดเพื่อนของฉัน</h3><div class="code">' + esc(D.code) + '</div><button type="button" class="cta ghost sm" data-act="copy">คัดลอกโค้ด</button>' +
