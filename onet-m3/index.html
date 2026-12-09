@@ -171,11 +171,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div id="review"></div>
 </main>
 
-<script>window.ONET_VER="202612100130"</script>
-<script src="config.js?v=202612100130"></script>
-<script src="data/math-set1.js?v=202612100130"></script>
-<script src="data/sets-ai.js?v=202612100130"></script>
-<script src="data/methods.js?v=202612100130"></script>
+<script>window.ONET_VER="202612100500"</script>
+<script src="config.js?v=202612100500"></script>
+<script src="data/math-set1.js?v=202612100500"></script>
+<script src="data/sets-ai.js?v=202612100500"></script>
+<script src="data/methods.js?v=202612100500"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -301,7 +301,8 @@ function fmtKey(q){
   if(q.type==='pair')return`ก. ${q.answer[0]+1}) ${q.groupA.choices[q.answer[0]]}  ข. ${q.answer[1]+1}) ${q.groupB.choices[q.answer[1]]}`;
   if(q.type==='order')return q.answer.map(v=>lbl(q,v)).join(' → ');
   return q.answer.map((v,k)=>`${k+1}:${v?'ใช่':'ไม่ใช่'}`).join('  ')}
-function methodsHtml(q){const M=(window.ONET_METHODS||{})[q.stem];
+function qkey(q){const t=q.stem+'\n'+(q.explain||[]).join('\n');let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
+function methodsHtml(q){const M=(window.ONET_METHODS||{})[qkey(q)];
   if(!M)return`<div style="font-weight:500;margin-top:10px">วิธีคิด</div><ol class="steps">${q.explain.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
   const one=M.m.length===1;
   return`<div style="font-weight:500;margin-top:10px">วิธีทำ${one?'':` (มี ${M.m.length} วิธี กดเลือกได้)`}</div>${one?'':`<div class="mtabs">${M.m.map((m,k)=>`<button type="button" class="${k?'':'on'}" data-mt="${k}">${esc(m.n)}</button>`).join('')}</div>`}
