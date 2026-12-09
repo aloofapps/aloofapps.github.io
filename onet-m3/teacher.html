@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>หน้าครู · จำลองสอบ O-NET ม.3</title>
+<meta name="claude:search" content="หน้าครูของระบบจำลองสอบ O-NET ม.3 ดูภาพรวมคะแนนนักเรียน เปรียบเทียบคะแนนครั้งแรกกับครั้งล่าสุด จุดอ่อนรายหัวข้อ ผลรายห้องและรายคน ตรวจและเปิดใช้ชุดข้อสอบ และดาวน์โหลดข้อมูลไปทำรายงาน">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&family=Mitr:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: รายงานผลแบบโต๊ะทำงานครู ชัด ตรง เอาไปใส่รายงานได้
+   IDEA: สมุดคะแนนของครู + กระดาษคำตอบ O-NET
+   PICTURE: แถบเทียบก่อน-หลังรายวิชาเป็นภาพหลัก
+   COLOUR and TYPE: ขาว ส้มกระดาษคำตอบ หมึกม่วง, Mitr + Sarabun
+   LAYOUT: หัวแถบ ตัวเลขสรุป กราฟก่อน-หลัง ตารางต่าง ๆ เรียงลง */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f0,#16140f);--paper:light-dark(#fff,#221f18);--ink:light-dark(#1f1b14,#f3ede2);--mute:light-dark(#6b6151,#b4aa98);--line:light-dark(#efd2a6,#5a4527);--sheet:light-dark(#e8a24a,#e0a04e);--pen:light-dark(#4b3fae,#a59cf2);--pen-bg:light-dark(#ecebfb,#2c2752);--ok:light-dark(#1d7a4f,#6fd3a1);--ok-bg:light-dark(#e3f4ea,#173327);--bad:light-dark(#b23a2a,#f08a7a);--bad-bg:light-dark(#fbe7e3,#3a1d18);--warn-bg:light-dark(#fff1d6,#3a2c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:500;line-height:1.2;margin:0 0 .5em;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);padding:0 16px}
+button.pri{background:var(--pen);border-color:var(--pen);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px)}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,24px);margin-bottom:18px}
+.muted{color:var(--mute)}.hide{display:none!important}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-weight:500;color:var(--mute);font-size:14px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>.top{background:var(--sheet);color:#2a1a05}.top .wrap{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding-block:12px}.top b{font-family:Mitr,sans-serif;font-weight:500;font-size:20px}.top a{color:#2a1a05;margin-left:auto;font-size:15px}</style>
+<header class="top"><div class="wrap"><b>หน้าครู · จำลองสอบ O-NET ม.3</b><a href="./">ไปหน้านักเรียน</a></div></header>
+
+<main id="v-login" class="wrap">
+  <form class="card" id="lf" style="max-width:440px;margin:8vh auto" novalidate>
+    <h1 style="font-size:28px">เข้าสู่หน้าครู</h1>
+    <label for="code" class="muted" style="font-size:15px">รหัสครู</label>
+    <input id="code" type="password" autocomplete="current-password" style="width:100%;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:17px;margin:4px 0">
+    <div id="lerr" style="color:var(--bad);font-size:14px;min-height:1.4em"></div>
+    <button class="pri" style="width:100%">เข้าสู่ระบบ</button>
+  </form>
+</main>
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--paper);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi .l{font-size:14px;color:var(--mute)}.kpi .v{font-family:Mitr,sans-serif;font-size:clamp(26px,3.4vw,34px);line-height:1.2}
+.kpi .s{font-size:13px;color:var(--mute)}
+.pp{display:grid;grid-template-columns:110px minmax(0,1fr) 70px;gap:10px;align-items:center;margin:12px 0}
+.pp .bars{display:grid;gap:4px}
+.bar{height:16px;border-radius:8px;background:var(--line);position:relative;overflow:hidden}
+.bar i{position:absolute;inset:0 auto 0 0;border-radius:8px}
+.bar.pre i{background:var(--sheet)}.bar.post i{background:var(--pen)}
+.delta{font-family:Mitr,sans-serif;text-align:right}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.legend{display:flex;gap:16px;font-size:14px;color:var(--mute);flex-wrap:wrap}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.tools select{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);padding:0 10px}
+.st{border-radius:999px;padding:2px 10px;font-size:13px}
+.st.เปิดใช้{background:var(--ok-bg);color:var(--ok)}.st.รอตรวจ{background:var(--warn-bg);color:#8a5a10}.st.ปิด{background:var(--bad-bg);color:var(--bad)}
+.weak .track{height:10px;border-radius:5px;background:var(--line);overflow:hidden;min-width:80px}.weak .track i{display:block;height:100%;background:var(--bad)}
+.preview{border-top:1.5px dashed var(--line);margin-top:12px;padding-top:12px}
+.pq{padding:10px 0;border-bottom:1px dashed var(--line);white-space:pre-wrap}
+.pq .k{color:var(--ok);font-weight:500}
+</style>
+<main id="v-dash" class="wrap hide">
+  <div class="tools"><h1 style="font-size:clamp(26px,3.5vw,36px);margin:0">ภาพรวมผลการฝึกสอบ</h1><span class="muted" id="asof" style="margin-left:auto;font-size:14px"></span><button id="reload">โหลดข้อมูลใหม่</button><button id="csv">ดาวน์โหลด CSV</button></div>
+  <div class="kpis" id="kpis"></div>
+
+  <section class="card">
+    <h2 style="font-size:20px">คะแนนครั้งแรกเทียบกับครั้งล่าสุด (เฉลี่ยร้อยละ รายวิชา)</h2>
+    <div class="legend"><span style="--c:var(--sheet)">ครั้งแรก (ก่อนฝึก)</span><span style="--c:var(--pen)">ครั้งล่าสุด</span></div>
+    <div id="pp"></div>
+    <p class="muted" style="font-size:14px;margin:6px 0 0">นับเฉพาะนักเรียนที่ทำวิชานั้นอย่างน้อย 2 ครั้ง เพื่อเทียบคนกลุ่มเดียวกัน</p>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:20px">หัวข้อที่นักเรียนตอบผิดมากที่สุด</h2>
+    <div class="scroll"><table class="weak" id="weak"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="tools"><h2 style="font-size:20px;margin:0">ผลรายห้อง</h2></div>
+    <div class="scroll"><table id="rooms"></table></div>
+  </section>
+
+  <section class="card">
+    <div class="tools"><h2 style="font-size:20px;margin:0">ผลรายคน</h2><select id="fRoom" aria-label="เลือกห้อง"></select></div>
+    <div class="scroll"><table id="people"></table></div>
+  </section>
+
+  <section class="card">
+    <h2 style="font-size:20px">ชุดข้อสอบ — ตรวจก่อนเปิดให้นักเรียนทำ</h2>
+    <p class="muted" style="font-size:15px;margin-top:0">ข้อสอบออกโดย AI ให้ครูประจำวิชากด "ดูข้อสอบและเฉลย" อ่านให้ครบ แล้วกด "เปิดใช้" ชุดที่ยังรอตรวจหรือปิดไว้ นักเรียนจะมองไม่เห็น</p>
+    <div class="scroll"><table id="sets"></table></div>
+    <div id="preview"></div>
+  </section>
+</main>
+
+<script src="config.js"></script>
+<script src="data/math-set1.js"></script>
+<script src="data/sets-ai.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const API=window.ONET_API||'',SETS=window.EXAM_SETS||[],SUBJ={math:'คณิตศาสตร์',thai:'ภาษาไทย',sci:'วิทยาศาสตร์',eng:'ภาษาอังกฤษ'};
+const SUBJ_TH=Object.values(SUBJ);
+let code='',D=null;
+try{code=sessionStorage.getItem('onet.tcode')||''}catch(e){}
+async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'ผิดพลาด');return j}
+const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const f1=v=>v==null?'–':v.toFixed(1);
+
+async function load(){try{D=await api({action:'teacher',code});try{sessionStorage.setItem('onet.tcode',code)}catch(e){}
+  $('#v-login').classList.add('hide');$('#v-dash').classList.remove('hide');render()}
+  catch(e){$('#v-login').classList.remove('hide');$('#v-dash').classList.add('hide');$('#lerr').textContent=e.message}}
+$('#lf').addEventListener('submit',e=>{e.preventDefault();code=$('#code').value.trim();if(!code){$('#lerr').textContent='ใส่รหัสครูก่อน';return}$('#lerr').textContent='กำลังตรวจสอบ…';load()});
+$('#code').addEventListener('input',()=>$('#lerr').textContent='');
+$('#reload').addEventListener('click',load);
+
+function render(){const rows=D.rows;$('#asof').textContent='ข้อมูล ณ '+new Date().toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'});
+  const key=r=>r.room+'#'+r.no;const people=new Set(rows.map(key));
+  // ครั้งแรก vs ล่าสุด ต่อคนต่อวิชา (เฉพาะคนที่ทำ >= 2 ครั้ง)
+  const by={};rows.slice().sort((a,b)=>a.at-b.at).forEach(r=>{const k=key(r)+'|'+r.subject;(by[k]=by[k]||[]).push(r)});
+  const pp={};Object.entries(by).forEach(([k,list])=>{if(list.length<2)return;const s=k.split('|')[1];pp[s]=pp[s]||{pre:[],post:[]};pp[s].pre.push(+list[0].pct);pp[s].post.push(+list[list.length-1].pct)});
+  const allPre=[].concat(...Object.values(pp).map(x=>x.pre)),allPost=[].concat(...Object.values(pp).map(x=>x.post));
+  const gain=allPre.length?avg(allPost)-avg(allPre):null;
+  $('#kpis').innerHTML=[
+    ['นักเรียนที่เข้าฝึก',people.size.toLocaleString('th-TH')+' คน',`จาก ${D.rooms.length} ห้อง`],
+    ['ทำข้อสอบไปแล้ว',rows.length.toLocaleString('th-TH')+' ครั้ง',`เฉลี่ย ${people.size?(rows.length/people.size).toFixed(1):0} ครั้งต่อคน`],
+    ['คะแนนครั้งแรก (เฉลี่ย)',allPre.length?f1(avg(allPre))+'%':'–','คนที่ฝึกตั้งแต่ 2 ครั้ง'],
+    ['คะแนนครั้งล่าสุด (เฉลี่ย)',allPost.length?f1(avg(allPost))+'%':'–',gain==null?'ยังไม่มีข้อมูลเทียบ':`<b class="${gain>=0?'up':'down'}">${gain>=0?'+':''}${f1(gain)} จุด</b> จากครั้งแรก`]
+  ].map(([l,v,s])=>`<div class="kpi"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div></div>`).join('');
+  $('#pp').innerHTML=SUBJ_TH.map(s=>{const x=pp[s];if(!x)return`<div class="pp"><b>${s}</b><span class="muted" style="font-size:14px">ยังไม่มีนักเรียนที่ทำครบ 2 ครั้ง</span><span></span></div>`;
+    const a=avg(x.pre),b=avg(x.post),d=b-a;return`<div class="pp"><b>${s}<br><span class="muted" style="font-size:13px;font-weight:400">${x.pre.length} คน</span></b><div class="bars"><div class="bar pre" title="ครั้งแรก ${f1(a)}%"><i style="width:${a}%"></i></div><div class="bar post" title="ล่าสุด ${f1(b)}%"><i style="width:${b}%"></i></div></div><div class="delta ${d>=0?'up':'down'}">${d>=0?'+':''}${f1(d)}</div></div>`}).join('');
+  // จุดอ่อนรายหัวข้อ
+  const topic={};rows.forEach(r=>{const set=SETS.find(s=>s.id===r.set);if(!set)return;[...r.r].forEach((c,i)=>{const q=set.questions[i];if(!q)return;const k=set.subjectName+'|'+q.topic;topic[k]=topic[k]||{n:0,w:0};topic[k].n++;topic[k].w+=c==='1'?0:c==='h'?0.5:1})});
+  const weak=Object.entries(topic).filter(([,v])=>v.n>=3).map(([k,v])=>[k,v.w/v.n*100,v.n]).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  $('#weak').innerHTML=weak.length?'<tr><th>วิชา</th><th>หัวข้อ</th><th>ตอบผิด</th><th class="n">ร้อยละ</th><th class="n">จำนวนครั้งที่ตอบ</th></tr>'+weak.map(([k,p,n])=>{const[s,t]=k.split('|');return`<tr><td>${esc(s)}</td><td>${esc(t)}</td><td><div class="track"><i style="width:${p}%"></i></div></td><td class="n">${f1(p)}</td><td class="n">${n}</td></tr>`}).join(''):'<tr><td class="muted">ยังมีข้อมูลไม่พอ (ต้องมีคนตอบหัวข้อนั้นอย่างน้อย 3 ครั้ง)</td></tr>';
+  // รายห้อง
+  $('#rooms').innerHTML='<tr><th>ห้อง</th><th class="n">นักเรียนที่ฝึก</th><th class="n">ครั้งที่ทำ</th>'+SUBJ_TH.map(s=>`<th class="n">${s} (เฉลี่ย %)</th>`).join('')+'</tr>'+D.rooms.map(rm=>{const rr=rows.filter(r=>r.room===rm);const ppl=new Set(rr.map(key)).size;
+    return`<tr><td>${esc(rm)}</td><td class="n">${ppl}</td><td class="n">${rr.length}</td>${SUBJ_TH.map(s=>{const v=avg(rr.filter(r=>r.subject===s).map(r=>+r.pct));return`<td class="n">${f1(v)}</td>`}).join('')}</tr>`}).join('');
+  // รายคน
+  const cur=$('#fRoom').value||D.rooms[0]||'';$('#fRoom').innerHTML=D.rooms.map(r=>`<option ${r===cur?'selected':''}>${esc(r)}</option>`).join('');drawPeople();
+  drawSets()}
+function drawPeople(){const rm=$('#fRoom').value,rows=D.rows.filter(r=>r.room===rm);const ppl={};rows.forEach(r=>{const k=r.no;ppl[k]=ppl[k]||{no:r.no,name:r.name,list:[]};ppl[k].name=r.name||ppl[k].name;ppl[k].list.push(r)});
+  const list=Object.values(ppl).sort((a,b)=>a.no-b.no);
+  $('#people').innerHTML=list.length?'<tr><th class="n">เลขที่</th><th>ชื่อ</th><th class="n">ครั้งที่ทำ</th>'+SUBJ_TH.map(s=>`<th class="n">${s} ครั้งแรก → ล่าสุด</th>`).join('')+'</tr>'+list.map(p=>`<tr><td class="n">${esc(p.no)}</td><td>${esc(p.name)}</td><td class="n">${p.list.length}</td>${SUBJ_TH.map(s=>{const l=p.list.filter(r=>r.subject===s).sort((a,b)=>a.at-b.at);return`<td class="n">${l.length?f1(+l[0].pct)+(l.length>1?' → '+f1(+l[l.length-1].pct):''):'–'}</td>`}).join('')}</tr>`).join(''):'<tr><td class="muted">ห้องนี้ยังไม่มีนักเรียนทำข้อสอบ</td></tr>'}
+$('#fRoom').addEventListener('change',drawPeople);
+function drawSets(){$('#sets').innerHTML='<tr><th>ชุดข้อสอบ</th><th>สถานะ</th><th>ผู้ตรวจ</th><th class="n">จำนวนครั้งที่ทำ</th><th></th></tr>'+D.sets.map(s=>`<tr><td>${esc(s.title)}</td><td><span class="st ${esc(s.status)}">${esc(s.status)}</span></td><td>${esc(s.reviewer)} <span class="muted" style="font-size:13px">${esc(s.reviewedAt)}</span></td><td class="n">${D.rows.filter(r=>r.set===s.id).length}</td>
+  <td style="display:flex;gap:6px"><button data-pv="${esc(s.id)}">ดูข้อสอบและเฉลย</button>${s.status!=='เปิดใช้'?`<button class="pri" data-st="เปิดใช้" data-id="${esc(s.id)}">เปิดใช้</button>`:`<button data-st="ปิด" data-id="${esc(s.id)}">ปิด</button>`}</td></tr>`).join('')}
+$('#sets').addEventListener('click',async e=>{const pv=e.target.closest('[data-pv]'),st=e.target.closest('[data-st]');
+  if(pv)preview(pv.dataset.pv);
+  if(st){const by=$('#reviewer')?.value||'';st.disabled=true;st.textContent='กำลังบันทึก…';try{const j=await api({action:'setStatus',code,set:st.dataset.id,status:st.dataset.st,by:by||'ครู'});D.sets=j.sets;drawSets()}catch(err){st.textContent=err.message}}});
+function keyText(q){if(q.type==='mc4')return`${q.answer+1}) ${q.choices[q.answer]}`;if(q.type==='numeric')return q.answer;if(q.type==='pick2')return q.answer.map(k=>`${k+1}) ${q.choices[k]}`).join(' และ ');
+  if(q.type==='pair')return`ก. ${q.groupA.choices[q.answer[0]]} / ข. ${q.groupB.choices[q.answer[1]]}`;if(q.type==='order')return q.answer.map(v=>q.optionLabels?q.optionLabels[v]:v+1).join(' → ');return q.answer.map((v,k)=>`${k+1}:${v?'ใช่':'ไม่ใช่'}`).join('  ')}
+function preview(id){const s=SETS.find(x=>x.id===id);if(!s){$('#preview').innerHTML='<p class="muted">ไม่พบข้อมูลชุดนี้ในหน้าเว็บ</p>';return}
+  $('#preview').innerHTML=`<div class="preview"><div class="tools"><h3 style="margin:0">${esc(s.title)}</h3><label class="muted" style="font-size:14px">ชื่อครูผู้ตรวจ <input id="reviewer" style="min-height:40px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px" placeholder="ครูสุปรีญา"></label></div>`+
+  s.questions.map((q,i)=>`<div class="pq"><b>ข้อ ${i+1}</b> <span class="muted">[${esc(q.topic)}]</span>\n${q.passage?esc(q.passage)+'\n\n':''}${esc(q.stem)}\n${(q.choices||[]).map((c,k)=>`  ${k+1}) ${esc(c)}`).join('\n')}${q.subs?q.subs.map((c,k)=>`  ${i+1}.${k+1} ${esc(c)}`).join('\n'):''}${q.groupA?`  ${esc(q.groupA.label)}: ${q.groupA.choices.map(esc).join(' / ')}\n  ${esc(q.groupB.label)}: ${q.groupB.choices.map(esc).join(' / ')}`:''}${q.options?q.options.map((o,k)=>`  ${q.optionLabels?'':k+1+'. '}${esc(o)}`).join('\n'):''}
+<span class="k">เฉลย: ${esc(keyText(q))}</span>\n<span class="muted">${q.explain.map(esc).join(' · ')}</span></div>`).join('')+'</div>';$('#preview').scrollIntoView({block:'start'})}
+$('#csv').addEventListener('click',()=>{const head=['เวลา','ห้อง','เลขที่','ชื่อ','รหัสชุด','วิชา','คะแนน','คะแนนเต็ม','ร้อยละ','เวลาที่ใช้(นาที)','ครั้งที่'];
+  const lines=[head].concat(D.rows.map(r=>[new Date(r.at).toLocaleString('th-TH'),r.room,r.no,r.name,r.set,r.subject,r.score,r.full,r.pct,Math.round(r.secs/60),r.attempt]));
+  const csv='﻿'+lines.map(l=>l.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ผลฝึกสอบ-O-NET.csv';a.click()});
+if(!API){$('#lerr').textContent='ยังไม่ได้ตั้งค่าที่อยู่ระบบหลังบ้าน (config.js)'}else if(code)load();
+}
+</script>
+</body>
+</html>
