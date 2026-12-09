@@ -89,6 +89,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
       <button class="btn" type="button" id="rCopy" style="min-height:44px">คัดลอกข้อความสรุป</button><button class="btn" type="button" id="rCsv" style="min-height:44px">ดาวน์โหลดคะแนนรายคน (CSV)</button></div>
     <div class="scroll"><table id="rTab"></table></div>
     <p id="rTxt" style="white-space:pre-wrap;background:var(--paper);border:1.5px dashed var(--line);border-radius:10px;padding:12px;margin-top:12px"></p>
+    <h3 style="font-size:17px;margin:16px 0 4px">พัฒนาการรายชุด (ทุกชุดของวิชานี้ ใช้ได้ระหว่างที่ยังเก็บผลอยู่)</h3>
+    <p class="muted" style="font-size:14px;margin:0 0 6px">ครั้งแรก = คะแนนครั้งแรกของแต่ละคนในชุดนั้น · ครั้งล่าสุด = คะแนนครั้งหลังสุด (ดูผลของการฝึกซ้ำ)</p>
+    <div class="scroll"><table id="rProg"></table></div>
   </section>
   <section class="card">
     <h2 style="font-size:20px">หัวข้อที่นักเรียนตอบผิดมากที่สุด</h2>
@@ -195,7 +198,14 @@ const sd=a=>{if(a.length<2)return null;const m=avg(a);return Math.sqrt(a.reduce(
 let RP=[];
 function bpInit(){const subj=$('#rSubj');const cur=subj.value||'วิทยาศาสตร์';subj.innerHTML=SUBJ_TH.map(s=>`<option ${s===cur?'selected':''}>${s}</option>`).join('');bpSets()}
 function bpSets(){const sn=$('#rSubj').value;const list=SETS.filter(x=>lvId(x.id)===LV&&x.subjectName===sn);const o=list.map(x=>`<option value="${esc(x.id)}">${esc(x.title)}</option>`).join('');
-  $('#rPre').innerHTML=o;$('#rPost').innerHTML=o;if(list.length){$('#rPre').value=list[0].id;$('#rPost').value=list[list.length-1].id}bpCalc()}
+  $('#rPre').innerHTML=o;$('#rPost').innerHTML=o;if(list.length){$('#rPre').value=list[0].id;$('#rPost').value=list[list.length-1].id}bpCalc();bpProg()}
+function bpProg(){const sn=$('#rSubj').value;const list=SETS.filter(x=>lvId(x.id)===LV&&x.subjectName===sn);const key=r=>r.room+'#'+r.no;
+  const rows=D.rows.slice().sort((a,b)=>a.at-b.at);
+  const h='<tr><th>ชุด</th><th class="n">ทำแล้ว (คน)</th><th class="n">เฉลี่ยครั้งแรก</th><th class="n">S.D.</th><th class="n">เฉลี่ยครั้งล่าสุด</th><th class="n">ได้ ≥ 50%</th></tr>';
+  const b=list.map(x=>{const f={},l={};rows.forEach(r=>{if(r.set!==x.id)return;const k=key(r);if(!(k in f))f[k]=+r.pct;l[k]=+r.pct});
+    const A=Object.values(f),L=Object.values(l);if(!A.length)return `<tr><td>${esc(x.title)}</td><td class="n">0</td><td class="n">–</td><td class="n">–</td><td class="n">–</td><td class="n">–</td></tr>`;
+    return `<tr><td>${esc(x.title)}</td><td class="n">${A.length}</td><td class="n">${f1(avg(A))}</td><td class="n">${A.length>1?f1(sd(A)):'–'}</td><td class="n">${f1(avg(L))}</td><td class="n">${A.filter(v=>v>=50).length}</td></tr>`}).join('');
+  $('#rProg').innerHTML=h+b}
 function bpCalc(){const pre=$('#rPre').value,post=$('#rPost').value;const key=r=>r.room+'#'+r.no;const first={};
   D.rows.slice().sort((a,b)=>a.at-b.at).forEach(r=>{if(r.set!==pre&&r.set!==post)return;const k=key(r)+'|'+r.set;if(!(k in first))first[k]=r});
   const ppl={};Object.values(first).forEach(r=>{const k=key(r);ppl[k]=ppl[k]||{room:r.room,no:r.no,name:r.name};ppl[k][r.set===pre?'pre':'post']=+r.pct});
