@@ -155,6 +155,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .steps{margin:8px 0;padding-left:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding-left:38px;margin:8px 0}
 .steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--pen-bg);color:var(--pen);font-size:14px;display:grid;place-items:center;font-weight:700}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}.mtabs button{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#ddd);background:transparent;cursor:pointer}.mtabs button.on{background:var(--pen-bg);color:var(--pen);border-color:var(--pen)}
+.why{display:block;font-size:14px;color:var(--muted,#777);margin-top:2px}.pit{background:#fdecec;color:#8a1f1f;border-radius:10px;padding:10px 14px;font-size:15px;margin-top:8px}
 .tip{background:var(--warn-bg);border-radius:10px;padding:10px 14px;font-size:15px}
 .ansline{font-size:15px;margin:6px 0}
 </style>
@@ -169,10 +171,11 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div id="review"></div>
 </main>
 
-<script>window.ONET_VER="202612100100"</script>
-<script src="config.js?v=202612100100"></script>
-<script src="data/math-set1.js?v=202612100100"></script>
-<script src="data/sets-ai.js?v=202612100100"></script>
+<script>window.ONET_VER="202612100130"</script>
+<script src="config.js?v=202612100130"></script>
+<script src="data/math-set1.js?v=202612100130"></script>
+<script src="data/sets-ai.js?v=202612100130"></script>
+<script src="data/methods.js?v=202612100130"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -298,6 +301,14 @@ function fmtKey(q){
   if(q.type==='pair')return`ก. ${q.answer[0]+1}) ${q.groupA.choices[q.answer[0]]}  ข. ${q.answer[1]+1}) ${q.groupB.choices[q.answer[1]]}`;
   if(q.type==='order')return q.answer.map(v=>lbl(q,v)).join(' → ');
   return q.answer.map((v,k)=>`${k+1}:${v?'ใช่':'ไม่ใช่'}`).join('  ')}
+function methodsHtml(q){const M=(window.ONET_METHODS||{})[q.stem];
+  if(!M)return`<div style="font-weight:500;margin-top:10px">วิธีคิด</div><ol class="steps">${q.explain.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+  const one=M.m.length===1;
+  return`<div style="font-weight:500;margin-top:10px">วิธีทำ${one?'':` (มี ${M.m.length} วิธี กดเลือกได้)`}</div>${one?'':`<div class="mtabs">${M.m.map((m,k)=>`<button type="button" class="${k?'':'on'}" data-mt="${k}">${esc(m.n)}</button>`).join('')}</div>`}
+  ${M.m.map((m,k)=>`<ol class="steps" data-mp="${k}" ${k?'hidden':''}>${m.s.map(x=>`<li>${esc(x[0])}${x[1]?`<span class="why">เพราะ ${esc(x[1])}</span>`:''}</li>`).join('')}</ol>`).join('')}
+  ${M.p?`<div class="pit"><b>จุดที่มักพลาด:</b> ${esc(M.p)}</div>`:''}`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;const box=b.closest('.body');const k=b.dataset.mt;
+  box.querySelectorAll('[data-mt]').forEach(x=>x.classList.toggle('on',x===b));box.querySelectorAll('[data-mp]').forEach(x=>x.hidden=x.dataset.mp!==k)});
 let lastRes=null;
 function result(res,score,secs){lastRes=res;const full=ex.set.questions.reduce((s,q)=>s+ex.set.parts[q.part].points,0);
   $('#rsTitle').textContent=ex.set.title;$('#rsScore').textContent=score.toFixed(2);
@@ -312,7 +323,7 @@ function drawReview(onlyWrong){$('#fAll').classList.toggle('pri',!onlyWrong);$('
     return`<details class="rev" ${onlyWrong?'open':''}><summary><span class="mark ${m}">${m==='y'?'✓':m==='p'?'½':'✗'}</span><span><b>ข้อ ${i+1}</b> · <span class="muted">${esc(r.q.topic)}</span></span></summary><div class="body">
       ${r.q.passage?`<div class="passage">${esc(r.q.passage)}</div>`:''}<div style="white-space:pre-wrap">${esc(r.q.stem)}</div>${r.q.type==='order'?'<ol class="olist">'+r.q.options.map((o,k)=>`<li><b>${esc(lbl(r.q,k))}</b> ${esc(r.q.optionLabels?o.replace(/^[A-Z]\.\s*/,''):o)}</li>`).join('')+'</ol>':''}${r.q.type==='yesno'?'<ol style="margin:6px 0">'+r.q.subs.map(s=>`<li>${esc(s)}</li>`).join('')+'</ol>':''}
       <div class="ansline">คำตอบของคุณ: <b>${esc(fmtAns(r.q,r.a))}</b></div><div class="ansline" style="color:var(--ok)">คำตอบที่ถูก: <b>${esc(fmtKey(r.q))}</b></div>
-      <div style="font-weight:500;margin-top:10px">วิธีคิด</div><ol class="steps">${r.q.explain.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
+      ${methodsHtml(r.q)}
       ${r.q.tip?`<div class="tip"><b>เทคนิค:</b> ${esc(r.q.tip)}</div>`:''}</div></details>`}).join('')||'<p class="muted">ถูกทุกข้อ เยี่ยมมาก</p>'}
 $('#fAll').addEventListener('click',()=>drawReview(false));$('#fWrong').addEventListener('click',()=>drawReview(true));
 $('#again').addEventListener('click',()=>start(ex.set));$('#home2').addEventListener('click',home);
