@@ -81,6 +81,15 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <p class="muted" style="font-size:14px;margin:6px 0 0">นับเฉพาะนักเรียนที่ทำวิชานั้นอย่างน้อย 2 ครั้ง เพื่อเทียบคนกลุ่มเดียวกัน</p>
   </section>
 
+
+  <section class="card" id="bpr">
+    <h2 style="font-size:20px">สรุปผลก่อน–หลังใช้นวัตกรรม (สำหรับเขียนรายงาน Best Practice)</h2>
+    <p class="muted" style="font-size:15px;margin-top:0">เลือกวิชา ชุดก่อนเรียน (pretest) และชุดหลังเรียน (posttest) ระบบจับคู่นักเรียนคนเดียวกันที่ทำทั้งสองชุด ใช้คะแนน<b>ครั้งแรก</b>ของแต่ละชุด แล้วคำนวณสถิติให้คัดลอกไปใส่รายงานได้ทันที</p>
+    <div class="tools"><select id="rSubj" aria-label="วิชา"></select><select id="rPre" aria-label="ชุดก่อนเรียน"></select><select id="rPost" aria-label="ชุดหลังเรียน"></select>
+      <button class="btn" type="button" id="rCopy" style="min-height:44px">คัดลอกข้อความสรุป</button><button class="btn" type="button" id="rCsv" style="min-height:44px">ดาวน์โหลดคะแนนรายคน (CSV)</button></div>
+    <div class="scroll"><table id="rTab"></table></div>
+    <p id="rTxt" style="white-space:pre-wrap;background:var(--paper);border:1.5px dashed var(--line);border-radius:10px;padding:12px;margin-top:12px"></p>
+  </section>
   <section class="card">
     <h2 style="font-size:20px">หัวข้อที่นักเรียนตอบผิดมากที่สุด</h2>
     <div class="scroll"><table class="weak" id="weak"></table></div>
@@ -175,7 +184,43 @@ function render(){const rows=D.rows;$('#asof').textContent='ข้อมูล �
     return`<tr><td>${esc(rm)}</td><td class="n">${ppl}</td><td class="n">${rr.length}</td>${SUBJ_TH.map(s=>{const v=avg(rr.filter(r=>r.subject===s).map(r=>+r.pct));return`<td class="n">${f1(v)}</td>`}).join('')}</tr>`}).join('');
   // รายคน
   const cur=$('#fRoom').value||D.rooms[0]||'';$('#fRoom').innerHTML=D.rooms.map(r=>`<option ${r===cur?'selected':''}>${esc(r)}</option>`).join('');drawPeople();
-  drawSets()}
+  drawSets();bpInit()}
+
+// ---------- สรุปผลก่อน–หลัง (Best Practice) ----------
+function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}
+function lgam(x){const c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,.1208650973866179e-2,-.5395239384953e-5];let y=x,t=x+5.5;t-=(x+.5)*Math.log(t);let s=1.000000000190015;for(const k of c)s+=k/++y;return -t+Math.log(2.5066282746310005*s/x)}
+function ibeta(a,b,x){if(x<=0)return 0;if(x>=1)return 1;const bt=Math.exp(lgam(a+b)-lgam(a)-lgam(b)+a*Math.log(x)+b*Math.log(1-x));return x<(a+1)/(a+b+2)?bt*betacf(a,b,x)/a:1-bt*betacf(b,a,1-x)/b}
+const pT=(t,df)=>ibeta(df/2,.5,df/(df+t*t)); // two-tailed p
+const sd=a=>{if(a.length<2)return null;const m=avg(a);return Math.sqrt(a.reduce((s,v)=>s+(v-m)**2,0)/(a.length-1))};
+let RP=[];
+function bpInit(){const subj=$('#rSubj');const cur=subj.value||'วิทยาศาสตร์';subj.innerHTML=SUBJ_TH.map(s=>`<option ${s===cur?'selected':''}>${s}</option>`).join('');bpSets()}
+function bpSets(){const sn=$('#rSubj').value;const list=SETS.filter(x=>lvId(x.id)===LV&&x.subjectName===sn);const o=list.map(x=>`<option value="${esc(x.id)}">${esc(x.title)}</option>`).join('');
+  $('#rPre').innerHTML=o;$('#rPost').innerHTML=o;if(list.length){$('#rPre').value=list[0].id;$('#rPost').value=list[list.length-1].id}bpCalc()}
+function bpCalc(){const pre=$('#rPre').value,post=$('#rPost').value;const key=r=>r.room+'#'+r.no;const first={};
+  D.rows.slice().sort((a,b)=>a.at-b.at).forEach(r=>{if(r.set!==pre&&r.set!==post)return;const k=key(r)+'|'+r.set;if(!(k in first))first[k]=r});
+  const ppl={};Object.values(first).forEach(r=>{const k=key(r);ppl[k]=ppl[k]||{room:r.room,no:r.no,name:r.name};ppl[k][r.set===pre?'pre':'post']=+r.pct});
+  RP=Object.values(ppl).filter(p=>p.pre!=null&&p.post!=null&&pre!==post).sort((a,b)=>a.room.localeCompare(b.room,'th')||a.no-b.no);
+  const n=RP.length,A=RP.map(p=>p.pre),B=RP.map(p=>p.post),Dd=RP.map(p=>p.post-p.pre);
+  const onlyPre=Object.values(ppl).filter(p=>p.pre!=null).length,onlyPost=Object.values(ppl).filter(p=>p.post!=null).length;
+  if(n<2){$('#rTab').innerHTML=`<tr><td class="muted">ยังไม่มีนักเรียนที่ทำครบทั้งสองชุดพอคำนวณ (ทำชุดก่อนเรียนแล้ว ${onlyPre} คน · ชุดหลังเรียนแล้ว ${onlyPost} คน · ต้องมีคนทำครบทั้งสองชุดอย่างน้อย 2 คน)</td></tr>`;$('#rTxt').textContent='';return}
+  const mA=avg(A),mB=avg(B),sA=sd(A),sB=sd(B),mD=avg(Dd),sD=sd(Dd);const t=sD>0?mD/(sD/Math.sqrt(n)):null,p=t==null?null:pT(Math.abs(t),n-1);
+  const es=sD>0?mD/sD:null,EI=(B.reduce((x,y)=>x+y,0)-A.reduce((x,y)=>x+y,0))/(n*100-A.reduce((x,y)=>x+y,0));
+  const up=Dd.filter(v=>v>0).length,p50a=A.filter(v=>v>=50).length,p50b=B.filter(v=>v>=50).length;
+  const usage=D.rows.filter(r=>r.subject===$('#rSubj').value);const users=new Set(usage.map(key)).size;
+  const T=[['จำนวนนักเรียนที่ทำครบทั้งก่อนและหลัง',n+' คน'],['คะแนนเฉลี่ยก่อนเรียน (ร้อยละ)',f1(mA)+'  (S.D. = '+f1(sA)+')'],['คะแนนเฉลี่ยหลังเรียน (ร้อยละ)',f1(mB)+'  (S.D. = '+f1(sB)+')'],
+    ['ผลต่างเฉลี่ย (หลัง − ก่อน)',(mD>=0?'+':'')+f1(mD)+' จุดร้อยละ'],['ค่า t (Paired t-test), df',t==null?'–':t.toFixed(3)+', df = '+(n-1)],['ค่า p (สองทาง)',p==null?'–':(p<.001?'< .001':p.toFixed(3))+(p!=null&&p<.05?'  → แตกต่างอย่างมีนัยสำคัญทางสถิติที่ระดับ .05':'  → ยังไม่แตกต่างอย่างมีนัยสำคัญ')],
+    ['ขนาดอิทธิพล (Cohen\'s d)',es==null?'–':es.toFixed(2)+(es>=.8?' (ระดับมาก)':es>=.5?' (ระดับปานกลาง)':es>=.2?' (ระดับน้อย)':' (น้อยมาก)')],['ดัชนีประสิทธิผล (E.I.)',isFinite(EI)?EI.toFixed(4)+' (ก้าวหน้าร้อยละ '+f1(EI*100)+')':'–'],
+    ['นักเรียนที่คะแนนเพิ่มขึ้น',up+' คน (ร้อยละ '+f1(up/n*100)+')'],['ได้ร้อยละ 50 ขึ้นไป ก่อน → หลัง',p50a+' → '+p50b+' คน'],['การใช้งานวิชานี้ทั้งหมด',usage.length+' ครั้ง จากนักเรียน '+users+' คน']];
+  $('#rTab').innerHTML=T.map(([a,b])=>`<tr><td>${a}</td><td class="n" style="text-align:left">${esc(b)}</td></tr>`).join('');
+  const sn=$('#rSubj').value,tp=SETS.find(x=>x.id===pre)?.title||pre,tq=SETS.find(x=>x.id===post)?.title||post;
+  $('#rTxt').textContent=`ผลการใช้ระบบจำลองสอบ O-NET กับนักเรียนชั้น ${LV} ที่ทำแบบทดสอบครบทั้งก่อนและหลังการฝึก จำนวน ${n} คน วิชา${sn} โดยใช้ ${tp} เป็นแบบทดสอบก่อนฝึก และ ${tq} เป็นแบบทดสอบหลังฝึก พบว่า คะแนนเฉลี่ยก่อนฝึกเท่ากับร้อยละ ${f1(mA)} (S.D. = ${f1(sA)}) และหลังฝึกเท่ากับร้อยละ ${f1(mB)} (S.D. = ${f1(sB)}) ${mD>=0?'สูงขึ้น':'ลดลง'} ${f1(Math.abs(mD))} จุดร้อยละ`+
+    (t!=null?` เมื่อทดสอบด้วยสถิติ t แบบไม่อิสระ (Paired t-test) ได้ค่า t = ${t.toFixed(3)} (df = ${n-1}, p ${p<.001?'< .001':'= '+p.toFixed(3)}) ${p<.05?'แสดงว่าคะแนนหลังฝึกสูงกว่าก่อนฝึกอย่างมีนัยสำคัญทางสถิติที่ระดับ .05':'ซึ่งยังไม่แตกต่างอย่างมีนัยสำคัญทางสถิติที่ระดับ .05'}`:'')+
+    (es!=null?` ขนาดอิทธิพล (Cohen's d) เท่ากับ ${es.toFixed(2)}`:'')+(isFinite(EI)?` และดัชนีประสิทธิผล (E.I.) เท่ากับ ${EI.toFixed(4)} หมายความว่านักเรียนมีความก้าวหน้าทางการเรียนร้อยละ ${f1(EI*100)}`:'')+
+    ` นักเรียนที่มีคะแนนเพิ่มขึ้นมี ${up} คน คิดเป็นร้อยละ ${f1(up/n*100)} และจำนวนนักเรียนที่ได้คะแนนตั้งแต่ร้อยละ 50 ขึ้นไปเพิ่มจาก ${p50a} คน เป็น ${p50b} คน`}
+['#rSubj'].forEach(s=>$(s).addEventListener('change',bpSets));['#rPre','#rPost'].forEach(s=>$(s).addEventListener('change',bpCalc));
+$('#rCopy').addEventListener('click',async()=>{const t=$('#rTxt').textContent;if(!t)return;try{await navigator.clipboard.writeText(t);$('#rCopy').textContent='คัดลอกแล้ว ✓'}catch(e){const r=document.createRange();r.selectNodeContents($('#rTxt'));getSelection().removeAllRanges();getSelection().addRange(r);$('#rCopy').textContent='เลือกข้อความแล้ว กด Ctrl+C'}setTimeout(()=>$('#rCopy').textContent='คัดลอกข้อความสรุป',2500)});
+$('#rCsv').addEventListener('click',()=>{if(!RP.length)return;const rows=[['ห้อง','เลขที่','ชื่อ','ก่อนเรียน(%)','หลังเรียน(%)','ผลต่าง']].concat(RP.map(p=>[p.room,p.no,p.name,f1(p.pre),f1(p.post),f1(p.post-p.pre)]));
+  const csv='﻿'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='ผลก่อนหลัง_'+$('#rSubj').value+'.csv';a.click()});
 function drawPeople(){const rm=$('#fRoom').value,rows=D.rows.filter(r=>r.room===rm);const ppl={};rows.forEach(r=>{const k=r.no;ppl[k]=ppl[k]||{no:r.no,name:r.name,list:[]};ppl[k].name=r.name||ppl[k].name;ppl[k].list.push(r)});
   const list=Object.values(ppl).sort((a,b)=>a.no-b.no);
   $('#people').innerHTML=list.length?'<tr><th class="n">เลขที่</th><th>ชื่อ</th><th class="n">ครั้งที่ทำ</th>'+SUBJ_TH.map(s=>`<th class="n">${s} ครั้งแรก → ล่าสุด</th>`).join('')+'</tr>'+list.map(p=>`<tr><td class="n">${esc(p.no)}</td><td>${esc(p.name)}</td><td class="n">${p.list.length}</td>${SUBJ_TH.map(s=>{const l=p.list.filter(r=>r.subject===s).sort((a,b)=>a.at-b.at);return`<td class="n">${l.length?f1(+l[0].pct)+(l.length>1?' → '+f1(+l[l.length-1].pct):''):'–'}</td>`}).join('')}</tr>`).join(''):'<tr><td class="muted">ห้องนี้ยังไม่มีนักเรียนทำข้อสอบ</td></tr>'}
