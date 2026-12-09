@@ -4,6 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#e9a24a">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="O-NET">
 <title>จำลองสอบ O-NET ม.3</title>
 <meta name="claude:search" content="ระบบจำลองการสอบ O-NET ชั้นมัธยมศึกษาปีที่ 3 ที่นักเรียนทำข้อสอบแนว O-NET แบบจับเวลาเหมือนสอบจริง แล้วดูคะแนน ผลรายสาระ และเฉลยวิธีคิดทีละขั้น หน้าตาคล้ายกระดาษคำตอบแบบระบายวงกลม มีตารางข้อสำหรับข้ามไปมาและปักธงข้อที่จะทวน">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,7 +207,7 @@ function show(id){for(const v of ['login','home','exam','result'])$('#v-'+v).cla
   $('#who').textContent=user?`${user.name} · ${user.room} เลขที่ ${user.no}`:'';$('#logout').classList.toggle('hide',!user)}
 
 // ---------- login ----------
-function fillRooms(){const lv=$('#fLevel').value;$('#fRoom').innerHTML='<option value="">เลือก</option>'+CONF.rooms.filter(r=>lvOf(r)===lv&&String(r).startsWith(lv+'/')).map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('')}
+function fillRooms(){const lv=$('#fLevel').value,prev=$('#fRoom').value;$('#fRoom').innerHTML='<option value="">เลือก</option>'+CONF.rooms.filter(r=>lvOf(r)===lv&&String(r).startsWith(lv+'/')).map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('');if(prev&&[...$('#fRoom').options].some(x=>x.value===prev))$('#fRoom').value=prev}
 $('#loginForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#fName').value.trim(),room=$('#fRoom').value,no=$('#fNo').value.trim();
   if(!name||!room||!/^\d{1,2}$/.test(no)){$('#loginErr').textContent='กรอกชื่อ เลือกห้อง และใส่เลขที่ให้ครบก่อน';return}
   user={name,room,no};store.set('onet.user',user);ensureLevel(lvOf(room)).then(home)});
@@ -329,8 +334,10 @@ function drawReview(onlyWrong){$('#fAll').classList.toggle('pri',!onlyWrong);$('
 $('#fAll').addEventListener('click',()=>drawReview(false));$('#fWrong').addEventListener('click',()=>drawReview(true));
 $('#again').addEventListener('click',()=>start(ex.set));$('#home2').addEventListener('click',home);
 
+const LINKROOM=(()=>{try{const m=/^(m|p)(\d)-(\d{1,2})$/i.exec(new URLSearchParams(location.search).get('h')||'');return m?(m[1].toLowerCase()==='p'?'ป.':'ม.')+m[2]+'/'+(+m[3]):null}catch(e){return null}})();
+function preRoom(){if(user||!LINKROOM||$('#fRoom').value)return;const lv=lvOf(LINKROOM);if(!LEVELS[lv])return;$('#fLevel').value=lv;fillRooms();const o=[...$('#fRoom').options].find(x=>x.value===LINKROOM);if(o)$('#fRoom').value=LINKROOM}
 if(user)$('#fLevel').value=lvOf(user.room);
-fillRooms();(user?ensureLevel(lvOf(user.room)).then(home):show('login'));loadConfig().then(()=>{fillRooms();if(user)ensureLevel(lvOf(user.room)).then(home);flushQueue()});
+fillRooms();preRoom();(user?ensureLevel(lvOf(user.room)).then(home):show('login'));loadConfig().then(()=>{fillRooms();preRoom();if(user)ensureLevel(lvOf(user.room)).then(home);flushQueue()});
 }
 </script>
 </body>
