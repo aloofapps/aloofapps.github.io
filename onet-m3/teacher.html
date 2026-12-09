@@ -71,7 +71,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .pq .k{color:var(--ok);font-weight:500}
 </style>
 <main id="v-dash" class="wrap hide">
-  <div class="tools"><h1 style="font-size:clamp(26px,3.5vw,36px);margin:0">ภาพรวมผลการฝึกสอบ</h1><span class="muted" id="asof" style="margin-left:auto;font-size:14px"></span><button id="reload">โหลดข้อมูลใหม่</button><button id="csv">ดาวน์โหลด CSV</button></div>
+  <div class="tools"><h1 style="font-size:clamp(26px,3.5vw,36px);margin:0">ภาพรวมผลการฝึกสอบ</h1><select id="tLevel" aria-label="ระดับชั้น" style="min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);padding:0 10px;font-size:16px"><option value="ม.3">ม.3</option><option value="ป.6">ป.6</option><option value="ม.6">ม.6</option></select><span class="muted" id="asof" style="margin-left:auto;font-size:14px"></span><button id="reload">โหลดข้อมูลใหม่</button><button id="csv">ดาวน์โหลด CSV</button></div>
   <div class="kpis" id="kpis"></div>
 
   <section class="card">
@@ -110,16 +110,19 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </section>
 </main>
 
-<script src="config.js?v=202612092130"></script>
-<script src="data/math-set1.js?v=202612092130"></script>
-<script src="data/sets-ai.js?v=202612092130"></script>
-<script src="data/blueprint.js?v=202612092130"></script>
+<script src="config.js?v=202612092145"></script>
+<script src="data/math-set1.js?v=202612092145"></script>
+<script src="data/sets-ai.js?v=202612092145"></script>
+<script src="data/sets-p6.js?v=202612092145"></script>
+<script src="data/sets-m6.js?v=202612092145"></script>
+<script src="data/blueprint.js?v=202612092145"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const API=window.ONET_API||'',SETS=window.EXAM_SETS||[],SUBJ={math:'คณิตศาสตร์',thai:'ภาษาไทย',sci:'วิทยาศาสตร์',eng:'ภาษาอังกฤษ'};
-const SUBJ_TH=Object.values(SUBJ);
+const API=window.ONET_API||'',SETS=window.EXAM_SETS||[],SUBJ={math:'คณิตศาสตร์',thai:'ภาษาไทย',sci:'วิทยาศาสตร์',eng:'ภาษาอังกฤษ',soc:'สังคมศึกษา'};
+const lvId=id=>String(id).startsWith('P6-')?'ป.6':String(id).startsWith('M6-')?'ม.6':'ม.3';
+let SUBJ_TH=['คณิตศาสตร์','ภาษาไทย','วิทยาศาสตร์','ภาษาอังกฤษ'],RAW=null,LV='ม.3';
 let code='',D=null;
 try{code=sessionStorage.getItem('onet.tcode')||''}catch(e){}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'ผิดพลาด');return j}
@@ -138,8 +141,11 @@ function renderBP(){const B=window.ONET_BLUEPRINT||{},sel=$('#bpSubj');if(!sel)r
   <h3 style="font-size:17px;margin:16px 0 6px">รายปี (ร้อยละ)</h3><div class="scroll"><table>${yt}</table></div>`}
 renderBP();
 
-async function load(){try{D=await api({action:'teacher',code});try{sessionStorage.setItem('onet.tcode',code)}catch(e){}
-  $('#v-login').classList.add('hide');$('#v-dash').classList.remove('hide');render()}
+function apply(){LV=$('#tLevel').value;SUBJ_TH=['คณิตศาสตร์','ภาษาไทย','วิทยาศาสตร์','ภาษาอังกฤษ'].concat(LV==='ม.6'?['สังคมศึกษา']:[]);
+  D={rows:RAW.rows.filter(r=>lvId(r.set)===LV),rooms:RAW.rooms.filter(r=>String(r).startsWith(LV+'/')),sets:RAW.sets.filter(x=>lvId(x.id)===LV)};$('#preview').innerHTML='';render()}
+$('#tLevel').addEventListener('change',()=>{if(RAW)apply()});
+async function load(){try{RAW=await api({action:'teacher',code});try{sessionStorage.setItem('onet.tcode',code)}catch(e){}
+  $('#v-login').classList.add('hide');$('#v-dash').classList.remove('hide');apply()}
   catch(e){$('#v-login').classList.remove('hide');$('#v-dash').classList.add('hide');$('#lerr').textContent=e.message}}
 $('#lf').addEventListener('submit',e=>{e.preventDefault();code=$('#code').value.trim();if(!code){$('#lerr').textContent='ใส่รหัสครูก่อน';return}$('#lerr').textContent='กำลังตรวจสอบ…';load()});
 $('#code').addEventListener('input',()=>$('#lerr').textContent='');
@@ -178,7 +184,7 @@ function drawSets(){$('#sets').innerHTML='<tr><th>ชุดข้อสอบ</t
   <td style="display:flex;gap:6px"><button data-pv="${esc(s.id)}">ดูข้อสอบและเฉลย</button>${s.status!=='เปิดใช้'?`<button class="pri" data-st="เปิดใช้" data-id="${esc(s.id)}">เปิดใช้</button>`:`<button data-st="ปิด" data-id="${esc(s.id)}">ปิด</button>`}</td></tr>`).join('')}
 $('#sets').addEventListener('click',async e=>{const pv=e.target.closest('[data-pv]'),st=e.target.closest('[data-st]');
   if(pv)preview(pv.dataset.pv);
-  if(st){const by=$('#reviewer')?.value||'';st.disabled=true;st.textContent='กำลังบันทึก…';try{const j=await api({action:'setStatus',code,set:st.dataset.id,status:st.dataset.st,by:by||'ครู'});D.sets=j.sets;drawSets()}catch(err){st.textContent=err.message}}});
+  if(st){const by=$('#reviewer')?.value||'';st.disabled=true;st.textContent='กำลังบันทึก…';try{const j=await api({action:'setStatus',code,set:st.dataset.id,status:st.dataset.st,by:by||'ครู'});RAW.sets=j.sets;D.sets=j.sets.filter(x=>lvId(x.id)===LV);drawSets()}catch(err){st.textContent=err.message}}});
 function keyText(q){if(q.type==='mc4')return`${q.answer+1}) ${q.choices[q.answer]}`;if(q.type==='numeric')return q.answer;if(q.type==='pick2')return q.answer.map(k=>`${k+1}) ${q.choices[k]}`).join(' และ ');
   if(q.type==='pair')return`ก. ${q.groupA.choices[q.answer[0]]} / ข. ${q.groupB.choices[q.answer[1]]}`;if(q.type==='order')return q.answer.map(v=>q.optionLabels?q.optionLabels[v]:v+1).join(' → ');return q.answer.map((v,k)=>`${k+1}:${v?'ใช่':'ไม่ใช่'}`).join('  ')}
 function preview(id){const s=SETS.find(x=>x.id===id);if(!s){$('#preview').innerHTML='<p class="muted">ไม่พบข้อมูลชุดนี้ในหน้าเว็บ</p>';return}

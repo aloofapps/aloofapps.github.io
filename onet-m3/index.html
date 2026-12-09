@@ -38,7 +38,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .top .who{margin-left:auto;font-size:15px}
 .top button{min-height:36px;background:#fff8ee;border-color:#2a1a0533;font-size:15px}
 </style>
-<header class="top"><div class="wrap"><b>จำลองสอบ O-NET ม.3</b><span id="who" class="who"></span><button id="logout" class="hide">เปลี่ยนผู้ใช้</button></div></header>
+<header class="top"><div class="wrap"><b>จำลองสอบ O-NET <span id="lvTop">ม.3</span></b><span id="who" class="who"></span><button id="logout" class="hide">เปลี่ยนผู้ใช้</button></div></header>
 
 <style>
 .login{max-width:460px;margin:6vh auto}
@@ -52,6 +52,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     <h1 style="font-size:30px">เข้าห้องสอบ</h1>
     <p class="muted" style="margin:0">ใส่ชื่อ ห้อง และเลขที่ให้ถูกต้อง ครูจะเห็นผลสอบตามห้องและเลขที่นี้</p>
     <label for="fName">ชื่อ-นามสกุล</label><input id="fName" autocomplete="name" placeholder="ด.ญ.ปลายฟ้า ใจดี">
+    <label for="fLevel">ระดับชั้น</label><select id="fLevel"><option value="ม.3">มัธยมศึกษาปีที่ 3 (ม.3)</option><option value="ป.6">ประถมศึกษาปีที่ 6 (ป.6)</option><option value="ม.6">มัธยมศึกษาปีที่ 6 (ม.6)</option></select>
     <div class="row2">
       <div><label for="fRoom">ห้อง</label><select id="fRoom"><option value="">เลือก</option></select></div>
       <div><label for="fNo">เลขที่</label><input id="fNo" inputmode="numeric" placeholder="14"></div>
@@ -168,41 +169,50 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <div id="review"></div>
 </main>
 
-<script src="config.js?v=202612092130"></script>
-<script src="data/math-set1.js?v=202612092130"></script>
-<script src="data/sets-ai.js?v=202612092130"></script>
+<script>window.ONET_VER="202612092145"</script>
+<script src="config.js?v=202612092145"></script>
+<script src="data/math-set1.js?v=202612092145"></script>
+<script src="data/sets-ai.js?v=202612092145"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const SUBJECTS=[{id:'thai',code:'91',name:'ภาษาไทย'},{id:'math',code:'94',name:'คณิตศาสตร์'},{id:'sci',code:'95',name:'วิทยาศาสตร์'},{id:'eng',code:'93',name:'ภาษาอังกฤษ'}];
+const SUBJ_NAME={thai:'ภาษาไทย',math:'คณิตศาสตร์',sci:'วิทยาศาสตร์',eng:'ภาษาอังกฤษ',soc:'สังคมศึกษา'};
+const LEVELS={'ป.6':{file:'data/sets-p6.js',codes:{thai:'61',math:'64',sci:'65',eng:'63'}},'ม.3':{file:null,codes:{thai:'91',math:'94',sci:'95',eng:'93'}},'ม.6':{file:'data/sets-m6.js',codes:{thai:'01',math:'04',sci:'05',eng:'03',soc:'02'}}};
+const lvOf=room=>{const l=String(room||'').split('/')[0];return LEVELS[l]?l:'ม.3'};
+const setLv=s=>s.level||'ม.3';
+const subjects=()=>{const c=LEVELS[lvOf(user&&user.room)].codes;return Object.keys(c).map(id=>({id,code:c[id],name:SUBJ_NAME[id]}))};
+function ensureLevel(lv){const L=LEVELS[lv];if(!L||!L.file||SETS.some(s=>setLv(s)===lv))return Promise.resolve();
+  return new Promise(res=>{const sc=document.createElement('script');sc.src=L.file+'?v='+(window.ONET_VER||'');sc.onload=sc.onerror=()=>res();document.head.appendChild(sc)})}
 const SETS=window.EXAM_SETS||[];
 let user=store.get('onet.user',null),subjSel='math',ex=null,tick=null;
 // ---------- หลังบ้าน (Google Apps Script) — ถ้าไม่ได้ตั้ง API จะเก็บผลในเครื่องอย่างเดียว ----------
 const API=window.ONET_API||'';
-let CONF={rooms:Array.from({length:11},(_,i)=>'ม.3/'+(i+1)),open:null};
+let CONF={rooms:Array.from({length:11},(_,i)=>'ม.3/'+(i+1)).concat(['ป.6/1','ม.6/1']),open:null};
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'ผิดพลาด');return j}
 async function loadConfig(){if(!API)return;try{const j=await api({action:'config'});CONF.rooms=j.rooms;CONF.open=j.sets.filter(s=>s.status==='เปิดใช้').map(s=>s.id)}catch(e){$('#netMsg').textContent='เชื่อมต่อระบบไม่ได้ ใช้งานแบบออฟไลน์ไปก่อน ผลสอบจะส่งให้ครูเมื่อออนไลน์'}}
 async function flushQueue(){if(!API)return;const q=store.get('onet.queue',[]);if(!q.length)return;const left=[];for(const it of q){try{await api(it)}catch(e){left.push(it)}}store.set('onet.queue',left)}
-const visibleSets=()=>SETS.filter(s=>!CONF.open||CONF.open.includes(s.id));
+const visibleSets=()=>SETS.filter(s=>setLv(s)===lvOf(user&&user.room)&&(!CONF.open||CONF.open.includes(s.id)));
 
 function show(id){for(const v of ['login','home','exam','result'])$('#v-'+v).classList.toggle('hide',v!==id);window.scrollTo(0,0);
   $('#who').textContent=user?`${user.name} · ${user.room} เลขที่ ${user.no}`:'';$('#logout').classList.toggle('hide',!user)}
 
 // ---------- login ----------
-function fillRooms(){$('#fRoom').innerHTML='<option value="">เลือก</option>'+CONF.rooms.map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('')}
+function fillRooms(){const lv=$('#fLevel').value;$('#fRoom').innerHTML='<option value="">เลือก</option>'+CONF.rooms.filter(r=>lvOf(r)===lv&&String(r).startsWith(lv+'/')).map(r=>`<option value="${esc(r)}">${esc(r)}</option>`).join('')}
 $('#loginForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#fName').value.trim(),room=$('#fRoom').value,no=$('#fNo').value.trim();
   if(!name||!room||!/^\d{1,2}$/.test(no)){$('#loginErr').textContent='กรอกชื่อ เลือกห้อง และใส่เลขที่ให้ครบก่อน';return}
-  user={name,room,no};store.set('onet.user',user);home()});
+  user={name,room,no};store.set('onet.user',user);ensureLevel(lvOf(room)).then(home)});
+$('#fLevel').addEventListener('change',fillRooms);
 for(const id of ['#fName','#fRoom','#fNo'])$(id).addEventListener('input',()=>$('#loginErr').textContent='');
 $('#logout').addEventListener('click',()=>{user=null;store.set('onet.user',null);show('login')});
 
 // ---------- home ----------
 function hist(){return store.get('onet.hist.'+(user?user.room+'-'+user.no:''),[])}
 function home(){
-  const h=hist();
-  $('#subj').innerHTML=SUBJECTS.map(s=>{const n=visibleSets().filter(x=>x.subject===s.id).length,mine=h.filter(r=>r.subject===s.id);
+  const h=hist();$('#lvTop').textContent=lvOf(user.room);document.title='จำลองสอบ O-NET '+lvOf(user.room);
+  if(!subjects().some(s=>s.id===subjSel))subjSel='math';
+  $('#subj').innerHTML=subjects().map(s=>{const n=visibleSets().filter(x=>x.subject===s.id).length,mine=h.filter(r=>r.subject===s.id);
     const avg=mine.length?Math.round(mine.reduce((a,r)=>a+r.score,0)/mine.length):null;
     return `<button class="sj ${s.id===subjSel?'on':''}" data-s="${s.id}" ${n?'':'disabled'}><span class="code">รหัสวิชา ${s.code}</span><span class="nm">${s.name}</span><span class="st">${n?`${n} ชุด · ทำแล้ว ${mine.length} ครั้ง${avg!=null?' · เฉลี่ย '+avg+' คะแนน':''}`:'ครูยังไม่เปิดชุดข้อสอบวิชานี้'}</span></button>`}).join('');
   const list=visibleSets().filter(x=>x.subject===subjSel);
@@ -250,7 +260,7 @@ $('#qbox').addEventListener('click',e=>{const i=ex.cur,a=ex.ans[i],t=e.target;le
 $('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){ex.cur=+b.dataset.i;drawQ();$('#qbox').scrollIntoView({block:'start'})}});
 document.addEventListener('keydown',e=>{if($('#v-exam').classList.contains('hide')||['INPUT','SELECT'].includes(e.target.tagName))return;
   if(e.key==='ArrowRight'&&ex.cur<ex.set.questions.length-1){ex.cur++;drawQ()}if(e.key==='ArrowLeft'&&ex.cur>0){ex.cur--;drawQ()}
-  const q=ex.set.questions[ex.cur];if(q.type==='mc4'&&/^[1-4]$/.test(e.key)){ex.ans[ex.cur]=+e.key-1;drawQ()}});
+  const q=ex.set.questions[ex.cur];if(q.type==='mc4'&&/^[1-5]$/.test(e.key)&&+e.key<=q.choices.length){ex.ans[ex.cur]=+e.key-1;drawQ()}});
 function askSubmit(){const miss=ex.set.questions.map((q,i)=>answered(i)?0:i+1).filter(Boolean);
   $('#confirmMsg').textContent=miss.length?`ยังไม่ได้ตอบ ${miss.length} ข้อ (ข้อ ${miss.join(', ')}) ส่งเลยไหม`:'ตอบครบทุกข้อแล้ว ส่งคำตอบเลยไหม';$('#confirm').classList.remove('hide')}
 $('#submitBtn').addEventListener('click',askSubmit);$('#noSubmit').addEventListener('click',()=>$('#confirm').classList.add('hide'));$('#yesSubmit').addEventListener('click',finish);
@@ -261,8 +271,9 @@ function grade(q,a,pts){let f=0;
   if(q.type==='mc4')f=a===q.answer?1:0;
   else if(q.type==='numeric')f=a!=null&&Math.abs(parseFloat(a)-q.answer)<0.005?1:0;
   else if(q.type==='pick2')f=a.filter(k=>q.answer.includes(k)).length*0.5;
+  else if(q.type==='pair'&&q.pairPts)f=q.pairPts.reduce((t,p,k)=>t+(a[k]===q.answer[k]?p:0),0);
   else if(q.type==='pair'||q.type==='order')f=q.answer.every((v,k)=>a[k]===v)?1:0;
-  else if(q.type==='yesno'){const c=q.answer.filter((v,k)=>a[k]===v).length,n=q.answer.length;f=c===n?1:c===n-1?0.5:0}
+  else if(q.type==='yesno'){const c=q.answer.filter((v,k)=>a[k]===v).length,n=q.answer.length;f=q.ynAll?(c===n?1:0):(c===n?1:c===n-1?0.5:0)}
   return{r:f,pts:pts*f}}
 function finish(){clearInterval(tick);$('#confirm').classList.add('hide');
   const res=ex.set.questions.map((q,i)=>({q,a:ex.ans[i],...grade(q,ex.ans[i],ex.set.parts[q.part].points)}));
@@ -306,7 +317,8 @@ function drawReview(onlyWrong){$('#fAll').classList.toggle('pri',!onlyWrong);$('
 $('#fAll').addEventListener('click',()=>drawReview(false));$('#fWrong').addEventListener('click',()=>drawReview(true));
 $('#again').addEventListener('click',()=>start(ex.set));$('#home2').addEventListener('click',home);
 
-fillRooms();(user?home():show('login'));loadConfig().then(()=>{fillRooms();if(user)home();flushQueue()});
+if(user)$('#fLevel').value=lvOf(user.room);
+fillRooms();(user?ensureLevel(lvOf(user.room)).then(home):show('login'));loadConfig().then(()=>{fillRooms();if(user)ensureLevel(lvOf(user.room)).then(home);flushQueue()});
 }
 </script>
 </body>
