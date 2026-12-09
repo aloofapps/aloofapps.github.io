@@ -97,6 +97,12 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </section>
 
   <section class="card">
+    <h2 style="font-size:20px">วิเคราะห์ข้อสอบ O-NET ม.3 จริง 11 ปี (2558–2568)</h2>
+    <p class="muted" style="font-size:15px;margin-top:0">อ่านข้อสอบจริงของ สทศ. 44 ฉบับด้วยระบบอ่านข้อความ (OCR) แล้วจัดหมวดตามคำสำคัญ ตัวเลขเป็นค่าประมาณสัดส่วนเนื้อหา ใช้วางแผนการสอนและเลือกชุดฝึก ไม่ได้นำข้อสอบจริงมาใช้ซ้ำ</p>
+    <div class="tools" style="margin-bottom:8px"><select id="bpSubj" aria-label="เลือกวิชา"></select></div>
+    <div id="bp"></div>
+  </section>
+  <section class="card">
     <h2 style="font-size:20px">ชุดข้อสอบ — ตรวจก่อนเปิดให้นักเรียนทำ</h2>
     <p class="muted" style="font-size:15px;margin-top:0">ข้อสอบออกโดย AI ให้ครูประจำวิชากด "ดูข้อสอบและเฉลย" อ่านให้ครบ แล้วกด "เปิดใช้" ชุดที่ยังรอตรวจหรือปิดไว้ นักเรียนจะมองไม่เห็น</p>
     <div class="scroll"><table id="sets"></table></div>
@@ -104,9 +110,10 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
   </section>
 </main>
 
-<script src="config.js?v=202612092004"></script>
-<script src="data/math-set1.js?v=202612092004"></script>
-<script src="data/sets-ai.js?v=202612092004"></script>
+<script src="config.js?v=202612092130"></script>
+<script src="data/math-set1.js?v=202612092130"></script>
+<script src="data/sets-ai.js?v=202612092130"></script>
+<script src="data/blueprint.js?v=202612092130"></script>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -118,6 +125,18 @@ try{code=sessionStorage.getItem('onet.tcode')||''}catch(e){}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'ผิดพลาด');return j}
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const f1=v=>v==null?'–':v.toFixed(1);
+
+function renderBP(){const B=window.ONET_BLUEPRINT||{},sel=$('#bpSubj');if(!sel)return;
+  if(!sel.options.length){sel.innerHTML=Object.keys(B).map(k=>`<option>${esc(k)}</option>`).join('');sel.addEventListener('change',renderBP)}
+  const o=B[sel.value];if(!o){$('#bp').textContent='ไม่มีข้อมูล';return}
+  const st=Object.entries(o.strands).sort((a,b)=>b[1].avg-a[1].avg);
+  const bars=st.map(([k,v])=>`<div style="display:grid;grid-template-columns:minmax(120px,220px) 1fr 52px;gap:10px;align-items:center;margin:6px 0"><span>${esc(k)}</span><span style="background:var(--pen-bg);border-radius:6px;height:14px"><span style="display:block;height:14px;border-radius:6px;background:var(--pen);width:${v.avg}%"></span></span><b style="text-align:right">${v.avg.toFixed(0)}%</b></div>`).join('');
+  const rows=o.topics.slice(0,10).map(([t,a,r])=>`<tr><td>${esc(t)}</td><td>${a.toFixed(1)}%</td><td>${r.toFixed(1)}%</td></tr>`).join('');
+  const yrs=o.years;const yt=`<tr><th>สาระ</th>${yrs.map(y=>`<th>${y}</th>`).join('')}</tr>`+st.map(([k,v])=>`<tr><td>${esc(k)}</td>${yrs.map(y=>`<td>${v[y]!=null?Math.round(v[y]):'–'}</td>`).join('')}</tr>`).join('');
+  $('#bp').innerHTML=`<h3 style="font-size:17px;margin:6px 0">สัดส่วนตามสาระ (เฉลี่ย 11 ปี)</h3>${bars}
+  <h3 style="font-size:17px;margin:16px 0 6px">หัวข้อที่ออกบ่อย</h3><div class="scroll"><table><tr><th>หัวข้อ</th><th>เฉลี่ย 11 ปี</th><th>3 ปีล่าสุด (2566–68)</th></tr>${rows}</table></div>
+  <h3 style="font-size:17px;margin:16px 0 6px">รายปี (ร้อยละ)</h3><div class="scroll"><table>${yt}</table></div>`}
+renderBP();
 
 async function load(){try{D=await api({action:'teacher',code});try{sessionStorage.setItem('onet.tcode',code)}catch(e){}
   $('#v-login').classList.add('hide');$('#v-dash').classList.remove('hide');render()}
