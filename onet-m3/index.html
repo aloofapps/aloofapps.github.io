@@ -290,7 +290,7 @@ function fmtKey(q){
 let lastRes=null;
 function result(res,score,secs){lastRes=res;const full=ex.set.questions.reduce((s,q)=>s+ex.set.parts[q.part].points,0);
   $('#rsTitle').textContent=ex.set.title;$('#rsScore').textContent=score.toFixed(2);
-  const right=res.filter(r=>r.r===1).length;$('#rsSub').textContent=`จาก ${full.toFixed(0)} คะแนน${ex.set.note?' (ปรนัย)':''} · ถูก ${right} จาก ${res.length} ข้อ · ใช้เวลา ${Math.floor(secs/60)} นาที ${secs%60} วินาที`;
+  const right=res.filter(r=>r.r===1).length;$('#rsSub').textContent=`จาก ${full.toFixed(0)} คะแนน${full<100?' (ปรนัยเท่านั้น)':''} · ถูก ${right} จาก ${res.length} ข้อ · ใช้เวลา ${Math.floor(secs/60)} นาที ${secs%60} วินาที`;
   const by={};res.forEach(r=>{const k=r.q.strand;by[k]=by[k]||{g:0,n:0};by[k].g+=r.r;by[k].n++});
   $('#rsStrand').innerHTML='<div style="font-weight:500">ผลรายสาระ</div>'+Object.entries(by).map(([k,v])=>{const p=Math.round(v.g/v.n*100);return`<div class="strand"><div class="lb"><span>${esc(k)}</span><span>${p}%</span></div><div class="track"><i style="width:0" data-w="${p}"></i></div></div>`}).join('')
     +(()=>{const weak=Object.entries(by).sort((a,b)=>a[1].g/a[1].n-b[1].g/b[1].n)[0];return weak&&weak[1].g<weak[1].n?`<p class="muted" style="font-size:15px;margin:10px 0 0">ควรทบทวน: ${esc(weak[0])}</p>`:''})();
