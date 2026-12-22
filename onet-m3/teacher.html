@@ -69,6 +69,9 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .preview{border-top:1.5px dashed var(--line);margin-top:12px;padding-top:12px}
 .pq{padding:10px 0;border-bottom:1px dashed var(--line);white-space:pre-wrap}
 .pq .k{color:var(--ok);font-weight:500}
+#gTab tr.gr{cursor:pointer}#gTab tr.gr:hover td{background:var(--pen-bg)}#gTab tr.sel td{background:var(--pen-bg)}
+.gdet{border:1.5px solid var(--pen);border-radius:14px;padding:12px 14px;margin:6px 0 12px;background:var(--paper)}
+.plg{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:6px}.plg span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px;background:var(--c)}
 </style>
 <main id="v-dash" class="wrap hide">
   <div class="tools"><h1 style="font-size:clamp(26px,3.5vw,36px);margin:0">ภาพรวมผลการฝึกสอบ</h1><select id="tLevel" aria-label="ระดับชั้น" style="min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);padding:0 10px;font-size:16px"><option value="ม.3">ม.3</option><option value="ป.6">ป.6</option><option value="ม.6">ม.6</option></select><span class="muted" id="asof" style="margin-left:auto;font-size:14px"></span><button id="reload">โหลดข้อมูลใหม่</button><button id="csv">ดาวน์โหลด CSV</button></div>
@@ -81,6 +84,18 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
     <p class="muted" style="font-size:14px;margin:6px 0 0">นับเฉพาะนักเรียนที่ทำวิชานั้นอย่างน้อย 2 ครั้ง เพื่อเทียบคนกลุ่มเดียวกัน</p>
   </section>
 
+
+  <section class="card" id="growth">
+    <h2 style="font-size:20px">พัฒนาการรายคน (ดูได้ทันที ไม่ต้องดาวน์โหลด Excel)</h2>
+    <p class="muted" style="font-size:15px;margin-top:0">เทียบคะแนนครั้งแรกกับครั้งล่าสุดของนักเรียนแต่ละคน แยกรายวิชา · วิชาที่ทำครั้งเดียวยังวัดพัฒนาการไม่ได้ · กดที่แถวเพื่อดูกราฟของคนนั้น</p>
+    <div class="kpis" id="gSum"></div>
+    <div class="tools"><input id="gQ" type="search" placeholder="ค้นหา: ชื่อ · เลขที่ · หรือ ม.3/5 12" aria-label="ค้นหานักเรียน" style="min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);padding:0 12px;font-size:16px;flex:1 1 240px">
+      <select id="gRoom" aria-label="ห้อง"></select><select id="gSubj" aria-label="วิชา"></select>
+      <select id="gSort" aria-label="เรียงลำดับ"><option value="no">เรียงตามห้อง/เลขที่</option><option value="up">พัฒนามากที่สุดก่อน</option><option value="down">คะแนนลดลงก่อน</option><option value="one">ยังทำไม่ครบ 2 ครั้ง</option></select></div>
+    <div id="gDet"></div>
+    <div class="scroll" style="max-height:560px;overflow:auto"><table id="gTab"></table></div>
+    <p class="muted" id="gCount" style="font-size:14px;margin:6px 0 0"></p>
+  </section>
 
   <section class="card" id="bpr">
     <h2 style="font-size:20px">สรุปผลก่อน–หลังใช้นวัตกรรม (สำหรับเขียนรายงาน Best Practice)</h2>
@@ -138,6 +153,20 @@ let SUBJ_TH=['คณิตศาสตร์','ภาษาไทย','วิท
 let code='',D=null;
 try{code=sessionStorage.getItem('onet.tcode')||''}catch(e){}
 async function api(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||'ผิดพลาด');return j}
+// SVG line chart: series=[{name,color,pts:[{y,t}]}] y in 0..100
+function lineChart(series,o){o=o||{};const W=o.w||640,H=o.h||230,L=38,R=12,T=12,B=30;const n=Math.max(2,...series.map(s=>s.pts.length));
+  const X=i=>L+(W-L-R)*(n<=1?0:i/(n-1)),Y=v=>T+(H-T-B)*(1-v/100);let g='';
+  for(const v of [0,25,50,75,100])g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${v}</text>`;
+  for(let i=0;i<n;i++)g+=`<text x="${X(i)}" y="${H-10}" font-size="11" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" fill="var(--mute)">ครั้งที่ ${i+1}</text>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(50)}" y2="${Y(50)}" stroke="var(--sheet)" stroke-dasharray="4 4" stroke-width="1"/>`;
+  for(const s of series){if(!s.pts.length)continue;const d=s.pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p.y).toFixed(1)}`).join(' ');
+    g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.pts.forEach((p,i)=>{g+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="5" fill="var(--paper)" stroke="${s.color}" stroke-width="3"><title>${p.t||''}</title></circle>`});
+    if(o.labels!==false){const p=s.pts[s.pts.length-1],i=s.pts.length-1;g+=`<text x="${Math.min(X(i)+8,W-R-2)}" y="${Y(p.y)-9}" font-size="12" font-weight="700" fill="${s.color}" text-anchor="${i===n-1?'end':'start'}">${p.y.toFixed(0)}</text>`}}
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.label||'กราฟพัฒนาการ'}" style="display:block;max-width:${W}px">${g}</svg>`}
+function spark(vals){const W=90,H=26;if(vals.length<2)return'';const X=i=>3+(W-6)*i/(vals.length-1),Y=v=>3+(H-6)*(1-v/100);const up=vals[vals.length-1]>=vals[0];
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="vertical-align:middle"><path d="${vals.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${up?'var(--ok)':'var(--bad)'}" stroke-width="2"/></svg>`}
+const SUBJ_COLOR={'คณิตศาสตร์':'#4b3fae','ภาษาไทย':'#d0691b','วิทยาศาสตร์':'#1d8a5b','ภาษาอังกฤษ':'#2f7fb8','สังคมศึกษา':'#b23a7a'};
 const avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
 const f1=v=>v==null?'–':v.toFixed(1);
 
@@ -153,7 +182,7 @@ function renderBP(){const B=window.ONET_BLUEPRINT||{},sel=$('#bpSubj');if(!sel)r
   <h3 style="font-size:17px;margin:16px 0 6px">รายปี (ร้อยละ)</h3><div class="scroll"><table>${yt}</table></div>`}
 renderBP();
 
-function apply(){LV=$('#tLevel').value;SUBJ_TH=['คณิตศาสตร์','ภาษาไทย','วิทยาศาสตร์','ภาษาอังกฤษ'].concat(LV==='ม.6'?['สังคมศึกษา']:[]);
+function apply(){[...$('#tLevel').options].forEach(o=>{const n=RAW.rows.filter(r=>lvId(r.set)===o.value).length;o.textContent=o.value+(n?` (${n.toLocaleString('th-TH')} ครั้ง)`:' (ยังไม่มีผล)')});LV=$('#tLevel').value;SUBJ_TH=['คณิตศาสตร์','ภาษาไทย','วิทยาศาสตร์','ภาษาอังกฤษ'].concat(LV==='ม.6'?['สังคมศึกษา']:[]);
   D={rows:RAW.rows.filter(r=>lvId(r.set)===LV),rooms:RAW.rooms.filter(r=>String(r).startsWith(LV+'/')),sets:RAW.sets.filter(x=>lvId(x.id)===LV)};$('#preview').innerHTML='';render()}
 $('#tLevel').addEventListener('change',()=>{if(RAW)apply()});
 async function load(){try{RAW=await api({action:'teacher',code});try{sessionStorage.setItem('onet.tcode',code)}catch(e){}
@@ -187,7 +216,42 @@ function render(){const rows=D.rows;$('#asof').textContent='ข้อมูล �
     return`<tr><td>${esc(rm)}</td><td class="n">${ppl}</td><td class="n">${rr.length}</td>${SUBJ_TH.map(s=>{const v=avg(rr.filter(r=>r.subject===s).map(r=>+r.pct));return`<td class="n">${f1(v)}</td>`}).join('')}</tr>`}).join('');
   // รายคน
   const cur=$('#fRoom').value||D.rooms[0]||'';$('#fRoom').innerHTML=D.rooms.map(r=>`<option ${r===cur?'selected':''}>${esc(r)}</option>`).join('');drawPeople();
-  drawSets();bpInit()}
+  drawSets();bpInit();gBuild()}
+
+// ---------- พัฒนาการรายคน ----------
+let G={},gSel='';
+function gBuild(){G={};D.rows.slice().sort((a,b)=>a.at-b.at).forEach(r=>{const k=r.room+'#'+r.no;const p=G[k]=G[k]||{k,room:r.room,no:r.no,name:r.name,by:{}};p.name=r.name||p.name;(p.by[r.subject]=p.by[r.subject]||[]).push(r)});
+  const rs=$('#gRoom'),cr=rs.value;rs.innerHTML='<option value="">ทุกห้อง</option>'+D.rooms.map(r=>`<option ${r===cr?'selected':''}>${esc(r)}</option>`).join('');
+  const ss=$('#gSubj'),cs=ss.value;ss.innerHTML='<option value="">ทุกวิชา</option>'+SUBJ_TH.map(x=>`<option ${x===cs?'selected':''}>${esc(x)}</option>`).join('');
+  const sum=SUBJ_TH.map(s=>{let n=0,up=0,g=[],one=0;Object.values(G).forEach(p=>{const l=p.by[s];if(!l)return;if(l.length<2){one++;return}n++;const d=+l[l.length-1].pct-(+l[0].pct);g.push(d);if(d>0)up++});
+    return n?`<div class="kpi"><div class="l">${s}</div><div class="v">${up}/${n} คน</div><div class="s">พัฒนาขึ้น ${Math.round(up/n*100)}% · เพิ่มเฉลี่ย <b class="${avg(g)>=0?'up':'down'}">${avg(g)>=0?'+':''}${f1(avg(g))}</b> จุด${one?` · ทำครั้งเดียว ${one} คน`:''}</div></div>`
+      :`<div class="kpi"><div class="l">${s}</div><div class="v">–</div><div class="s">${one?`ทำครั้งเดียว ${one} คน · ยังวัดไม่ได้`:'ยังไม่มีผู้ทำ'}</div></div>`}).join('');
+  $('#gSum').innerHTML=sum;gDraw()}
+function gMatch(p,q){q=q.trim();if(!q)return true;const m=q.match(/^([ปม]\.\d\/\d{1,2})\s*(?:เลขที่)?\s*(\d{1,2})?$/);if(m)return p.room===m[1]&&(!m[2]||String(p.no)===m[2]);
+  if(/^\d{1,2}$/.test(q))return String(p.no)===q;return String(p.name||'').toLowerCase().includes(q.toLowerCase())}
+function gDraw(){const q=$('#gQ').value,rm=$('#gRoom').value,sj=$('#gSubj').value,so=$('#gSort').value,cols=sj?[sj]:SUBJ_TH;
+  const dl=p=>{const v=cols.map(s=>{const l=p.by[s];return l&&l.length>1?+l[l.length-1].pct-(+l[0].pct):null}).filter(x=>x!=null);return v.length?avg(v):null};
+  let L=Object.values(G).filter(p=>(!rm||p.room===rm)&&gMatch(p,q)&&cols.some(s=>p.by[s]));
+  if(so==='one')L=L.filter(p=>cols.some(s=>p.by[s]&&p.by[s].length<2));
+  L.sort(so==='up'?(a,b)=>(dl(b)??-1e9)-(dl(a)??-1e9):so==='down'?(a,b)=>(dl(a)??1e9)-(dl(b)??1e9):(a,b)=>a.room.localeCompare(b.room,'th',{numeric:true})||a.no-b.no);
+  const cell=l=>{if(!l)return'<td class="n muted">–</td>';const a=+l[0].pct;if(l.length<2)return`<td class="n">${f1(a)} <span class="muted" style="font-size:13px">(ครั้งเดียว)</span></td>`;const b=+l[l.length-1].pct,d=b-a;
+    return`<td class="n" style="white-space:nowrap">${spark(l.map(r=>+r.pct))} ${f1(a)} → ${f1(b)} <b class="${d>=0?'up':'down'}">${d>=0?'+':''}${f1(d)}</b></td>`};
+  $('#gTab').innerHTML=L.length?`<tr><th>ห้อง</th><th class="n">เลขที่</th><th>ชื่อ</th>${cols.map(s=>`<th class="n">${s}<br><span style="font-weight:400;font-size:12px">ครั้งแรก → ล่าสุด</span></th>`).join('')}</tr>`+
+    L.slice(0,400).map(p=>`<tr class="gr${p.k===gSel?' sel':''}" data-k="${esc(p.k)}"><td>${esc(p.room)}</td><td class="n">${esc(p.no)}</td><td>${esc(p.name)}</td>${cols.map(s=>cell(p.by[s])).join('')}</tr>`).join('')
+    :'<tr><td class="muted">ไม่พบนักเรียนตามเงื่อนไข</td></tr>';
+  $('#gCount').textContent=L.length?`พบ ${L.length} คน${L.length>400?' (แสดง 400 คนแรก — พิมพ์ค้นหาเพื่อกรอง)':''}`:'';
+  if(gSel&&G[gSel])gDetail(gSel);else $('#gDet').innerHTML=''}
+function gDetail(k){gSel=k;const p=G[k];if(!p){$('#gDet').innerHTML='';return}const t=id=>(SETS.find(s=>s.id===id)||{title:id}).title;
+  const subs=SUBJ_TH.filter(s=>p.by[s]);const ser=subs.map(s=>({name:s,color:SUBJ_COLOR[s]||'#666',pts:p.by[s].map(r=>({y:+r.pct,t:`${s} · ${t(r.set)} · ${f1(+r.pct)}%`}))}));
+  const rows=[].concat(...subs.map(s=>p.by[s])).sort((a,b)=>a.at-b.at);
+  $('#gDet').innerHTML=`<div class="gdet"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><b style="font-size:18px">${esc(p.name)}</b><span class="muted">${esc(p.room)} เลขที่ ${esc(p.no)} · ทำทั้งหมด ${rows.length} ครั้ง</span><button type="button" id="gClose" style="margin-left:auto">ปิด</button></div>
+    ${lineChart(ser,{label:'กราฟพัฒนาการของ '+p.name})}<div class="plg">${ser.map(x=>`<span style="--c:${x.color}">${x.name}</span>`).join('')}<span style="--c:var(--sheet)">เส้นประ = 50%</span></div>
+    <div class="scroll" style="margin-top:8px"><table><tr><th>วันที่</th><th>วิชา</th><th>ชุด</th><th class="n">คะแนน</th><th class="n">ร้อยละ</th><th class="n">เวลา (นาที)</th></tr>${rows.map(r=>`<tr><td>${new Date(r.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(r.subject)}</td><td>${esc(t(r.set))}</td><td class="n">${Number(r.score).toFixed(2)}/${Number(r.full).toFixed(0)}</td><td class="n">${f1(+r.pct)}</td><td class="n">${Math.round((+r.secs||0)/60)}</td></tr>`).join('')}</table></div></div>`;
+  $('#gClose').onclick=()=>{gSel='';$('#gDet').innerHTML='';document.querySelectorAll('#gTab tr.sel').forEach(x=>x.classList.remove('sel'))};
+  document.querySelectorAll('#gTab tr.gr').forEach(x=>x.classList.toggle('sel',x.dataset.k===k))}
+$('#gTab').addEventListener('click',e=>{const tr=e.target.closest('tr.gr');if(tr){gDetail(tr.dataset.k);$('#gDet').scrollIntoView({behavior:'smooth',block:'nearest'})}});
+for(const id of ['#gRoom','#gSubj','#gSort'])$(id).addEventListener('change',gDraw);
+$('#gQ').addEventListener('input',gDraw);
 
 // ---------- สรุปผลก่อน–หลัง (Best Practice) ----------
 function betacf(a,b,x){let qab=a+b,qap=a+1,qam=a-1,c=1,d=1-qab*x/qap;if(Math.abs(d)<1e-30)d=1e-30;d=1/d;let h=d;for(let m=1;m<=200;m++){const m2=2*m;let aa=m*(b-m)*x/((qam+m2)*(a+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;h*=d*c;aa=-(a+m)*(qab+m)*x/((a+m2)*(qap+m2));d=1+aa*d;if(Math.abs(d)<1e-30)d=1e-30;c=1+aa/c;if(Math.abs(c)<1e-30)c=1e-30;d=1/d;const del=d*c;h*=del;if(Math.abs(del-1)<3e-12)break}return h}

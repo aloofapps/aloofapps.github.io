@@ -82,12 +82,24 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .hist th,.hist td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
 .hist td.n{text-align:right;font-variant-numeric:tabular-nums}
 </style>
+<style>
+.tip2{margin:14px 0 4px;padding:10px 14px;border-radius:12px;background:var(--warn-bg);border:1.5px solid var(--sheet);font-size:16px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.pchip{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper)}
+.pchip .n{font-weight:700}.pchip .v{font-family:Mitr,sans-serif;font-size:20px}.pchip .s{font-size:14px;color:var(--mute)}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.rsprog{margin-top:10px;font-size:16px;padding:8px 12px;border-radius:10px;background:var(--pen-bg)}
+.plg{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:6px}.plg span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px;background:var(--c)}
+</style>
 <main id="v-home" class="wrap hide">
   <h1 style="font-size:clamp(28px,4vw,40px)">เลือกวิชาที่จะสอบ</h1>
   <p class="muted" style="margin:0">ข้อสอบทุกชุดออกใหม่โดย AI ตามโครงสร้าง O-NET ล่าสุด สอบจริงวิชาละ 90 นาที</p>
+  <div class="tip2" role="note"><b>ทำแต่ละวิชาอย่างน้อย 2 ครั้ง</b> (ชุดแรก = ก่อนฝึก · ชุดถัดไป = หลังฝึก) ระบบจึงจะวัดพัฒนาการของเราได้ และครูจะเห็นว่าเราเก่งขึ้นเท่าไร</div>
   <div class="subj" id="subj"></div>
   <h2 style="font-size:22px">ชุดข้อสอบ</h2>
   <div class="sets" id="sets"></div>
+  <h2 style="font-size:22px;margin-top:28px">พัฒนาการของฉัน</h2>
+  <div class="card" id="prog"></div>
   <h2 style="font-size:22px;margin-top:28px">ประวัติการสอบของฉัน</h2>
   <div class="card" style="padding:8px 8px"><div class="scroll"><table class="hist" id="hist"></table></div></div>
 </main>
@@ -167,7 +179,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </style>
 <main id="v-result" class="wrap hide">
   <div class="card score">
-    <div><div class="muted" id="rsTitle"></div><div class="big" id="rsScore"></div><div class="muted" id="rsSub"></div><div id="syncMsg" style="font-size:14px;margin-top:6px;color:var(--pen)"></div>
+    <div><div class="muted" id="rsTitle"></div><div class="big" id="rsScore"></div><div class="muted" id="rsSub"></div><div id="syncMsg" style="font-size:14px;margin-top:6px;color:var(--pen)"></div><div id="rsProg" class="rsprog"></div>
       <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="pri" id="again">ทำชุดนี้อีกครั้ง</button><button id="home2">กลับหน้าแรก</button></div></div>
     <div id="rsStrand"></div>
   </div>
@@ -185,6 +197,20 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 {
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// SVG line chart: series=[{name,color,pts:[{y,t}]}] y in 0..100
+function lineChart(series,o){o=o||{};const W=o.w||640,H=o.h||230,L=38,R=12,T=12,B=30;const n=Math.max(2,...series.map(s=>s.pts.length));
+  const X=i=>L+(W-L-R)*(n<=1?0:i/(n-1)),Y=v=>T+(H-T-B)*(1-v/100);let g='';
+  for(const v of [0,25,50,75,100])g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${v}</text>`;
+  for(let i=0;i<n;i++)g+=`<text x="${X(i)}" y="${H-10}" font-size="11" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" fill="var(--mute)">ครั้งที่ ${i+1}</text>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(50)}" y2="${Y(50)}" stroke="var(--sheet)" stroke-dasharray="4 4" stroke-width="1"/>`;
+  for(const s of series){if(!s.pts.length)continue;const d=s.pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p.y).toFixed(1)}`).join(' ');
+    g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.pts.forEach((p,i)=>{g+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="5" fill="var(--paper)" stroke="${s.color}" stroke-width="3"><title>${p.t||''}</title></circle>`});
+    if(o.labels!==false){const p=s.pts[s.pts.length-1],i=s.pts.length-1;g+=`<text x="${Math.min(X(i)+8,W-R-2)}" y="${Y(p.y)-9}" font-size="12" font-weight="700" fill="${s.color}" text-anchor="${i===n-1?'end':'start'}">${p.y.toFixed(0)}</text>`}}
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.label||'กราฟพัฒนาการ'}" style="display:block;max-width:${W}px">${g}</svg>`}
+function spark(vals){const W=90,H=26;if(vals.length<2)return'';const X=i=>3+(W-6)*i/(vals.length-1),Y=v=>3+(H-6)*(1-v/100);const up=vals[vals.length-1]>=vals[0];
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="vertical-align:middle"><path d="${vals.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${up?'var(--ok)':'var(--bad)'}" stroke-width="2"/></svg>`}
+const SUBJ_COLOR={'คณิตศาสตร์':'#4b3fae','ภาษาไทย':'#d0691b','วิทยาศาสตร์':'#1d8a5b','ภาษาอังกฤษ':'#2f7fb8','สังคมศึกษา':'#b23a7a'};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const SUBJ_NAME={thai:'ภาษาไทย',math:'คณิตศาสตร์',sci:'วิทยาศาสตร์',eng:'ภาษาอังกฤษ',soc:'สังคมศึกษา'};
 const LEVELS={'ป.6':{file:'data/sets-p6.js',codes:{thai:'61',math:'64',sci:'65',eng:'63'}},'ม.3':{file:null,codes:{thai:'91',math:'94',sci:'95',eng:'93'}},'ม.6':{file:'data/sets-m6.js',codes:{thai:'01',math:'04',sci:'05',eng:'03',soc:'02'}}};
@@ -194,7 +220,7 @@ const subjects=()=>{const c=LEVELS[lvOf(user&&user.room)].codes;return Object.ke
 function ensureLevel(lv){const L=LEVELS[lv];if(!L||!L.file||SETS.some(s=>setLv(s)===lv))return Promise.resolve();
   return new Promise(res=>{const sc=document.createElement('script');sc.src=L.file+'?v='+(window.ONET_VER||'');sc.onload=sc.onerror=()=>res();document.head.appendChild(sc)})}
 const SETS=window.EXAM_SETS||[];
-let user=store.get('onet.user',null),subjSel='math',ex=null,tick=null;
+let SRV=null;let user=store.get('onet.user',null),subjSel='math',ex=null,tick=null;
 // ---------- หลังบ้าน (Google Apps Script) — ถ้าไม่ได้ตั้ง API จะเก็บผลในเครื่องอย่างเดียว ----------
 const API=window.ONET_API||'';
 let CONF={rooms:Array.from({length:11},(_,i)=>'ม.3/'+(i+1)).concat(['ป.6/1','ม.6/1']),open:null};
@@ -220,16 +246,27 @@ function hist(){return store.get('onet.hist.'+(user?user.room+'-'+user.no:''),[]
 function home(){
   const h=hist();$('#lvTop').textContent=lvOf(user.room);document.title='จำลองสอบ O-NET '+lvOf(user.room);
   if(!subjects().some(s=>s.id===subjSel))subjSel='math';
-  $('#subj').innerHTML=subjects().map(s=>{const n=visibleSets().filter(x=>x.subject===s.id).length,mine=h.filter(r=>r.subject===s.id);
-    const avg=mine.length?Math.round(mine.reduce((a,r)=>a+r.score,0)/mine.length):null;
-    return `<button class="sj ${s.id===subjSel?'on':''}" data-s="${s.id}" ${n?'':'disabled'}><span class="code">รหัสวิชา ${s.code}</span><span class="nm">${s.name}</span><span class="st">${n?`${n} ชุด · ทำแล้ว ${mine.length} ครั้ง${avg!=null?' · เฉลี่ย '+avg+' คะแนน':''}`:'ครูยังไม่เปิดชุดข้อสอบวิชานี้'}</span></button>`}).join('');
+  drawSubj(h);
   const list=visibleSets().filter(x=>x.subject===subjSel);
   $('#sets').innerHTML=list.map((s,i)=>{const best=h.filter(r=>r.set===s.id).reduce((m,r)=>Math.max(m,r.score),-1);
     return `<div class="set"><div><div class="t">${esc(s.title)}</div><div class="meta">${s.questions.length} ข้อ · ${s.minutes} นาที${s.note?' · '+esc(s.note):''}${best>=0?' · คะแนนสูงสุด '+best.toFixed(2):''}</div></div><button class="pri" data-go="${esc(s.id)}">เริ่มสอบ</button></div>`}).join('')||'<p class="muted">ยังไม่มีชุดข้อสอบที่ครูเปิดให้ทำในวิชานี้</p>';
   $('#hist').innerHTML=h.length?'<tr><th>วันที่</th><th>ชุด</th><th class="n">คะแนน</th><th class="n">เวลาที่ใช้</th></tr>'+h.slice().reverse().map(r=>`<tr><td>${new Date(r.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(r.title)}</td><td class="n">${r.score.toFixed(2)}</td><td class="n">${Math.round(r.secs/60)} นาที</td></tr>`).join(''):'<tr><td class="muted">ยังไม่เคยสอบ เลือกชุดข้อสอบด้านบนเพื่อเริ่ม</td></tr>';
-  show('home');
-  if(API)api({action:'history',room:user.room,no:user.no}).then(j=>{if(!j.rows.length)return;const t=id=>(SETS.find(s=>s.id===id)||{title:id}).title;
+  drawProg(h);show('home');
+  if(API)api({action:'history',room:user.room,no:user.no}).then(j=>{SRV={u:user.room+'#'+user.no,rows:j.rows};if(!j.rows.length)return;drawProg(j.rows);drawSubj(j.rows.map(r=>({...r,score:+r.score/(+r.full||100)*100})));const t=id=>(SETS.find(s=>s.id===id)||{title:id}).title;
     $('#hist').innerHTML='<tr><th>วันที่</th><th>ชุด</th><th class="n">คะแนน</th><th class="n">เวลาที่ใช้</th></tr>'+j.rows.slice().reverse().map(r=>`<tr><td>${new Date(r.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(t(r.set))} (ครั้งที่ ${esc(r.attempt)})</td><td class="n">${Number(r.score).toFixed(2)}</td><td class="n">${Math.round(r.secs/60)} นาที</td></tr>`).join('')}).catch(()=>{})}
+function drawSubj(rows){const code=r=>{const st=SETS.find(x=>x.id===r.set);return st?st.subject:r.subject};
+  $('#subj').innerHTML=subjects().map(s=>{const n=visibleSets().filter(x=>x.subject===s.id).length,mine=rows.filter(r=>code(r)===s.id);
+    const avg=mine.length?Math.round(mine.reduce((a,r)=>a+r.score,0)/mine.length):null;
+    return `<button class="sj ${s.id===subjSel?'on':''}" data-s="${s.id}" ${n?'':'disabled'}><span class="code">รหัสวิชา ${s.code}</span><span class="nm">${s.name}</span><span class="st">${n?`${n} ชุด · ทำแล้ว ${mine.length} ครั้ง${avg!=null?' · เฉลี่ย '+avg+' คะแนน':''}`:'ครูยังไม่เปิดชุดข้อสอบวิชานี้'}</span></button>`}).join('')}
+function normRows(rows){return rows.map(r=>{const st=SETS.find(x=>x.id===r.set);const full=+r.full||(st?st.questions.reduce((a,q)=>a+st.parts[q.part].points,0):100);
+  return{at:+r.at,set:r.set,subj:st?st.subjectName:(SUBJ_NAME[r.subject]||r.subject),pct:Math.max(0,Math.min(100,+r.score/full*100))}}).filter(r=>isFinite(r.pct)).sort((a,b)=>a.at-b.at)}
+function drawProg(rows){const R=normRows(rows),subs=subjects().map(s=>s.name);
+  const by={};R.forEach(r=>{if(subs.includes(r.subj))(by[r.subj]=by[r.subj]||[]).push(r)});
+  const chips=subs.map(s=>{const l=by[s]||[];if(!l.length)return`<div class="pchip"><div class="n">${s}</div><div class="s">ยังไม่ได้ทำ</div></div>`;
+    if(l.length<2)return`<div class="pchip"><div class="n">${s}</div><div class="v">${l[0].pct.toFixed(1)}</div><div class="s">ทำแล้ว 1 ครั้ง · <b>ทำอีก 1 ครั้งเพื่อวัดพัฒนาการ</b></div></div>`;
+    const a=l[0].pct,b=l[l.length-1].pct,d=b-a;return`<div class="pchip"><div class="n">${s}</div><div class="v">${a.toFixed(1)} → ${b.toFixed(1)} <span class="${d>=0?'up':'down'}">${d>=0?'+':''}${d.toFixed(1)}</span></div><div class="s">ครั้งแรก → ล่าสุด (ร้อยละ) · ทำ ${l.length} ครั้ง</div></div>`}).join('');
+  const ser=subs.filter(s=>by[s]).map(s=>({name:s,color:SUBJ_COLOR[s]||'#666',pts:by[s].map(r=>({y:r.pct,t:`${s} · ${(SETS.find(x=>x.id===r.set)||{title:r.set}).title} · ${r.pct.toFixed(1)}%`}))}));
+  $('#prog').innerHTML=`<div class="pgrid">${chips}</div>`+(ser.length?lineChart(ser,{label:'กราฟคะแนนร้อยละของแต่ละครั้ง'})+`<div class="plg">${ser.map(x=>`<span style="--c:${x.color}">${x.name}</span>`).join('')}<span style="--c:var(--sheet)">เส้นประ = ครึ่งหนึ่ง (50%)</span></div>`:'<p class="muted" style="margin:0">เริ่มทำข้อสอบชุดแรก แล้วกราฟพัฒนาการจะขึ้นที่นี่</p>')}
 $('#subj').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){subjSel=b.dataset.s;home()}});
 $('#sets').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)start(SETS.find(s=>s.id===b.dataset.go))});
 
@@ -290,6 +327,8 @@ function finish(){clearInterval(tick);$('#confirm').classList.add('hide');
   const full=ex.set.questions.reduce((s,q)=>s+ex.set.parts[q.part].points,0);
   const payload={action:'submit',room:user.room,no:user.no,name:user.name,set:ex.set.id,score:+score.toFixed(2),full:+full.toFixed(2),secs,r:res.map(x=>x.r===1?'1':x.r>0?'h':'0').join(''),ans:ex.ans};
   result(res,score,secs);
+  {const base=SRV&&SRV.u===user.room+'#'+user.no&&SRV.rows.length?SRV.rows.concat([{at:Date.now(),set:ex.set.id,score,full}]):h.map(r=>({...r,full:r.set===ex.set.id?full:r.full}));if(SRV&&SRV.u===user.room+'#'+user.no)SRV.rows=base;const same=normRows(base).filter(r=>r.subj===ex.set.subjectName);const now=same[same.length-1],prev=same[same.length-2];
+   $('#rsProg').innerHTML=prev?`พัฒนาการวิชา${esc(ex.set.subjectName)}: ครั้งก่อน ${prev.pct.toFixed(1)}% → ครั้งนี้ ${now.pct.toFixed(1)}% <b class="${now.pct>=prev.pct?'up':'down'}">(${now.pct>=prev.pct?'+':''}${(now.pct-prev.pct).toFixed(1)})</b>`:`นี่คือครั้งแรกของวิชา${esc(ex.set.subjectName)} — <b>ทำชุดถัดไปอีกอย่างน้อย 1 ครั้ง</b> เพื่อวัดพัฒนาการ`}
   if(API){$('#syncMsg').textContent='กำลังส่งผลให้ครู…';api(payload).then(j=>{$('#syncMsg').textContent=`ส่งผลให้ครูแล้ว (ชุดนี้ครั้งที่ ${j.attempt})`}).catch(e=>{const q=store.get('onet.queue',[]);q.push(payload);store.set('onet.queue',q);$('#syncMsg').textContent='ส่งผลไม่สำเร็จ ระบบจะส่งให้อัตโนมัติเมื่อเปิดหน้านี้ครั้งถัดไป'})}
   else $('#syncMsg').textContent='ฉบับทดลอง: ผลสอบเก็บไว้ในเครื่องนี้เท่านั้น'}
 function fmtAns(q,a){const none='ไม่ได้ตอบ';
