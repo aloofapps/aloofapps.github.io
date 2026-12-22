@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#2b8c86">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="สอบเข้า">
+<meta name="robots" content="noindex">
+<title>จำลองสอบเข้า ม.1 และ ม.4</title>
+<meta name="claude:search" content="ระบบจำลองสอบเข้า ม.1 และ ม.4 เลือกสนามสอบ เช่น จุฬาภรณ์ ตรัง, อบจ.กระบี่, อำมาตย์พานิชนุกูล ทำข้อสอบแบบจับเวลา แล้วดูคะแนน ผลรายสาระ และเฉลยวิธีคิดทีละขั้น หน้าตาคล้ายกระดาษคำตอบแบบระบายวงกลม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;700&family=Mitr:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef7f5,#0f1817);--paper:light-dark(#ffffff,#192624);--ink:light-dark(#12211f,#e6f1ef);--mute:light-dark(#50655f,#a0b8b3);--line:light-dark(#b9dcd7,#2f4d49);--sheet:light-dark(#2b8c86,#4fb3ac);--pen:light-dark(#b8385e,#f08fae);--pen-bg:light-dark(#fce8ee,#43202d);--ok:light-dark(#1d7a4f,#6fd3a1);--ok-bg:light-dark(#e3f4ea,#173327);--bad:light-dark(#b23a2a,#f08a7a);--bad-bg:light-dark(#fbe7e3,#3a1d18);--warn-bg:light-dark(#fff1d6,#3a2c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Mitr,Sarabun,sans-serif;font-weight:500;line-height:1.2;margin:0 0 .4em;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);padding:0 18px}
+button.pri{background:var(--pen);border-color:var(--pen);color:light-dark(#fff,#2a0d17)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(16px,3vw,32px) max(4vw,14px)}
+.card{background:var(--paper);border:1.5px solid var(--line);border-radius:16px;padding:clamp(16px,2.5vw,28px)}
+.muted{color:var(--mute)}.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#17605b;color:#fff}
+.top .wrap{display:flex;align-items:center;gap:14px;padding-block:12px;flex-wrap:wrap}
+.top b{font-family:Mitr,sans-serif;font-weight:500;font-size:20px}
+.top .who{margin-left:auto;font-size:15px}
+.top button{min-height:36px;background:#e2f3f0;color:#12211f;border-color:transparent;font-size:15px}
+</style>
+<header class="top"><div class="wrap"><b>จำลองสอบเข้า ม.1 และ ม.4</b><span id="who" class="who"></span><button id="logout" class="hide">เปลี่ยนผู้ใช้</button></div></header>
+
+<style>
+.login{max-width:460px;margin:6vh auto}
+.login label{display:block;font-size:15px;color:var(--mute);margin:14px 0 4px}
+.login input,.login select{width:100%;min-height:48px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;font-size:17px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.err{color:var(--bad);font-size:14px;min-height:1.4em;margin-top:6px}
+</style>
+<main id="v-login" class="wrap hide">
+  <form class="card login" id="loginForm" novalidate>
+    <h1 style="font-size:30px">เข้าห้องสอบ</h1>
+    <p class="muted" style="margin:0">ใส่ชื่อเล่นก็ได้ ใช้แยกประวัติคะแนนของแต่ละคนในเครื่องนี้</p>
+    <label for="fName">ชื่อผู้สอบ</label><input id="fName" autocomplete="off" maxlength="40" placeholder="เช่น ปลายฟ้า">
+    <label for="fLevel">เตรียมสอบเข้า</label><select id="fLevel"><option value="ม.1">ม.1 (เรียนอยู่ ป.5–ป.6)</option><option value="ม.4">ม.4 (เรียนอยู่ ม.2–ม.3)</option></select>
+    <div class="err" id="loginErr"></div>
+    <button class="pri" style="width:100%;margin-top:6px">เข้าสู่ระบบ</button>
+  </form>
+</main>
+
+<style>
+.subj{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0 26px}
+.sj{border-radius:16px;padding:18px;border:1.5px solid var(--line);background:var(--paper);text-align:left;min-height:150px;display:flex;flex-direction:column;gap:4px}
+.sj .code{font-family:Mitr,sans-serif;font-size:14px;color:var(--mute)}
+.sj .nm{font-family:Mitr,sans-serif;font-size:22px}
+.sj .st{margin-top:auto;font-size:14px;color:var(--mute)}
+.sj[disabled]{opacity:.55;cursor:default}
+.sj.on{border-color:var(--pen);box-shadow:inset 0 0 0 1px var(--pen)}
+.sets{display:grid;gap:10px}
+.set{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+.set .t{font-weight:500}.set .meta{font-size:14px;color:var(--mute)}.set button{margin-left:auto}
+.hist{width:100%;border-collapse:collapse;font-size:15px}
+.hist th,.hist td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+.hist td.n{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<style>
+.tip2{margin:14px 0 4px;padding:10px 14px;border-radius:12px;background:var(--warn-bg);border:1.5px solid var(--sheet);font-size:16px}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-bottom:12px}
+.pchip{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;background:var(--paper)}
+.pchip .n{font-weight:700}.pchip .v{font-family:Mitr,sans-serif;font-size:20px}.pchip .s{font-size:14px;color:var(--mute)}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.rsprog{margin-top:10px;font-size:16px;padding:8px 12px;border-radius:10px;background:var(--pen-bg)}
+.plg{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;margin-top:6px}.plg span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px;background:var(--c)}
+</style>
+<style>
+.hh{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}
+.lvs{display:flex;gap:6px}.lvs button{min-width:92px;font-family:Mitr,sans-serif;font-size:18px}
+.lvs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.schs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0 12px}
+.sch{text-align:left;padding:16px 18px;border-radius:16px;min-height:96px;font-family:Mitr,sans-serif;font-size:20px;line-height:1.3}
+.sch span{display:block;font:15px/1.45 Sarabun,sans-serif;color:var(--mute);margin-top:4px}
+.sch.on{background:#17605b;border-color:#17605b;color:#fff}.sch.on span{color:#d5ece9}
+.info{padding:14px 18px;font-size:16px}.info p{margin:0 0 6px}.info p:last-child{margin:0}
+.tag{display:inline-block;border-radius:8px;padding:0 9px;font-size:14px;font-weight:700;margin-right:6px;background:var(--ok-bg);color:var(--ok)}.tag.w{background:var(--warn-bg);color:var(--ink)}
+</style>
+<main id="v-home" class="wrap hide">
+  <div class="hh"><h1 style="font-size:clamp(28px,4vw,40px);margin:0">เลือกสนามสอบ</h1><div class="lvs" id="lvs" role="group" aria-label="ระดับที่สอบเข้า"></div></div>
+  <div class="schs" id="schs"></div>
+  <div class="card info" id="info"></div>
+  <h2 style="font-size:22px;margin:26px 0 0">วิชา</h2>
+  <div class="subj" id="subj"></div>
+  <h2 style="font-size:22px">ชุดข้อสอบ</h2>
+  <div class="sets" id="sets"></div>
+  <h2 style="font-size:22px;margin-top:28px">พัฒนาการของฉัน</h2>
+  <div class="card" id="prog"></div>
+  <h2 style="font-size:22px;margin-top:28px">ประวัติการสอบของฉัน</h2>
+  <div class="card" style="padding:8px 8px"><div class="scroll"><table class="hist" id="hist"></table></div></div>
+</main>
+
+<style>
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}
+@media(max-width:820px){.exam{grid-template-columns:minmax(0,1fr)}}
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.timer{margin-left:auto;font-family:Mitr,sans-serif;font-size:24px;font-variant-numeric:tabular-nums;background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:2px 14px}
+.timer.low{color:var(--bad);border-color:var(--bad)}
+.qhead{font-size:14px;color:var(--mute);display:flex;gap:10px;flex-wrap:wrap}
+.pill{border-radius:999px;padding:1px 10px;background:var(--pen-bg);color:var(--pen);font-size:13px}
+.stem{font-size:19px;line-height:1.75;margin:10px 0 16px;white-space:pre-wrap}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:10px 14px;margin:8px 0;border-radius:12px;min-height:52px;background:var(--paper)}
+.bub{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--sheet);display:grid;place-items:center;font-size:14px;color:var(--sheet);font-weight:700}
+.opt.sel{border-color:var(--pen);background:var(--pen-bg)}
+.opt.sel .bub{background:var(--pen);border-color:var(--pen);color:#fff}
+.yn{width:100%;border-collapse:collapse;margin-top:6px}
+.yn th,.yn td{border:1.5px solid var(--line);padding:10px;vertical-align:middle}
+.yn th{font-size:14px;color:var(--mute);font-weight:500}
+.yn td.c{width:76px;text-align:center}
+.yn .bub{margin:auto;cursor:pointer;background:none}
+.yn .bub.sel{background:var(--pen);border-color:var(--pen);color:#fff}
+.num{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num input{width:200px;min-height:52px;font-size:24px;text-align:right;border-radius:12px;border:2px solid var(--sheet);background:var(--paper);padding:0 14px;font-variant-numeric:tabular-nums}
+.nav{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.nav .flag.on{background:var(--warn-bg);border-color:var(--sheet)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.g{min-height:40px;padding:0;border-radius:50%;aspect-ratio:1;font-size:14px;border:2px solid var(--sheet);color:var(--ink);background:var(--paper)}
+.g.ans{background:var(--pen);border-color:var(--pen);color:#fff}
+.g.flg{box-shadow:0 0 0 3px var(--sheet)}
+.g.cur{outline:3px solid var(--ink);outline-offset:2px}
+.passage{white-space:pre-wrap;background:var(--bg);border:1.5px dashed var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:16px;line-height:1.75;max-height:46vh;overflow:auto}
+.olist{list-style:none;padding:0;margin:8px 0 14px}.olist li{padding:6px 0;border-bottom:1px dashed var(--line)}.olist b{display:inline-block;min-width:2em;color:var(--pen)}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}.slots label{font-size:14px;color:var(--mute)}.slots select{display:block;width:100%;min-height:48px;margin-top:4px;border-radius:10px;border:2px solid var(--sheet);background:var(--paper);padding:0 10px;font-size:17px}
+.legend{font-size:13px;color:var(--mute);margin:10px 0 14px}
+</style>
+<main id="v-exam" class="wrap hide">
+  <div class="bar"><h2 id="exTitle" style="font-size:22px;margin:0"></h2><div class="timer" id="timer" aria-live="off">90:00</div></div>
+  <div class="exam">
+    <section class="card" id="qbox"></section>
+    <aside class="card">
+      <div style="font-weight:500;margin-bottom:8px">กระดาษคำตอบ</div>
+      <div class="grid" id="grid"></div>
+      <div class="legend">ชมพู = ตอบแล้ว · ขอบเขียวหนา = ปักธงไว้ทวน</div>
+      <div id="answered" class="muted" style="font-size:14px;margin-bottom:10px"></div>
+      <button class="pri" id="submitBtn" style="width:100%">ส่งคำตอบ</button>
+      <div id="confirm" class="hide" style="margin-top:10px;font-size:15px">
+        <div id="confirmMsg"></div>
+        <div style="display:flex;gap:8px;margin-top:8px"><button class="pri" id="yesSubmit">ยืนยันส่ง</button><button id="noSubmit">กลับไปทำต่อ</button></div>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<style>
+.score{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;align-items:center}
+@media(max-width:700px){.score{grid-template-columns:minmax(0,1fr)}}
+.big{font-family:Mitr,sans-serif;font-size:clamp(56px,9vw,88px);line-height:1;color:var(--pen)}
+.strand{margin:10px 0}
+.strand .lb{display:flex;justify-content:space-between;font-size:15px}
+.track{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;border-radius:6px;background:var(--pen);transition:width .8s}
+.rev{margin-top:14px;border:1.5px solid var(--line);border-radius:14px;background:var(--paper)}
+.rev summary{list-style:none;cursor:pointer;padding:12px 16px;display:flex;gap:10px;align-items:center;min-height:52px}
+.rev summary::-webkit-details-marker{display:none}
+.mark{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px}
+.mark.y{background:var(--ok-bg);color:var(--ok)}.mark.n{background:var(--bad-bg);color:var(--bad)}.mark.p{background:var(--warn-bg);color:#8a5a10}
+.rev .body{padding:0 16px 16px}
+.steps{margin:8px 0;padding-left:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding-left:38px;margin:8px 0}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--pen-bg);color:var(--pen);font-size:14px;display:grid;place-items:center;font-weight:700}
+.mtabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 2px}.mtabs button{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line,#ddd);background:transparent;cursor:pointer}.mtabs button.on{background:var(--pen-bg);color:var(--pen);border-color:var(--pen)}
+.why{display:block;font-size:14px;color:var(--muted,#777);margin-top:2px}.pit{background:#fdecec;color:#8a1f1f;border-radius:10px;padding:10px 14px;font-size:15px;margin-top:8px}
+.tip{background:var(--warn-bg);border-radius:10px;padding:10px 14px;font-size:15px}
+.ansline{font-size:15px;margin:6px 0}
+</style>
+<main id="v-result" class="wrap hide">
+  <div class="card score">
+    <div><div class="muted" id="rsTitle"></div><div class="big" id="rsScore"></div><div class="muted" id="rsSub"></div><div id="syncMsg" style="font-size:14px;margin-top:6px;color:var(--pen)"></div><div id="rsProg" class="rsprog"></div>
+      <div style="display:flex;gap:10px;margin-top:16px;flex-wrap:wrap"><button class="pri" id="again">ทำชุดนี้อีกครั้ง</button><button id="home2">กลับหน้าแรก</button></div></div>
+    <div id="rsStrand"></div>
+  </div>
+  <h2 style="font-size:22px;margin-top:26px">เฉลยวิธีคิดทีละข้อ</h2>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="fAll" class="pri">ทุกข้อ</button><button id="fWrong">เฉพาะข้อที่ผิด</button></div>
+  <div id="review"></div>
+</main>
+
+<p class="wrap muted" style="font-size:14px;padding-top:0">ระบบฝึกส่วนตัว ไม่ใช่ระบบของโรงเรียนใด ข้อสอบทุกข้อแต่งใหม่โดย AI ตามแนวข้อสอบเก่า และยังไม่มีครูตรวจทาน</p>
+<script src="data/math-set1.js?v=9d482044"></script>
+<script src="data/sets-ai.js?v=e4d646c3"></script>
+<script src="data/sets-p6.js?v=2ccb9dd9"></script>
+<script src="data/sets-entry.js?v=7ae2b628"></script>
+<script src="data/methods.js?v=a1bd1ec5"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// SVG line chart: series=[{name,color,pts:[{y,t}]}] y in 0..100
+function lineChart(series,o){o=o||{};const W=o.w||640,H=o.h||230,L=38,R=12,T=12,B=30;const n=Math.max(2,...series.map(s=>s.pts.length));
+  const X=i=>L+(W-L-R)*(n<=1?0:i/(n-1)),Y=v=>T+(H-T-B)*(1-v/100);let g='';
+  for(const v of [0,25,50,75,100])g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="var(--mute)">${v}</text>`;
+  for(let i=0;i<n;i++)g+=`<text x="${X(i)}" y="${H-10}" font-size="11" text-anchor="${i===0?'start':i===n-1?'end':'middle'}" fill="var(--mute)">ครั้งที่ ${i+1}</text>`;
+  g+=`<line x1="${L}" x2="${W-R}" y1="${Y(50)}" y2="${Y(50)}" stroke="var(--sheet)" stroke-dasharray="4 4" stroke-width="1"/>`;
+  for(const s of series){if(!s.pts.length)continue;const d=s.pts.map((p,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(p.y).toFixed(1)}`).join(' ');
+    g+=`<path d="${d}" fill="none" stroke="${s.color}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s.pts.forEach((p,i)=>{g+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(p.y).toFixed(1)}" r="5" fill="var(--paper)" stroke="${s.color}" stroke-width="3"><title>${p.t||''}</title></circle>`});
+    if(o.labels!==false){const p=s.pts[s.pts.length-1],i=s.pts.length-1;g+=`<text x="${Math.min(X(i)+8,W-R-2)}" y="${Y(p.y)-9}" font-size="12" font-weight="700" fill="${s.color}" text-anchor="${i===n-1?'end':'start'}">${p.y.toFixed(0)}</text>`}}
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${o.label||'กราฟพัฒนาการ'}" style="display:block;max-width:${W}px">${g}</svg>`}
+function spark(vals){const W=90,H=26;if(vals.length<2)return'';const X=i=>3+(W-6)*i/(vals.length-1),Y=v=>3+(H-6)*(1-v/100);const up=vals[vals.length-1]>=vals[0];
+  return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="vertical-align:middle"><path d="${vals.map((v,i)=>`${i?'L':'M'}${X(i).toFixed(1)} ${Y(v).toFixed(1)}`).join(' ')}" fill="none" stroke="${up?'var(--ok)':'var(--bad)'}" stroke-width="2"/></svg>`}
+const SUBJ_COLOR={'คณิตศาสตร์':'#4b3fae','ภาษาไทย':'#d0691b','วิทยาศาสตร์':'#1d8a5b','ภาษาอังกฤษ':'#2f7fb8','สังคมศึกษา':'#b23a7a'};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const SUBJ_NAME={thai:'ภาษาไทย',math:'คณิตศาสตร์',sci:'วิทยาศาสตร์',eng:'ภาษาอังกฤษ',soc:'สังคมศึกษา'};
+const SCH={pcshs:'จุฬาภรณ์ ตรัง',kpaos:'อบจ.กระบี่',ammart:'อำมาตย์พานิชนุกูล'};
+const TR={
+ 'ม.1':{
+  pcshs:{sub:'วิทยาศาสตร์จุฬาภรณราชวิทยาลัย',sj:['math','sci'],ok:1,info:['รอบแรกสอบคณิตศาสตร์และวิทยาศาสตร์ ให้น้ำหนักคณิต 60% วิทย์ 40% เนื้อหา ป.1 ถึง ป.6 เทอม 1','จำนวนข้อและคะแนนวิชาคณิตของชุดฝึกใช้ตามข้อสอบ Pre-test ของจุฬาภรณ์ ปี 2565 (25 ข้อ 45 คะแนน 90 นาที) สนามจริงให้เวลาวิชาละ 2 ชั่วโมง']},
+  kpaos:{sub:'โรงเรียน อบจ.กระบี่',sj:['math','sci','eng'],info:['ยังไม่พบโครงสร้างข้อสอบที่โรงเรียนเผยแพร่ เลือกวิชาตามการสอบ PRE-KPAOS ซึ่งวัดวิทย์ คณิต และภาษาต่างประเทศ','ตอนนี้ใช้ชุดปูพื้นฐานระดับ ป.6 ไปก่อน']},
+  ammart:{sub:'ห้องเรียนพิเศษและห้องปกติ',sj:['math','sci','eng','thai'],info:['ยังไม่พบโครงสร้างข้อสอบเข้า ม.1 ที่โรงเรียนเผยแพร่ ควรเทียบกับประกาศรับสมัครปีล่าสุด','ตอนนี้ใช้ชุดปูพื้นฐานระดับ ป.6 ไปก่อน']}},
+ 'ม.4':{
+  pcshs:{sub:'วิทยาศาสตร์จุฬาภรณราชวิทยาลัย',sj:['math','sci'],ok:1,info:['รอบแรกใช้ข้อสอบชุดเดียวกับมหิดลวิทยานุสรณ์และ วมว. สอบคณิตและวิทย์วิชาละ 90 นาที','คณิต 27 ข้อ: เลือกตอบ 12 เติมคำตอบ 10 และบทอ่านที่ไม่เคยเห็น 5 (ตามที่ผู้เข้าสอบจำมา) วิทย์ 35 ข้อ ชุดฝึกใช้แบบเลือกตอบทั้งหมดและให้ข้อละ 1 คะแนน เพราะไม่พบคะแนนจริงรายข้อ']},
+  kpaos:{sub:'โรงเรียน อบจ.กระบี่',sj:['math','sci','eng'],info:['ยังไม่พบโครงสร้างข้อสอบที่โรงเรียนเผยแพร่ เลือกวิชาตามการสอบ PRE-KPAOS','ตอนนี้ใช้ชุดปูพื้นฐานระดับ ม.3 ไปก่อน']},
+  ammart:{sub:'ห้องเรียนพิเศษ SMTE และห้องปกติ',sj:['math','sci','eng','thai'],info:['ชุดคณิตใช้โครงข้อสอบ SMTE ปี 2567 ที่ผู้เข้าสอบรวบรวมไว้: เลือกตอบ 20 ข้อ ข้อละ 1.5 คะแนน และเติมคำตอบ 5 ข้อ ข้อละ 4 คะแนน เวลา 2 ชั่วโมง','ควรเทียบกับประกาศของอำมาตย์อีกครั้งว่าใช้ข้อสอบกลาง SMTE หรือออกเอง']}}};
+const BASE={'ม.1':'ป.6','ม.4':'ม.3'};
+const setLv=s=>s.level||'ม.3';
+const subjects=()=>TR[user.lv][user.sch].sj.map(id=>({id,name:SUBJ_NAME[id]}));
+const fullOf=s=>s.questions.reduce((a,q)=>a+s.parts[q.part].points,0);
+const SETS=window.EXAM_SETS||[];
+let user=store.get('entry.user',null);if(user&&!(TR[user.lv]&&TR[user.lv][user.sch]))user=null;let subjSel='math',ex=null,tick=null;
+const visibleSets=()=>SETS.filter(s=>s.tracks?s.level===user.lv&&s.tracks.includes(user.sch):setLv(s)===BASE[user.lv]).sort((a,b)=>(b.tracks?1:0)-(a.tracks?1:0)||a.id.localeCompare(b.id));
+function show(id){for(const v of ['login','home','exam','result'])$('#v-'+v).classList.toggle('hide',v!==id);window.scrollTo(0,0);
+  $('#who').textContent=user?`${user.name} · เตรียมเข้า ${user.lv}`:'';$('#logout').classList.toggle('hide',!user)}
+
+// ---------- login ----------
+$('#loginForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#fName').value.trim();
+  if(!name){$('#loginErr').textContent='ใส่ชื่อผู้สอบก่อน';return}
+  user={name,lv:$('#fLevel').value,sch:'pcshs'};store.set('entry.user',user);home()});
+$('#fName').addEventListener('input',()=>$('#loginErr').textContent='');
+$('#logout').addEventListener('click',()=>{user=null;store.set('entry.user',null);$('#fName').value='';show('login')});
+
+// ---------- home ----------
+function hist(){return store.get('entry.hist.'+(user?user.name:''),[])}
+function home(){
+  const h=hist(),T=TR[user.lv],t=T[user.sch];
+  $('#lvs').innerHTML=Object.keys(TR).map(l=>`<button data-lv="${l}" class="${l===user.lv?'on':''}" aria-pressed="${l===user.lv}">เข้า ${l}</button>`).join('');
+  $('#schs').innerHTML=Object.keys(SCH).map(k=>`<button class="sch ${k===user.sch?'on':''}" data-sch="${k}" aria-pressed="${k===user.sch}">${SCH[k]}<span>${T[k].sub}</span></button>`).join('');
+  $('#info').innerHTML=`<p><span class="tag ${t.ok?'':'w'}">${t.ok?'มีข้อมูลโครงสร้างอ้างอิง':'ต้องเทียบกับประกาศโรงเรียน'}</span></p>`+t.info.map(x=>`<p>${x}</p>`).join('');
+  if(!subjects().some(s=>s.id===subjSel))subjSel='math';
+  drawSubj(h);
+  const list=visibleSets().filter(x=>x.subject===subjSel);
+  $('#sets').innerHTML=list.map((s,i)=>{const best=h.filter(r=>r.set===s.id).reduce((m,r)=>Math.max(m,r.score/r.full*100),-1);
+    return `<div class="set"><div><div class="t">${s.tracks?'':'ปูพื้นฐาน '+BASE[user.lv]+' · '}${esc(s.tracks?s.title:s.title.replace(/^ป\.6 /,''))}</div><div class="meta">${s.questions.length} ข้อ · ${s.minutes} นาที${s.tracks?(s.note?' · '+esc(s.note):''):' · แนว O-NET'}${best>=0?' · ดีที่สุด '+best.toFixed(0)+'%':''}</div></div><button class="pri" data-go="${esc(s.id)}">เริ่มสอบ</button></div>`}).join('')||'<p class="muted">ยังไม่มีชุดข้อสอบในวิชานี้</p>';
+  $('#hist').innerHTML=h.length?'<tr><th>วันที่</th><th>ชุด</th><th class="n">คะแนน</th><th class="n">เวลาที่ใช้</th></tr>'+h.slice().reverse().map(r=>`<tr><td>${new Date(r.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(r.title)}</td><td class="n">${r.score} / ${r.full}</td><td class="n">${Math.round(r.secs/60)} นาที</td></tr>`).join(''):'<tr><td class="muted">ยังไม่เคยสอบ เลือกชุดข้อสอบด้านบนเพื่อเริ่ม</td></tr>';
+  drawProg(h);show('home')}
+function drawSubj(rows){const code=r=>{const st=SETS.find(x=>x.id===r.set);return st?st.subject:r.subject};
+  $('#subj').innerHTML=subjects().map(s=>{const n=visibleSets().filter(x=>x.subject===s.id).length,mine=rows.filter(r=>code(r)===s.id&&inLv(r));
+    const avg=mine.length?Math.round(mine.reduce((a,r)=>a+r.score/r.full*100,0)/mine.length):null;
+    return `<button class="sj ${s.id===subjSel?'on':''}" data-s="${s.id}" ${n?'':'disabled'}><span class="nm">${s.name}</span><span class="st">${n?`${n} ชุด · ทำแล้ว ${mine.length} ครั้ง${avg!=null?' · เฉลี่ย '+avg+'%':''}`:'ยังไม่มีชุดข้อสอบ'}</span></button>`}).join('')}
+const inLv=r=>{const st=SETS.find(x=>x.id===r.set);return !!st&&(st.level===user.lv||setLv(st)===BASE[user.lv])};
+function normRows(rows){return rows.map(r=>{const st=SETS.find(x=>x.id===r.set);const full=+r.full||(st?st.questions.reduce((a,q)=>a+st.parts[q.part].points,0):100);
+  return{at:+r.at,set:r.set,subj:st?st.subjectName:(SUBJ_NAME[r.subject]||r.subject),pct:Math.max(0,Math.min(100,+r.score/full*100))}}).filter(r=>isFinite(r.pct)).sort((a,b)=>a.at-b.at)}
+function drawProg(rows){const R=normRows(rows.filter(inLv)),subs=subjects().map(s=>s.name);
+  const by={};R.forEach(r=>{if(subs.includes(r.subj))(by[r.subj]=by[r.subj]||[]).push(r)});
+  const chips=subs.map(s=>{const l=by[s]||[];if(!l.length)return`<div class="pchip"><div class="n">${s}</div><div class="s">ยังไม่ได้ทำ</div></div>`;
+    if(l.length<2)return`<div class="pchip"><div class="n">${s}</div><div class="v">${l[0].pct.toFixed(1)}</div><div class="s">ทำแล้ว 1 ครั้ง · <b>ทำอีก 1 ครั้งเพื่อวัดพัฒนาการ</b></div></div>`;
+    const a=l[0].pct,b=l[l.length-1].pct,d=b-a;return`<div class="pchip"><div class="n">${s}</div><div class="v">${a.toFixed(1)} → ${b.toFixed(1)} <span class="${d>=0?'up':'down'}">${d>=0?'+':''}${d.toFixed(1)}</span></div><div class="s">ครั้งแรก → ล่าสุด (ร้อยละ) · ทำ ${l.length} ครั้ง</div></div>`}).join('');
+  const ser=subs.filter(s=>by[s]).map(s=>({name:s,color:SUBJ_COLOR[s]||'#666',pts:by[s].map(r=>({y:r.pct,t:`${s} · ${(SETS.find(x=>x.id===r.set)||{title:r.set}).title} · ${r.pct.toFixed(1)}%`}))}));
+  $('#prog').innerHTML=`<div class="pgrid">${chips}</div>`+(ser.length?lineChart(ser,{label:'กราฟคะแนนร้อยละของแต่ละครั้ง'})+`<div class="plg">${ser.map(x=>`<span style="--c:${x.color}">${x.name}</span>`).join('')}<span style="--c:var(--sheet)">เส้นประ = ครึ่งหนึ่ง (50%)</span></div>`:'<p class="muted" style="margin:0">เริ่มทำข้อสอบชุดแรก แล้วกราฟพัฒนาการจะขึ้นที่นี่</p>')}
+$('#subj').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){subjSel=b.dataset.s;home()}});
+$('#sets').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)start(SETS.find(s=>s.id===b.dataset.go))});
+
+$('#lvs').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b){user.lv=b.dataset.lv;store.set('entry.user',user);home()}});
+$('#schs').addEventListener('click',e=>{const b=e.target.closest('[data-sch]');if(b){user.sch=b.dataset.sch;store.set('entry.user',user);home()}});
+
+// ---------- exam ----------
+const blank=q=>q.type==='yesno'?q.subs.map(()=>null):q.type==='order'?q.slots.map(()=>null):q.type==='pair'?[null,null]:q.type==='pick2'?[]:null;
+function start(set){ex={set,cur:0,ans:set.questions.map(blank),flag:set.questions.map(()=>false),t0:Date.now(),end:Date.now()+set.minutes*60000,left:set.minutes*60};
+  $('#exTitle').textContent=set.title;clearInterval(tick);tick=setInterval(()=>{ex.left=Math.round((ex.end-Date.now())/1000);drawTimer();if(ex.left<=0)finish()},1000);drawTimer();drawQ();show('exam')}
+function drawTimer(){if(ex.left<0)ex.left=0;const m=Math.floor(ex.left/60),s=ex.left%60;$('#timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('#timer').classList.toggle('low',ex.left<300)}
+const answered=i=>{const q=ex.set.questions[i],a=ex.ans[i];if(q.type==='pick2')return a.length===2;return Array.isArray(a)?a.every(v=>v!==null):a!==null&&a!==''};
+const lbl=(q,k)=>q.optionLabels?q.optionLabels[k]:String(k+1);
+const bubs=(arr,selFn,attr)=>arr.map((c,k)=>`<button class="opt ${selFn(k)?'sel':''}" ${attr}="${k}"><span class="bub">${k+1}</span><span>${esc(c)}</span></button>`).join('');
+function drawQ(){const q=ex.set.questions[ex.cur],i=ex.cur,a=ex.ans[i],part=ex.set.parts[q.part];let body='';
+  if(q.type==='mc4')body=bubs(q.choices,k=>a===k,'data-k');
+  if(q.type==='pick2')body=`<p class="muted" style="font-size:15px;margin:0 0 4px">เลือก 2 คำตอบ (เลือกแล้ว ${a.length}/2)</p>`+bubs(q.choices,k=>a.includes(k),'data-p');
+  if(q.type==='pair')body=['groupA','groupB'].map((g,gi)=>`<div style="font-weight:500;margin-top:12px">${esc(q[g].label)}</div>`+q[g].choices.map((c,k)=>`<button class="opt ${a[gi]===k?'sel':''}" data-g="${gi}" data-gk="${k}"><span class="bub">${k+1}</span><span>${esc(c)}</span></button>`).join('')).join('');
+  if(q.type==='yesno')body=`<table class="yn"><tr><th>ข้อ</th><th>ข้อความ</th><th>ใช่</th><th>ไม่ใช่</th></tr>${q.subs.map((s,k)=>`<tr><td class="c">${i+1}.${k+1}</td><td>${esc(s)}</td>${[true,false].map(v=>`<td class="c"><button class="bub ${a[k]===v?'sel':''}" data-sub="${k}" data-v="${v}" aria-label="${v?'ใช่':'ไม่ใช่'}">${v?1:2}</button></td>`).join('')}</tr>`).join('')}</table>`;
+  if(q.type==='order')body=`<ol class="olist">${q.options.map((o,k)=>`<li><b>${esc(lbl(q,k))}</b> ${esc(q.optionLabels?o.replace(/^[A-Z]\.\s*/,''):o)}</li>`).join('')}</ol>`+
+    `<div class="slots">${q.slots.map((s,k)=>`<label>${esc(s)}<select data-slot="${k}"><option value="">เลือก</option>${q.options.map((o,j)=>`<option value="${j}" ${a[k]===j?'selected':''}>${esc(lbl(q,j))}</option>`).join('')}</select></label>`).join('')}</div><div class="err" id="ordErr"></div>`;
+  if(q.type==='numeric')body=`<div class="num"><label for="numIn" class="muted">คำตอบ</label><input id="numIn" inputmode="decimal" value="${a??''}" placeholder="0.00"><span class="muted" style="font-size:14px">ตอบเป็นจำนวนเต็มหรือทศนิยมไม่เกิน 2 ตำแหน่ง</span></div><div class="err" id="numErr"></div>`;
+  $('#qbox').innerHTML=`<div class="qhead"><b style="color:var(--ink)">ข้อ ${i+1} / ${ex.set.questions.length}</b><span>${esc(part.name)}</span><span class="pill">${esc(q.strand)}</span></div>${q.passage?`<div class="passage">${esc(q.passage)}</div>`:''}<div class="stem">${esc(q.stem)}</div>${body}
+  <div class="nav"><button id="prev" ${i?'':'disabled'}>ข้อก่อนหน้า</button><button class="flag ${ex.flag[i]?'on':''}" id="flag">${ex.flag[i]?'เอาธงออก':'ปักธงไว้ทวน'}</button><button class="pri" id="next" style="margin-left:auto">${i<ex.set.questions.length-1?'ข้อถัดไป':'ไปหน้าส่งคำตอบ'}</button></div>`;
+  const ni=$('#numIn');if(ni)ni.addEventListener('input',()=>{const v=ni.value.trim();const ok=v===''||/^-?\d{1,7}(\.\d{0,2})?$/.test(v);$('#numErr').textContent=ok?'':'ใส่ตัวเลขได้ไม่เกิน 7 หลัก และทศนิยมไม่เกิน 2 ตำแหน่ง';ex.ans[i]=ok&&v!==''?v:null;drawGrid()});
+  document.querySelectorAll('[data-slot]').forEach(s=>s.addEventListener('change',()=>{const k=+s.dataset.slot,v=s.value===''?null:+s.value;ex.ans[i][k]=v;
+    const dup=ex.ans[i].filter(x=>x!==null).length!==new Set(ex.ans[i].filter(x=>x!==null)).size;$('#ordErr').textContent=dup?'เลือกตัวเลือกซ้ำกันอยู่ แต่ละลำดับต้องไม่ซ้ำกัน':'';drawGrid()}));
+  drawGrid()}
+function drawGrid(){$('#grid').innerHTML=ex.set.questions.map((q,i)=>`<button class="g ${answered(i)?'ans':''} ${ex.flag[i]?'flg':''} ${i===ex.cur?'cur':''}" data-i="${i}" aria-label="ข้อ ${i+1}">${i+1}</button>`).join('');
+  const n=ex.set.questions.filter((q,i)=>answered(i)).length;$('#answered').textContent=`ตอบแล้ว ${n} จาก ${ex.set.questions.length} ข้อ`}
+$('#qbox').addEventListener('click',e=>{const i=ex.cur,a=ex.ans[i],t=e.target;let b;
+  if(b=t.closest('[data-k]')){ex.ans[i]=+b.dataset.k;drawQ()}
+  else if(b=t.closest('[data-p]')){const k=+b.dataset.p;if(a.includes(k))a.splice(a.indexOf(k),1);else{if(a.length>=2)a.shift();a.push(k)}drawQ()}
+  else if(b=t.closest('[data-gk]')){a[+b.dataset.g]=+b.dataset.gk;drawQ()}
+  else if(b=t.closest('[data-sub]')){a[+b.dataset.sub]=b.dataset.v==='true';drawQ()}
+  else if(t.id==='prev'){ex.cur--;drawQ()}
+  else if(t.id==='next'){if(ex.cur<ex.set.questions.length-1){ex.cur++;drawQ()}else askSubmit()}
+  else if(t.id==='flag'){ex.flag[i]=!ex.flag[i];drawQ()}});
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){ex.cur=+b.dataset.i;drawQ();$('#qbox').scrollIntoView({block:'start'})}});
+document.addEventListener('keydown',e=>{if($('#v-exam').classList.contains('hide')||['INPUT','SELECT'].includes(e.target.tagName))return;
+  if(e.key==='ArrowRight'&&ex.cur<ex.set.questions.length-1){ex.cur++;drawQ()}if(e.key==='ArrowLeft'&&ex.cur>0){ex.cur--;drawQ()}
+  const q=ex.set.questions[ex.cur];if(q.type==='mc4'&&/^[1-5]$/.test(e.key)&&+e.key<=q.choices.length){ex.ans[ex.cur]=+e.key-1;drawQ()}});
+function askSubmit(){const miss=ex.set.questions.map((q,i)=>answered(i)?0:i+1).filter(Boolean);
+  $('#confirmMsg').textContent=miss.length?`ยังไม่ได้ตอบ ${miss.length} ข้อ (ข้อ ${miss.join(', ')}) ส่งเลยไหม`:'ตอบครบทุกข้อแล้ว ส่งคำตอบเลยไหม';$('#confirm').classList.remove('hide')}
+$('#submitBtn').addEventListener('click',askSubmit);$('#noSubmit').addEventListener('click',()=>$('#confirm').classList.add('hide'));$('#yesSubmit').addEventListener('click',finish);
+
+// ---------- scoring ----------
+// mc4 / numeric / pair / order: ถูกทั้งหมดได้เต็ม | pick2: ถูกคำตอบละครึ่ง | yesno: ถูกทุกข้อย่อยได้เต็ม ผิด 1 ข้อย่อยได้ครึ่ง
+function grade(q,a,pts){let f=0;
+  if(q.type==='mc4')f=a===q.answer?1:0;
+  else if(q.type==='numeric')f=a!=null&&Math.abs(parseFloat(a)-q.answer)<0.005?1:0;
+  else if(q.type==='pick2')f=a.filter(k=>q.answer.includes(k)).length*0.5;
+  else if(q.type==='pair'&&q.pairPts)f=q.pairPts.reduce((t,p,k)=>t+(a[k]===q.answer[k]?p:0),0);
+  else if(q.type==='pair'||q.type==='order')f=q.answer.every((v,k)=>a[k]===v)?1:0;
+  else if(q.type==='yesno'){const c=q.answer.filter((v,k)=>a[k]===v).length,n=q.answer.length;f=q.ynAll?(c===n?1:0):(c===n?1:c===n-1?0.5:0)}
+  return{r:f,pts:pts*f}}
+function finish(){clearInterval(tick);$('#confirm').classList.add('hide');
+  const res=ex.set.questions.map((q,i)=>({q,a:ex.ans[i],...grade(q,ex.ans[i],ex.set.parts[q.part].points)}));
+  const score=res.reduce((s,r)=>s+r.pts,0),secs=Math.round((Date.now()-ex.t0)/1000);
+  const h=hist();h.push({at:Date.now(),set:ex.set.id,title:ex.set.title,subject:ex.set.subject,score:+score.toFixed(2),full:fullOf(ex.set),secs,ans:ex.ans});store.set('entry.hist.'+user.name,h);
+  const full=ex.set.questions.reduce((s,q)=>s+ex.set.parts[q.part].points,0);
+  result(res,score,secs);
+  {const base=h;const same=normRows(base).filter(r=>r.subj===ex.set.subjectName&&inLv(r));const now=same[same.length-1],prev=same[same.length-2];
+   $('#rsProg').innerHTML=prev?`พัฒนาการวิชา${esc(ex.set.subjectName)}: ครั้งก่อน ${prev.pct.toFixed(1)}% → ครั้งนี้ ${now.pct.toFixed(1)}% <b class="${now.pct>=prev.pct?'up':'down'}">(${now.pct>=prev.pct?'+':''}${(now.pct-prev.pct).toFixed(1)})</b>`:`นี่คือครั้งแรกของวิชา${esc(ex.set.subjectName)} — <b>ทำชุดถัดไปอีกอย่างน้อย 1 ครั้ง</b> เพื่อวัดพัฒนาการ`}
+  $('#syncMsg').textContent='เก็บผลไว้ในเครื่องนี้'}
+function fmtAns(q,a){const none='ไม่ได้ตอบ';
+  if(q.type==='mc4')return a==null?none:`${a+1}) ${q.choices[a]}`;
+  if(q.type==='numeric')return a==null?none:a;
+  if(q.type==='pick2')return a.length?a.slice().sort().map(k=>`${k+1}) ${q.choices[k]}`).join(' และ '):none;
+  if(q.type==='pair')return`ก. ${a[0]==null?'–':a[0]+1+') '+q.groupA.choices[a[0]]}  ข. ${a[1]==null?'–':a[1]+1+') '+q.groupB.choices[a[1]]}`;
+  if(q.type==='order')return a.map(v=>v==null?'–':lbl(q,v)).join(' → ');
+  return q.subs.map((s,k)=>`${k+1}:${a[k]==null?'–':a[k]?'ใช่':'ไม่ใช่'}`).join('  ')}
+function fmtKey(q){
+  if(q.type==='mc4')return`${q.answer+1}) ${q.choices[q.answer]}`;
+  if(q.type==='numeric')return String(q.answer);
+  if(q.type==='pick2')return q.answer.map(k=>`${k+1}) ${q.choices[k]}`).join(' และ ');
+  if(q.type==='pair')return`ก. ${q.answer[0]+1}) ${q.groupA.choices[q.answer[0]]}  ข. ${q.answer[1]+1}) ${q.groupB.choices[q.answer[1]]}`;
+  if(q.type==='order')return q.answer.map(v=>lbl(q,v)).join(' → ');
+  return q.answer.map((v,k)=>`${k+1}:${v?'ใช่':'ไม่ใช่'}`).join('  ')}
+function qkey(q){const t=q.stem+'\n'+(q.explain||[]).join('\n');let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')}
+function methodsHtml(q){const M=(window.ONET_METHODS||{})[qkey(q)];
+  if(!M)return`<div style="font-weight:500;margin-top:10px">วิธีคิด</div><ol class="steps">${q.explain.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
+  const one=M.m.length===1;
+  return`<div style="font-weight:500;margin-top:10px">วิธีทำ${one?'':` (มี ${M.m.length} วิธี กดเลือกได้)`}</div>${one?'':`<div class="mtabs">${M.m.map((m,k)=>`<button type="button" class="${k?'':'on'}" data-mt="${k}">${esc(m.n)}</button>`).join('')}</div>`}
+  ${M.m.map((m,k)=>`<ol class="steps" data-mp="${k}" ${k?'hidden':''}>${m.s.map(x=>`<li>${esc(x[0])}${x[1]?`<span class="why">เพราะ ${esc(x[1])}</span>`:''}</li>`).join('')}</ol>`).join('')}
+  ${M.p?`<div class="pit"><b>จุดที่มักพลาด:</b> ${esc(M.p)}</div>`:''}`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-mt]');if(!b)return;const box=b.closest('.body');const k=b.dataset.mt;
+  box.querySelectorAll('[data-mt]').forEach(x=>x.classList.toggle('on',x===b));box.querySelectorAll('[data-mp]').forEach(x=>x.hidden=x.dataset.mp!==k)});
+let lastRes=null;
+function result(res,score,secs){lastRes=res;const full=ex.set.questions.reduce((s,q)=>s+ex.set.parts[q.part].points,0);
+  $('#rsTitle').textContent=ex.set.title;$('#rsScore').textContent=score.toFixed(2);
+  const right=res.filter(r=>r.r===1).length;$('#rsSub').textContent=`จาก ${full.toFixed(0)} คะแนน · ถูก ${right} จาก ${res.length} ข้อ · ใช้เวลา ${Math.floor(secs/60)} นาที ${secs%60} วินาที`;
+  const by={};res.forEach(r=>{const k=r.q.strand;by[k]=by[k]||{g:0,n:0};by[k].g+=r.r;by[k].n++});
+  $('#rsStrand').innerHTML='<div style="font-weight:500">ผลรายสาระ</div>'+Object.entries(by).map(([k,v])=>{const p=Math.round(v.g/v.n*100);return`<div class="strand"><div class="lb"><span>${esc(k)}</span><span>${p}%</span></div><div class="track"><i style="width:0" data-w="${p}"></i></div></div>`}).join('')
+    +(()=>{const weak=Object.entries(by).sort((a,b)=>a[1].g/a[1].n-b[1].g/b[1].n)[0];return weak&&weak[1].g<weak[1].n?`<p class="muted" style="font-size:15px;margin:10px 0 0">ควรทบทวน: ${esc(weak[0])}</p>`:''})();
+  requestAnimationFrame(()=>document.querySelectorAll('.track i').forEach(i=>i.style.width=i.dataset.w+'%'));
+  drawReview(false);show('result')}
+function drawReview(onlyWrong){$('#fAll').classList.toggle('pri',!onlyWrong);$('#fWrong').classList.toggle('pri',onlyWrong);
+  $('#review').innerHTML=lastRes.map((r,i)=>{if(onlyWrong&&r.r===1)return'';const m=r.r===1?'y':r.r>0?'p':'n';
+    return`<details class="rev" ${onlyWrong?'open':''}><summary><span class="mark ${m}">${m==='y'?'✓':m==='p'?'½':'✗'}</span><span><b>ข้อ ${i+1}</b> · <span class="muted">${esc(r.q.topic)}</span></span></summary><div class="body">
+      ${r.q.passage?`<div class="passage">${esc(r.q.passage)}</div>`:''}<div style="white-space:pre-wrap">${esc(r.q.stem)}</div>${r.q.type==='order'?'<ol class="olist">'+r.q.options.map((o,k)=>`<li><b>${esc(lbl(r.q,k))}</b> ${esc(r.q.optionLabels?o.replace(/^[A-Z]\.\s*/,''):o)}</li>`).join('')+'</ol>':''}${r.q.type==='yesno'?'<ol style="margin:6px 0">'+r.q.subs.map(s=>`<li>${esc(s)}</li>`).join('')+'</ol>':''}
+      <div class="ansline">คำตอบของคุณ: <b>${esc(fmtAns(r.q,r.a))}</b></div><div class="ansline" style="color:var(--ok)">คำตอบที่ถูก: <b>${esc(fmtKey(r.q))}</b></div>
+      ${methodsHtml(r.q)}
+      ${r.q.tip?`<div class="tip"><b>เทคนิค:</b> ${esc(r.q.tip)}</div>`:''}</div></details>`}).join('')||'<p class="muted">ถูกทุกข้อ เยี่ยมมาก</p>'}
+$('#fAll').addEventListener('click',()=>drawReview(false));$('#fWrong').addEventListener('click',()=>drawReview(true));
+$('#again').addEventListener('click',()=>start(ex.set));$('#home2').addEventListener('click',home);
+
+if(user)home();else show('login');
+}
+</script>
+</body>
+</html>
