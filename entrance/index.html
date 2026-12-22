@@ -259,11 +259,11 @@ let syncing=null,again=false,lastSync=0;
 function setSync(t){$('#syncHome').textContent=t;if(!$('#v-result').classList.contains('hide'))$('#syncMsg').textContent=t}
 async function sync(){if(!API||!user||!user.tk)return;if(syncing){again=true;return syncing}
   const u=user;setSync('กำลังบันทึกคะแนนออนไลน์…');
-  syncing=(async()=>{const r=await call({name:u.name,tk:u.tk,rows:store.get(hkey(u.name),[]).filter(x=>!x.s).map(slim)});
+  syncing=(async()=>{const body=()=>({name:u.name,tk:u.tk,rows:store.get(hkey(u.name),[]).filter(x=>!x.s).map(slim)});let r=await call(body());if(r.code==='new')r=await call({...body(),create:true});
     if(r.ok){mergeRows(u.name,r.rows);lastSync=Date.now()}
     if(user!==u)return;
     if(r.ok){if(!$('#v-home').classList.contains('hide'))home(1);setSync('บันทึกออนไลน์แล้ว เปิดเครื่องไหนก็เห็นคะแนนเดิม ใช้ชื่อและรหัสเดิม')}
-    else if(r.code==='pin'||r.code==='new'){user=null;store.set('entry.user',null);loginView(u.name,MSG.pin)}
+    else if(r.code==='pin'){user=null;store.set('entry.user',null);loginView(u.name,MSG.pin)}
     else setSync('ยังบันทึกออนไลน์ไม่ได้ คะแนนเก็บในเครื่องนี้ก่อน ระบบจะส่งให้เองเมื่อเปิดครั้งหน้า')})();
   await syncing;syncing=null;if(again){again=false;return sync()}}
 function loginView(name,msg){$('#fName').value=name||'';$('#fPin').value='';creating='';$('#loginBtn').textContent='เข้าสู่ระบบ';$('#loginErr').textContent=msg||'';show('login')}
@@ -275,8 +275,8 @@ $('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const nam
     if(btn.disabled)return;btn.disabled=true;err('');const t0=btn.textContent;btn.textContent='กำลังตรวจสอบ…';
     try{u.tk=await token(name,pin);const mk=creating===name+pin;const r=await call({name,tk:u.tk,create:mk,rows:mk?store.get(hkey(name),[]).filter(x=>!x.s).map(slim):[]});
       if(r.code==='new'){creating=name+pin;btn.textContent='สร้างชื่อใหม่ “'+name+'”';return err('ยังไม่มีชื่อนี้ในระบบ ถ้าใช้ครั้งแรก กดปุ่มอีกครั้งเพื่อสร้าง และจำรหัสไว้')}
-      if(!r.ok){btn.textContent=t0;return err(MSG[r.code]||'ระบบขัดข้อง ลองใหม่อีกครั้ง')}
-      mergeRows(name,r.rows);btn.textContent='เข้าสู่ระบบ'}finally{btn.disabled=false}}
+      if(r.code==='net'||r.code==='error'){btn.textContent='เข้าสู่ระบบ'}else if(!r.ok){btn.textContent=t0;return err(MSG[r.code]||'ระบบขัดข้อง ลองใหม่อีกครั้ง')}
+      if(r.ok)mergeRows(name,r.rows);btn.textContent='เข้าสู่ระบบ'}finally{btn.disabled=false}}
   creating='';user=u;store.set('entry.user',user);home()});
 $('#fPin').addEventListener('input',()=>{creating='';$('#loginErr').textContent='';$('#loginBtn').textContent='เข้าสู่ระบบ'});
 $('#fName').addEventListener('input',()=>{creating='';$('#loginErr').textContent='';$('#loginBtn').textContent='เข้าสู่ระบบ'});
