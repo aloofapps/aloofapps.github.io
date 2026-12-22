@@ -10731,6 +10731,6509 @@ window.EXAM_SETS=(window.EXAM_SETS||[]).concat([
   ]
  },
  {
+  "id": "EP1-ENG-01",
+  "level": "ม.1",
+  "subject": "eng",
+  "subjectName": "ภาษาอังกฤษ",
+  "title": "แนวเข้า EP ม.1 ภาษาอังกฤษ ชุดที่ 1",
+  "minutes": 90,
+  "note": "เต็ม 360 คะแนน",
+  "parts": [
+   {
+    "name": "A Vocabulary",
+    "points": 6
+   },
+   {
+    "name": "B Conversation",
+    "points": 6
+   },
+   {
+    "name": "C Grammar",
+    "points": 6
+   },
+   {
+    "name": "D Reading",
+    "points": 6
+   }
+  ],
+  "questions": [
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "Playing the violin well takes ______ practice, not just one long lesson a month.",
+    "choices": [
+     "sudden",
+     "empty",
+     "regular",
+     "silent"
+    ],
+    "answer": 2,
+    "explain": [
+     "regular = สม่ำเสมอ ตรงข้ามกับ \"เดือนละครั้ง\""
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "The path was so ______ that only one person could walk along it at a time.",
+    "choices": [
+     "steep",
+     "shallow",
+     "narrow",
+     "crowded"
+    ],
+    "answer": 2,
+    "explain": [
+     "narrow = แคบ เพราะเดินได้ทีละคน"
+    ],
+    "tip": "shallow ใช้กับน้ำตื้น"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "Please ______ your answers before you hand in the test paper.",
+    "choices": [
+     "borrow",
+     "check",
+     "waste",
+     "catch"
+    ],
+    "answer": 1,
+    "explain": [
+     "check = ตรวจทานก่อนส่งข้อสอบ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "The museum is free for children, but adults must pay an ______ fee of 100 baht.",
+    "choices": [
+     "exercise",
+     "address",
+     "entrance",
+     "excuse"
+    ],
+    "answer": 2,
+    "explain": [
+     "entrance fee = ค่าเข้าชม"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "Nan felt ______ after winning the speech contest she had prepared for all year.",
+    "choices": [
+     "guilty",
+     "bored",
+     "proud",
+     "jealous"
+    ],
+    "answer": 2,
+    "explain": [
+     "proud = ภูมิใจ เหมาะกับการชนะหลังเตรียมตัวมาทั้งปี"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Cloze",
+    "stem": "Blank (1)",
+    "choices": [
+     "attack",
+     "copy",
+     "protect",
+     "surprise"
+    ],
+    "answer": 2,
+    "explain": [
+     "protect = ปกป้องชายฝั่งจากคลื่น"
+    ],
+    "tip": "",
+    "passage": "Mangrove forests grow along the coast of Krabi. Their strong roots __(1)__ the shore from big waves and hold the mud in place. Many young fish and crabs hide among the roots, so the forest is a safe __(2)__ for them. In the past, some areas were cut down to build shrimp farms, and the number of fish __(3)__. Today, villagers and students work together to __(4)__ new trees. They hope the forest will become __(5)__ again."
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Cloze",
+    "stem": "Blank (2)",
+    "choices": [
+     "storm",
+     "noise",
+     "home",
+     "price"
+    ],
+    "answer": 2,
+    "explain": [
+     "a safe home = บ้านที่ปลอดภัยของสัตว์น้ำวัยอ่อน"
+    ],
+    "tip": "",
+    "passage": "Mangrove forests grow along the coast of Krabi. Their strong roots __(1)__ the shore from big waves and hold the mud in place. Many young fish and crabs hide among the roots, so the forest is a safe __(2)__ for them. In the past, some areas were cut down to build shrimp farms, and the number of fish __(3)__. Today, villagers and students work together to __(4)__ new trees. They hope the forest will become __(5)__ again."
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Cloze",
+    "stem": "Blank (3)",
+    "choices": [
+     "dropped",
+     "arrived",
+     "repeated",
+     "agreed"
+    ],
+    "answer": 0,
+    "explain": [
+     "dropped = ลดลง เพราะป่าถูกตัด"
+    ],
+    "tip": "",
+    "passage": "Mangrove forests grow along the coast of Krabi. Their strong roots __(1)__ the shore from big waves and hold the mud in place. Many young fish and crabs hide among the roots, so the forest is a safe __(2)__ for them. In the past, some areas were cut down to build shrimp farms, and the number of fish __(3)__. Today, villagers and students work together to __(4)__ new trees. They hope the forest will become __(5)__ again."
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Cloze",
+    "stem": "Blank (4)",
+    "choices": [
+     "sell",
+     "plant",
+     "burn",
+     "cut"
+    ],
+    "answer": 1,
+    "explain": [
+     "plant new trees = ปลูกต้นไม้ใหม่"
+    ],
+    "tip": "",
+    "passage": "Mangrove forests grow along the coast of Krabi. Their strong roots __(1)__ the shore from big waves and hold the mud in place. Many young fish and crabs hide among the roots, so the forest is a safe __(2)__ for them. In the past, some areas were cut down to build shrimp farms, and the number of fish __(3)__. Today, villagers and students work together to __(4)__ new trees. They hope the forest will become __(5)__ again."
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Cloze",
+    "stem": "Blank (5)",
+    "choices": [
+     "careless",
+     "hungry",
+     "healthy",
+     "foreign"
+    ],
+    "answer": 2,
+    "explain": [
+     "healthy = อุดมสมบูรณ์ แข็งแรง"
+    ],
+    "tip": "",
+    "passage": "Mangrove forests grow along the coast of Krabi. Their strong roots __(1)__ the shore from big waves and hold the mud in place. Many young fish and crabs hide among the roots, so the forest is a safe __(2)__ for them. In the past, some areas were cut down to build shrimp farms, and the number of fish __(3)__. Today, villagers and students work together to __(4)__ new trees. They hope the forest will become __(5)__ again."
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Offers",
+    "stem": "Waiter: Would you like anything to drink?\nCustomer: ______",
+    "choices": [
+     "Just some water, please.",
+     "Yes, I drank it yesterday.",
+     "No, it isn't.",
+     "I like to swim."
+    ],
+    "answer": 0,
+    "explain": [
+     "ตอบรับข้อเสนอด้วยการบอกสิ่งที่ต้องการ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Requests",
+    "stem": "Ploy: Could you lend me your ruler for a minute?\nTim: ______",
+    "choices": [
+     "You are welcome to come.",
+     "It is a long minute.",
+     "Yes, I lend.",
+     "Sure, here you are."
+    ],
+    "answer": 3,
+    "explain": [
+     "Sure, here you are. ใช้ตอนยื่นของให้"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Apologies",
+    "stem": "Ben: I'm so sorry I broke your pencil case.\nMay: ______ It was an old one.",
+    "choices": [
+     "Congratulations!",
+     "Never mind.",
+     "The same to you.",
+     "You're right."
+    ],
+    "answer": 1,
+    "explain": [
+     "Never mind. = ไม่เป็นไร ใช้ตอบคำขอโทษ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Directions",
+    "stem": "Tourist: Excuse me. How do I get to the night market?\nLocal: ______",
+    "choices": [
+     "Go straight and turn left at the bank.",
+     "The food there is delicious.",
+     "It opens at five every day.",
+     "You can buy a shirt there."
+    ],
+    "answer": 0,
+    "explain": [
+     "ถามทาง ต้องตอบเส้นทาง ไม่ใช่เวลาเปิดหรือสินค้า"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Invitations",
+    "stem": "Fah: Do you want to join our football team on Saturday?\nNew: ______ I have to visit my grandmother.",
+    "choices": [
+     "Yes, I'm sure I will.",
+     "I'd love to, but I can't.",
+     "It was a great match.",
+     "That's how I play."
+    ],
+    "answer": 1,
+    "explain": [
+     "มีเหตุผลที่ไปไม่ได้ตามหลัง จึงต้องปฏิเสธอย่างสุภาพ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Telephone",
+    "stem": "Blank (1)",
+    "choices": [
+     "How old are you?",
+     "Who's calling, please?",
+     "Who are you looking like?",
+     "What do you do?"
+    ],
+    "answer": 1,
+    "explain": [
+     "ประโยคถามว่าใครโทรมา คำตอบถัดไปคือ This is Mint"
+    ],
+    "tip": "",
+    "passage": "Mr. Lee: Hello. __(1)__\nMint: This is Mint, Sara's classmate. __(2)__\nMr. Lee: I'm afraid she's out at the moment. __(3)__\nMint: Yes, please. Could you tell her that our science project is due on Monday, not Wednesday?\nMr. Lee: Of course. __(4)__\nMint: Thank you very much, Mr. Lee.\nMr. Lee: __(5)__ Goodbye."
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Telephone",
+    "stem": "Blank (2)",
+    "choices": [
+     "Do you know Sara's class?",
+     "May I speak to Sara?",
+     "Is Sara a good student?",
+     "What is Sara like?"
+    ],
+    "answer": 1,
+    "explain": [
+     "ขอสายซาร่า เพราะคำตอบคือเธอไม่อยู่"
+    ],
+    "tip": "",
+    "passage": "Mr. Lee: Hello. __(1)__\nMint: This is Mint, Sara's classmate. __(2)__\nMr. Lee: I'm afraid she's out at the moment. __(3)__\nMint: Yes, please. Could you tell her that our science project is due on Monday, not Wednesday?\nMr. Lee: Of course. __(4)__\nMint: Thank you very much, Mr. Lee.\nMr. Lee: __(5)__ Goodbye."
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Telephone",
+    "stem": "Blank (3)",
+    "choices": [
+     "Did you do your homework?",
+     "Would you mind if I go out?",
+     "Could you call me a taxi?",
+     "Would you like to leave a message?"
+    ],
+    "answer": 3,
+    "explain": [
+     "Mint ตอบ Yes, please แล้วฝากข้อความ"
+    ],
+    "tip": "",
+    "passage": "Mr. Lee: Hello. __(1)__\nMint: This is Mint, Sara's classmate. __(2)__\nMr. Lee: I'm afraid she's out at the moment. __(3)__\nMint: Yes, please. Could you tell her that our science project is due on Monday, not Wednesday?\nMr. Lee: Of course. __(4)__\nMint: Thank you very much, Mr. Lee.\nMr. Lee: __(5)__ Goodbye."
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Telephone",
+    "stem": "Blank (4)",
+    "choices": [
+     "I don't know her.",
+     "Let me go, please.",
+     "She knows it already.",
+     "I'll let her know."
+    ],
+    "answer": 3,
+    "explain": [
+     "I'll let her know. = เดี๋ยวจะบอกให้"
+    ],
+    "tip": "",
+    "passage": "Mr. Lee: Hello. __(1)__\nMint: This is Mint, Sara's classmate. __(2)__\nMr. Lee: I'm afraid she's out at the moment. __(3)__\nMint: Yes, please. Could you tell her that our science project is due on Monday, not Wednesday?\nMr. Lee: Of course. __(4)__\nMint: Thank you very much, Mr. Lee.\nMr. Lee: __(5)__ Goodbye."
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Telephone",
+    "stem": "Blank (5)",
+    "choices": [
+     "Yes, please.",
+     "So do I.",
+     "You're welcome.",
+     "Not yet."
+    ],
+    "answer": 2,
+    "explain": [
+     "ตอบคำขอบคุณ"
+    ],
+    "tip": "",
+    "passage": "Mr. Lee: Hello. __(1)__\nMint: This is Mint, Sara's classmate. __(2)__\nMr. Lee: I'm afraid she's out at the moment. __(3)__\nMint: Yes, please. Could you tell her that our science project is due on Monday, not Wednesday?\nMr. Lee: Of course. __(4)__\nMint: Thank you very much, Mr. Lee.\nMr. Lee: __(5)__ Goodbye."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Tenses",
+    "stem": "Look! The monkeys ______ our lunch boxes!",
+    "choices": [
+     "are opening",
+     "have open",
+     "open",
+     "opened"
+    ],
+    "answer": 0,
+    "explain": [
+     "Look! บอกว่ากำลังเกิดขึ้น ใช้ present continuous"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Tenses",
+    "stem": "My family ______ to Trang by train two weeks ago.",
+    "choices": [
+     "went",
+     "was gone",
+     "has gone",
+     "goes"
+    ],
+    "answer": 0,
+    "explain": [
+     "two weeks ago ใช้ past simple"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Tenses",
+    "stem": "Kai ______ in Phuket since he was six years old.",
+    "choices": [
+     "is living",
+     "lives",
+     "lived",
+     "has lived"
+    ],
+    "answer": 3,
+    "explain": [
+     "since + จุดเริ่มต้น ใช้ present perfect"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Subject-verb agreement",
+    "stem": "Each of the students ______ a library card.",
+    "choices": [
+     "are having",
+     "having",
+     "has",
+     "have"
+    ],
+    "answer": 2,
+    "explain": [
+     "Each of + พหูพจน์ ใช้กริยาเอกพจน์"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Subject-verb agreement",
+    "stem": "The box of old photographs ______ under my bed.",
+    "choices": [
+     "is",
+     "are",
+     "be",
+     "were"
+    ],
+    "answer": 0,
+    "explain": [
+     "ประธานคือ The box ไม่ใช่ photographs"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Comparison",
+    "stem": "Of the three rivers on the map, this one is ______.",
+    "choices": [
+     "the longest",
+     "longer",
+     "the longer",
+     "long"
+    ],
+    "answer": 0,
+    "explain": [
+     "เทียบ 3 สิ่ง ใช้ขั้นสุด the longest"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Comparison",
+    "stem": "Today's test was not as ______ as the one last week.",
+    "choices": [
+     "most difficult",
+     "more difficult",
+     "difficulty",
+     "difficult"
+    ],
+    "answer": 3,
+    "explain": [
+     "as + คุณศัพท์ขั้นธรรมดา + as"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Quantifiers",
+    "stem": "There isn't ______ milk left in the fridge, so I'll buy some.",
+    "choices": [
+     "much",
+     "a few",
+     "many",
+     "few"
+    ],
+    "answer": 0,
+    "explain": [
+     "milk นับไม่ได้ และประโยคปฏิเสธ ใช้ much"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Prepositions",
+    "stem": "The meeting starts ______ 9 a.m. ______ Friday.",
+    "choices": [
+     "at / on",
+     "in / on",
+     "on / at",
+     "at / in"
+    ],
+    "answer": 0,
+    "explain": [
+     "at + เวลา, on + วัน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Prepositions",
+    "stem": "My sister is really good ______ drawing animals.",
+    "choices": [
+     "with",
+     "for",
+     "in",
+     "at"
+    ],
+    "answer": 3,
+    "explain": [
+     "good at + V-ing"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Modals",
+    "stem": "You ______ touch the wire. It's dangerous!",
+    "choices": [
+     "needn't",
+     "mustn't",
+     "don't have to",
+     "couldn't"
+    ],
+    "answer": 1,
+    "explain": [
+     "mustn't = ห้ามเด็ดขาด ส่วน needn't = ไม่จำเป็น"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "If-clause",
+    "stem": "If it rains tomorrow, we ______ the picnic at home.",
+    "choices": [
+     "will have",
+     "have had",
+     "had",
+     "would have"
+    ],
+    "answer": 0,
+    "explain": [
+     "เงื่อนไขแบบที่ 1: If + present simple, will + V1"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Passive voice",
+    "stem": "Rice ______ in many countries in Asia.",
+    "choices": [
+     "is growing",
+     "grew",
+     "grows by",
+     "is grown"
+    ],
+    "answer": 3,
+    "explain": [
+     "ข้าวถูกปลูก ใช้ is + V3"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Question tags",
+    "stem": "Your father doesn't drive to work, ______?",
+    "choices": [
+     "does he",
+     "is he",
+     "doesn't he",
+     "do they"
+    ],
+    "answer": 0,
+    "explain": [
+     "ประโยคหน้าเป็นปฏิเสธ ส่วนท้ายเป็นบอกเล่า"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Relative clauses",
+    "stem": "The girl ______ won first prize is my cousin.",
+    "choices": [
+     "whose",
+     "where",
+     "which",
+     "who"
+    ],
+    "answer": 3,
+    "explain": [
+     "ใช้ who แทนคนที่เป็นประธาน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Cloze grammar",
+    "stem": "Blank (1)",
+    "choices": [
+     "what",
+     "which",
+     "where",
+     "who"
+    ],
+    "answer": 1,
+    "explain": [
+     "which ขยาย nectar ซึ่งเป็นสิ่งของ และมีจุลภาคนำหน้า"
+    ],
+    "tip": "",
+    "passage": "Honey is one of the oldest foods in the world. Bees make it from nectar, __(1)__ is a sweet liquid inside flowers. A bee has to visit hundreds of flowers __(2)__ enough nectar for one trip. Back at the hive, the bees __(3)__ the nectar with their wings until it becomes thick. Honey keeps for a very long time __(4)__ it contains very little water. That is why people __(5)__ it as food and medicine for thousands of years."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Cloze grammar",
+    "stem": "Blank (2)",
+    "choices": [
+     "collects",
+     "collection",
+     "to collect",
+     "collected"
+    ],
+    "answer": 2,
+    "explain": [
+     "to + V1 บอกจุดประสงค์"
+    ],
+    "tip": "",
+    "passage": "Honey is one of the oldest foods in the world. Bees make it from nectar, __(1)__ is a sweet liquid inside flowers. A bee has to visit hundreds of flowers __(2)__ enough nectar for one trip. Back at the hive, the bees __(3)__ the nectar with their wings until it becomes thick. Honey keeps for a very long time __(4)__ it contains very little water. That is why people __(5)__ it as food and medicine for thousands of years."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Cloze grammar",
+    "stem": "Blank (3)",
+    "choices": [
+     "dries",
+     "is dried",
+     "dry",
+     "drying"
+    ],
+    "answer": 2,
+    "explain": [
+     "ประธาน the bees เป็นพหูพจน์ ใช้ dry"
+    ],
+    "tip": "",
+    "passage": "Honey is one of the oldest foods in the world. Bees make it from nectar, __(1)__ is a sweet liquid inside flowers. A bee has to visit hundreds of flowers __(2)__ enough nectar for one trip. Back at the hive, the bees __(3)__ the nectar with their wings until it becomes thick. Honey keeps for a very long time __(4)__ it contains very little water. That is why people __(5)__ it as food and medicine for thousands of years."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Cloze grammar",
+    "stem": "Blank (4)",
+    "choices": [
+     "unless",
+     "because",
+     "but",
+     "although"
+    ],
+    "answer": 1,
+    "explain": [
+     "บอกเหตุผลที่น้ำผึ้งเก็บได้นาน"
+    ],
+    "tip": "",
+    "passage": "Honey is one of the oldest foods in the world. Bees make it from nectar, __(1)__ is a sweet liquid inside flowers. A bee has to visit hundreds of flowers __(2)__ enough nectar for one trip. Back at the hive, the bees __(3)__ the nectar with their wings until it becomes thick. Honey keeps for a very long time __(4)__ it contains very little water. That is why people __(5)__ it as food and medicine for thousands of years."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Cloze grammar",
+    "stem": "Blank (5)",
+    "choices": [
+     "are using",
+     "uses",
+     "will use",
+     "have used"
+    ],
+    "answer": 3,
+    "explain": [
+     "for thousands of years ใช้ present perfect"
+    ],
+    "tip": "",
+    "passage": "Honey is one of the oldest foods in the world. Bees make it from nectar, __(1)__ is a sweet liquid inside flowers. A bee has to visit hundreds of flowers __(2)__ enough nectar for one trip. Back at the hive, the bees __(3)__ the nectar with their wings until it becomes thick. Honey keeps for a very long time __(4)__ it contains very little water. That is why people __(5)__ it as food and medicine for thousands of years."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Error identification",
+    "stem": "Which part in brackets is INCORRECT?\n[There are] many [childs] [playing] [in the park].",
+    "choices": [
+     "There are",
+     "playing",
+     "childs",
+     "in the park"
+    ],
+    "answer": 2,
+    "explain": [
+     "พหูพจน์ของ child คือ children"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Error identification",
+    "stem": "Which part in brackets is INCORRECT?\nMy brother [enjoys] [to read] comics [when] he [has] free time.",
+    "choices": [
+     "to read",
+     "has",
+     "when",
+     "enjoys"
+    ],
+    "answer": 0,
+    "explain": [
+     "enjoy + V-ing ต้องเป็น reading"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Error identification",
+    "stem": "Which part in brackets is INCORRECT?\nShe [didn't went] to school [yesterday] [because] she [was] sick.",
+    "choices": [
+     "didn't went",
+     "was",
+     "yesterday",
+     "because"
+    ],
+    "answer": 0,
+    "explain": [
+     "หลัง didn't ใช้ V1: didn't go"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Error identification",
+    "stem": "Which part in brackets is INCORRECT?\n[This] book is [more interesting] [that] the one I [read] last month.",
+    "choices": [
+     "that",
+     "read",
+     "more interesting",
+     "This"
+    ],
+    "answer": 0,
+    "explain": [
+     "ขั้นกว่าใช้ than"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Error identification",
+    "stem": "Which part in brackets is INCORRECT?\nMy uncle [is] [a] honest man, [so] everybody [trusts] him.",
+    "choices": [
+     "a",
+     "is",
+     "so",
+     "trusts"
+    ],
+    "answer": 0,
+    "explain": [
+     "honest ออกเสียงขึ้นต้นด้วยสระ ใช้ an"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "How many books can a student borrow at one time?",
+    "choices": [
+     "Only one",
+     "As many as they like",
+     "Three at most",
+     "Exactly seven"
+    ],
+    "answer": 2,
+    "explain": [
+     "up to three books = ไม่เกินสามเล่ม"
+    ],
+    "tip": "",
+    "passage": "NOTICE: SCHOOL LIBRARY\nOpening hours: Monday-Friday 7.30 a.m. - 4.30 p.m. (closed on public holidays)\n- Students may borrow up to three books at a time for seven days.\n- Books can be renewed once if no one else is waiting for them.\n- Late books: 2 baht per book per day.\n- Magazines and dictionaries must be used in the library only.\n- Food is not allowed. Water in a closed bottle is fine."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "Which item can NOT be taken home?",
+    "choices": [
+     "A renewed book",
+     "A story book",
+     "A dictionary",
+     "A science book"
+    ],
+    "answer": 2,
+    "explain": [
+     "dictionaries must be used in the library only"
+    ],
+    "tip": "",
+    "passage": "NOTICE: SCHOOL LIBRARY\nOpening hours: Monday-Friday 7.30 a.m. - 4.30 p.m. (closed on public holidays)\n- Students may borrow up to three books at a time for seven days.\n- Books can be renewed once if no one else is waiting for them.\n- Late books: 2 baht per book per day.\n- Magazines and dictionaries must be used in the library only.\n- Food is not allowed. Water in a closed bottle is fine."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Calculation from text",
+    "stem": "Nok returns two books five days late. How much must she pay?",
+    "choices": [
+     "14 baht",
+     "4 baht",
+     "10 baht",
+     "20 baht"
+    ],
+    "answer": 3,
+    "explain": [
+     "2 เล่ม × 5 วัน × 2 บาท = 20 บาท"
+    ],
+    "tip": "",
+    "passage": "NOTICE: SCHOOL LIBRARY\nOpening hours: Monday-Friday 7.30 a.m. - 4.30 p.m. (closed on public holidays)\n- Students may borrow up to three books at a time for seven days.\n- Books can be renewed once if no one else is waiting for them.\n- Late books: 2 baht per book per day.\n- Magazines and dictionaries must be used in the library only.\n- Food is not allowed. Water in a closed bottle is fine."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Vocabulary in context",
+    "stem": "What does \"renewed\" mean in this notice?",
+    "choices": [
+     "borrowed again for more time",
+     "bought by the library",
+     "thrown away",
+     "made to look new"
+    ],
+    "answer": 0,
+    "explain": [
+     "renew หนังสือ = ยืมต่อ"
+    ],
+    "tip": "",
+    "passage": "NOTICE: SCHOOL LIBRARY\nOpening hours: Monday-Friday 7.30 a.m. - 4.30 p.m. (closed on public holidays)\n- Students may borrow up to three books at a time for seven days.\n- Books can be renewed once if no one else is waiting for them.\n- Late books: 2 baht per book per day.\n- Magazines and dictionaries must be used in the library only.\n- Food is not allowed. Water in a closed bottle is fine."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Inference",
+    "stem": "When can a book NOT be renewed?",
+    "choices": [
+     "When it has never been late",
+     "When another student wants it",
+     "When it is a story book",
+     "When the library is open"
+    ],
+    "answer": 1,
+    "explain": [
+     "ต่อได้ถ้าไม่มีคนอื่นรออยู่ จึงต่อไม่ได้เมื่อมีคนรอ"
+    ],
+    "tip": "",
+    "passage": "NOTICE: SCHOOL LIBRARY\nOpening hours: Monday-Friday 7.30 a.m. - 4.30 p.m. (closed on public holidays)\n- Students may borrow up to three books at a time for seven days.\n- Books can be renewed once if no one else is waiting for them.\n- Late books: 2 baht per book per day.\n- Magazines and dictionaries must be used in the library only.\n- Food is not allowed. Water in a closed bottle is fine."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Main idea",
+    "stem": "What is the best title for this story?",
+    "choices": [
+     "How to Cook Eggs",
+     "Aida Learns to Swim",
+     "A Tractor on the Beach",
+     "Helping a Turtle Nest"
+    ],
+    "answer": 3,
+    "explain": [
+     "เรื่องเล่าการช่วยดูแลรังไข่เต่า"
+    ],
+    "tip": "",
+    "passage": "Last April, Aida and her father were walking on a quiet beach on Koh Lanta before sunrise. Suddenly, Aida saw a line of marks in the sand that looked like the track of a small tractor. At the end of the track was a large pile of sand. \"A sea turtle has laid her eggs here,\" her father whispered.\nAida wanted to dig and look, but her father stopped her. Instead, he called the marine park office. Two officers came, put a small fence around the nest and wrote down the date. \"The eggs will hatch in about two months,\" one of them said. \"Please don't use bright lights here at night. Baby turtles follow the light of the sky over the sea. Lamps can send them the wrong way.\"\nAida marked the date on her calendar. One night in June, she and many villagers stood in the dark and watched ninety tiny turtles run down to the waves. Nobody turned on a torch, not even to take a photo."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "What did Aida see first?",
+    "choices": [
+     "Two officers",
+     "A sea turtle",
+     "A small fence",
+     "Marks in the sand"
+    ],
+    "answer": 3,
+    "explain": [
+     "เห็นรอยบนทรายก่อนสิ่งอื่น"
+    ],
+    "tip": "",
+    "passage": "Last April, Aida and her father were walking on a quiet beach on Koh Lanta before sunrise. Suddenly, Aida saw a line of marks in the sand that looked like the track of a small tractor. At the end of the track was a large pile of sand. \"A sea turtle has laid her eggs here,\" her father whispered.\nAida wanted to dig and look, but her father stopped her. Instead, he called the marine park office. Two officers came, put a small fence around the nest and wrote down the date. \"The eggs will hatch in about two months,\" one of them said. \"Please don't use bright lights here at night. Baby turtles follow the light of the sky over the sea. Lamps can send them the wrong way.\"\nAida marked the date on her calendar. One night in June, she and many villagers stood in the dark and watched ninety tiny turtles run down to the waves. Nobody turned on a torch, not even to take a photo."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Inference",
+    "stem": "Why did Aida's father stop her from digging?",
+    "choices": [
+     "He wanted to go home.",
+     "The sand was too hot.",
+     "The nest belonged to him.",
+     "Digging could harm the eggs."
+    ],
+    "answer": 3,
+    "explain": [
+     "เขาเลือกโทรหาเจ้าหน้าที่แทน แปลว่าการขุดอาจทำอันตรายต่อไข่"
+    ],
+    "tip": "",
+    "passage": "Last April, Aida and her father were walking on a quiet beach on Koh Lanta before sunrise. Suddenly, Aida saw a line of marks in the sand that looked like the track of a small tractor. At the end of the track was a large pile of sand. \"A sea turtle has laid her eggs here,\" her father whispered.\nAida wanted to dig and look, but her father stopped her. Instead, he called the marine park office. Two officers came, put a small fence around the nest and wrote down the date. \"The eggs will hatch in about two months,\" one of them said. \"Please don't use bright lights here at night. Baby turtles follow the light of the sky over the sea. Lamps can send them the wrong way.\"\nAida marked the date on her calendar. One night in June, she and many villagers stood in the dark and watched ninety tiny turtles run down to the waves. Nobody turned on a torch, not even to take a photo."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Cause and effect",
+    "stem": "Why are bright lamps on the beach a problem for baby turtles?",
+    "choices": [
+     "They may go away from the sea.",
+     "They stop eating.",
+     "They cannot open their eyes.",
+     "They get too warm."
+    ],
+    "answer": 0,
+    "explain": [
+     "ลูกเต่าเดินตามแสง ไฟจะพาไปผิดทาง"
+    ],
+    "tip": "",
+    "passage": "Last April, Aida and her father were walking on a quiet beach on Koh Lanta before sunrise. Suddenly, Aida saw a line of marks in the sand that looked like the track of a small tractor. At the end of the track was a large pile of sand. \"A sea turtle has laid her eggs here,\" her father whispered.\nAida wanted to dig and look, but her father stopped her. Instead, he called the marine park office. Two officers came, put a small fence around the nest and wrote down the date. \"The eggs will hatch in about two months,\" one of them said. \"Please don't use bright lights here at night. Baby turtles follow the light of the sky over the sea. Lamps can send them the wrong way.\"\nAida marked the date on her calendar. One night in June, she and many villagers stood in the dark and watched ninety tiny turtles run down to the waves. Nobody turned on a torch, not even to take a photo."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Inference",
+    "stem": "Why did nobody use a torch in June?",
+    "choices": [
+     "The officers had taken all the torches.",
+     "They wanted the turtles to reach the sea safely.",
+     "The moon was too bright.",
+     "They had forgotten to bring one."
+    ],
+    "answer": 1,
+    "explain": [
+     "ทำตามคำขอของเจ้าหน้าที่เพื่อความปลอดภัยของลูกเต่า"
+    ],
+    "tip": "",
+    "passage": "Last April, Aida and her father were walking on a quiet beach on Koh Lanta before sunrise. Suddenly, Aida saw a line of marks in the sand that looked like the track of a small tractor. At the end of the track was a large pile of sand. \"A sea turtle has laid her eggs here,\" her father whispered.\nAida wanted to dig and look, but her father stopped her. Instead, he called the marine park office. Two officers came, put a small fence around the nest and wrote down the date. \"The eggs will hatch in about two months,\" one of them said. \"Please don't use bright lights here at night. Baby turtles follow the light of the sky over the sea. Lamps can send them the wrong way.\"\nAida marked the date on her calendar. One night in June, she and many villagers stood in the dark and watched ninety tiny turtles run down to the waves. Nobody turned on a torch, not even to take a photo."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Main idea",
+    "stem": "What is the passage mainly about?",
+    "choices": [
+     "Choosing a new phone",
+     "Why children should never use screens",
+     "How to become an eye doctor",
+     "Taking care of your eyes when using screens"
+    ],
+    "answer": 3,
+    "explain": [
+     "ทั้งเรื่องพูดถึงการดูแลตาเมื่อใช้หน้าจอ ไม่ได้ห้ามใช้"
+    ],
+    "tip": "",
+    "passage": "Many children spend several hours a day looking at a screen. Screens can be useful: we use them to study, to talk to friends and to learn new skills. However, looking at something close for a long time makes the muscles in our eyes work hard. We also blink less, so our eyes become dry.\nEye doctors often suggest the \"20-20-20 rule\". Every 20 minutes, look at something about 20 feet (6 metres) away for at least 20 seconds. This lets the eye muscles rest. Playing outdoors is helpful too. Studies have found that children who spend more time outside are less likely to become short-sighted.\nFinally, the light from a phone at bedtime can make it harder to fall asleep. It is a good idea to put your phone away an hour before you go to bed."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "According to the passage, why do our eyes become dry?",
+    "choices": [
+     "The room is too cold.",
+     "We drink too little water.",
+     "We blink less often.",
+     "The screen is dirty."
+    ],
+    "answer": 2,
+    "explain": [
+     "We also blink less, so our eyes become dry"
+    ],
+    "tip": "",
+    "passage": "Many children spend several hours a day looking at a screen. Screens can be useful: we use them to study, to talk to friends and to learn new skills. However, looking at something close for a long time makes the muscles in our eyes work hard. We also blink less, so our eyes become dry.\nEye doctors often suggest the \"20-20-20 rule\". Every 20 minutes, look at something about 20 feet (6 metres) away for at least 20 seconds. This lets the eye muscles rest. Playing outdoors is helpful too. Studies have found that children who spend more time outside are less likely to become short-sighted.\nFinally, the light from a phone at bedtime can make it harder to fall asleep. It is a good idea to put your phone away an hour before you go to bed."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Application",
+    "stem": "Which action follows the 20-20-20 rule?",
+    "choices": [
+     "Looking at a tree outside the window for 30 seconds every 20 minutes",
+     "Closing the eyes for 20 minutes",
+     "Sitting 20 centimetres from the screen",
+     "Using a phone for only 20 minutes a day"
+    ],
+    "answer": 0,
+    "explain": [
+     "มองไกลอย่างน้อย 20 วินาที ทุก 20 นาที"
+    ],
+    "tip": "",
+    "passage": "Many children spend several hours a day looking at a screen. Screens can be useful: we use them to study, to talk to friends and to learn new skills. However, looking at something close for a long time makes the muscles in our eyes work hard. We also blink less, so our eyes become dry.\nEye doctors often suggest the \"20-20-20 rule\". Every 20 minutes, look at something about 20 feet (6 metres) away for at least 20 seconds. This lets the eye muscles rest. Playing outdoors is helpful too. Studies have found that children who spend more time outside are less likely to become short-sighted.\nFinally, the light from a phone at bedtime can make it harder to fall asleep. It is a good idea to put your phone away an hour before you go to bed."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Vocabulary in context",
+    "stem": "A person who is \"short-sighted\" ______.",
+    "choices": [
+     "sleeps for a short time",
+     "cannot see at night",
+     "is not very tall",
+     "cannot see faraway things clearly"
+    ],
+    "answer": 3,
+    "explain": [
+     "short-sighted = สายตาสั้น มองไกลไม่ชัด"
+    ],
+    "tip": "",
+    "passage": "Many children spend several hours a day looking at a screen. Screens can be useful: we use them to study, to talk to friends and to learn new skills. However, looking at something close for a long time makes the muscles in our eyes work hard. We also blink less, so our eyes become dry.\nEye doctors often suggest the \"20-20-20 rule\". Every 20 minutes, look at something about 20 feet (6 metres) away for at least 20 seconds. This lets the eye muscles rest. Playing outdoors is helpful too. Studies have found that children who spend more time outside are less likely to become short-sighted.\nFinally, the light from a phone at bedtime can make it harder to fall asleep. It is a good idea to put your phone away an hour before you go to bed."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Reference",
+    "stem": "In the first paragraph, \"them\" in \"we use them to study\" refers to ______.",
+    "choices": [
+     "friends",
+     "eyes",
+     "screens",
+     "children"
+    ],
+    "answer": 2,
+    "explain": [
+     "them แทน screens ที่เพิ่งกล่าวถึง"
+    ],
+    "tip": "",
+    "passage": "Many children spend several hours a day looking at a screen. Screens can be useful: we use them to study, to talk to friends and to learn new skills. However, looking at something close for a long time makes the muscles in our eyes work hard. We also blink less, so our eyes become dry.\nEye doctors often suggest the \"20-20-20 rule\". Every 20 minutes, look at something about 20 feet (6 metres) away for at least 20 seconds. This lets the eye muscles rest. Playing outdoors is helpful too. Studies have found that children who spend more time outside are less likely to become short-sighted.\nFinally, the light from a phone at bedtime can make it harder to fall asleep. It is a good idea to put your phone away an hour before you go to bed."
+   }
+  ],
+  "tracks": [
+   "ep"
+  ]
+ },
+ {
+  "id": "EP1-SCI-01",
+  "level": "ม.1",
+  "subject": "sci",
+  "subjectName": "วิทยาศาสตร์",
+  "title": "แนวเข้า EP ม.1 Science ชุดที่ 1",
+  "minutes": 45,
+  "note": "โจทย์ภาษาอังกฤษ · เต็ม 120 คะแนน",
+  "parts": [
+   {
+    "name": "Science",
+    "points": 4
+   }
+  ],
+  "questions": [
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Scientific method",
+    "stem": "Which of these is a hypothesis?",
+    "choices": [
+     "I measured the plant with a ruler.",
+     "If a plant gets more light, it will grow taller.",
+     "The plant is 12 cm tall today.",
+     "How tall is the plant?"
+    ],
+    "answer": 1,
+    "explain": [
+     "สมมติฐานคือคำตอบที่คาดไว้และทดสอบได้ (if ... will ...)"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Variables",
+    "stem": "Mali puts equal amounts of water in three cups made of different materials and measures how fast the water cools. What is the independent variable?",
+    "choices": [
+     "The size of the thermometer",
+     "The material of the cup",
+     "The amount of water",
+     "The temperature of the room"
+    ],
+    "answer": 1,
+    "explain": [
+     "independent variable = ตัวแปรต้น คือสิ่งที่ผู้ทดลองตั้งใจเปลี่ยน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Food chain",
+    "stem": "grass → grasshopper → frog → snake\nIn this food chain, which living thing is the producer?",
+    "choices": [
+     "Grass",
+     "Grasshopper",
+     "Snake",
+     "Frog"
+    ],
+    "answer": 0,
+    "explain": [
+     "producer = ผู้ผลิต สร้างอาหารเองได้"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Food chain",
+    "stem": "grass → grasshopper → frog → snake\nIf all the frogs disappear, what will most likely happen first?",
+    "choices": [
+     "There will be more grasshoppers.",
+     "There will be more grass.",
+     "Nothing will change.",
+     "There will be more snakes."
+    ],
+    "answer": 0,
+    "explain": [
+     "ไม่มีผู้ล่า ตั๊กแตนจึงเพิ่มก่อน แล้วหญ้าจึงลดลงตามมา"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Photosynthesis",
+    "stem": "Which gas do green plants take in to make food?",
+    "choices": [
+     "Nitrogen",
+     "Carbon dioxide",
+     "Oxygen",
+     "Hydrogen"
+    ],
+    "answer": 1,
+    "explain": [
+     "การสังเคราะห์ด้วยแสงใช้คาร์บอนไดออกไซด์ น้ำ และแสง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Plant parts",
+    "stem": "What is the main job of the roots of a plant?",
+    "choices": [
+     "To take in water and minerals",
+     "To make seeds",
+     "To make most of the food",
+     "To attract insects"
+    ],
+    "answer": 0,
+    "explain": [
+     "roots = ราก ดูดน้ำและแร่ธาตุ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Digestive system",
+    "stem": "In which organ are most nutrients absorbed into the blood?",
+    "choices": [
+     "Stomach",
+     "Small intestine",
+     "Large intestine",
+     "Mouth"
+    ],
+    "answer": 1,
+    "explain": [
+     "small intestine = ลำไส้เล็ก ดูดซึมสารอาหารเป็นหลัก"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Nutrients",
+    "stem": "Which food is the best source of protein?",
+    "choices": [
+     "Lettuce",
+     "Fish",
+     "Butter",
+     "White rice"
+    ],
+    "answer": 1,
+    "explain": [
+     "protein = โปรตีน พบมากในปลา เนื้อ ไข่ ถั่ว"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Animal groups",
+    "stem": "An animal has feathers, lays eggs and keeps its body at a constant temperature. Which group does it belong to?",
+    "choices": [
+     "Reptiles",
+     "Mammals",
+     "Birds",
+     "Amphibians"
+    ],
+    "answer": 2,
+    "explain": [
+     "feathers = ขน พบเฉพาะในนก"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Relationships",
+    "stem": "A clownfish lives safely among the arms of a sea anemone and chases away animals that would eat the anemone. This relationship is called ______.",
+    "choices": [
+     "mutualism",
+     "parasitism",
+     "competition",
+     "predation"
+    ],
+    "answer": 0,
+    "explain": [
+     "mutualism = ได้ประโยชน์ทั้งสองฝ่าย"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "States of matter",
+    "stem": "Which change happens when water vapour touches a cold glass?",
+    "choices": [
+     "Condensation",
+     "Evaporation",
+     "Freezing",
+     "Melting"
+    ],
+    "answer": 0,
+    "explain": [
+     "condensation = การควบแน่น แก๊สกลายเป็นของเหลว"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "States of matter",
+    "stem": "Which statement describes a gas?",
+    "choices": [
+     "Its particles cannot move.",
+     "It has a fixed volume but no fixed shape.",
+     "It fills the whole container.",
+     "It has a fixed shape."
+    ],
+    "answer": 2,
+    "explain": [
+     "แก๊สฟุ้งเต็มภาชนะ ไม่มีรูปร่างและปริมาตรคงที่"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Separation",
+    "stem": "What is the best way to get salt from salt water?",
+    "choices": [
+     "Evaporation",
+     "Picking by hand",
+     "Filtration",
+     "Using a magnet"
+    ],
+    "answer": 0,
+    "explain": [
+     "evaporation = ระเหยน้ำออก เหลือเกลือ กรองไม่ได้เพราะเกลือละลายอยู่"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Separation",
+    "stem": "Sand, iron filings and salt are mixed together. What should you use FIRST to take out only the iron?",
+    "choices": [
+     "A magnet",
+     "A sieve",
+     "Warm water",
+     "Filter paper"
+    ],
+    "answer": 0,
+    "explain": [
+     "iron filings = ผงเหล็ก แม่เหล็กดูดได้"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Chemical change",
+    "stem": "Which of these is a chemical change?",
+    "choices": [
+     "Glass breaking",
+     "Ice melting",
+     "Sugar dissolving in water",
+     "Paper burning"
+    ],
+    "answer": 3,
+    "explain": [
+     "chemical change = การเปลี่ยนแปลงทางเคมี เกิดสารใหม่"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Properties of materials",
+    "stem": "Why are cooking pot handles often made of plastic or wood?",
+    "choices": [
+     "They do not conduct heat well.",
+     "They are magnetic.",
+     "They are transparent.",
+     "They conduct electricity well."
+    ],
+    "answer": 0,
+    "explain": [
+     "poor conductor of heat = นำความร้อนไม่ดี มือจึงไม่ร้อน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Solutions",
+    "stem": "Which will make sugar dissolve faster in a glass of water?",
+    "choices": [
+     "Using bigger lumps of sugar",
+     "Using colder water",
+     "Using less water",
+     "Using warmer water and stirring"
+    ],
+    "answer": 3,
+    "explain": [
+     "น้ำอุ่นและการคนช่วยให้ละลายเร็วขึ้น"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Forces",
+    "stem": "Two forces act on a box in opposite directions: 12 N to the right and 7 N to the left. What is the resultant force?",
+    "choices": [
+     "5 N to the right",
+     "19 N to the right",
+     "19 N to the left",
+     "5 N to the left"
+    ],
+    "answer": 0,
+    "explain": [
+     "แรงตรงข้ามกันให้ลบ: 12 − 7 = 5 N ไปทางแรงที่มากกว่า"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Friction",
+    "stem": "Which action increases friction?",
+    "choices": [
+     "Polishing a floor",
+     "Using wheels under a box",
+     "Putting oil on a door hinge",
+     "Wearing shoes with deep patterns on the soles"
+    ],
+    "answer": 3,
+    "explain": [
+     "friction = แรงเสียดทาน พื้นรองเท้ามีลายช่วยยึดเกาะ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Gravity",
+    "stem": "An astronaut has a mass of 60 kg on Earth. What is her mass on the Moon?",
+    "choices": [
+     "0 kg",
+     "60 kg",
+     "10 kg",
+     "360 kg"
+    ],
+    "answer": 1,
+    "explain": [
+     "mass (มวล) ไม่เปลี่ยน สิ่งที่เปลี่ยนคือ weight (น้ำหนัก)"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Electric circuits",
+    "stem": "Two bulbs are connected in series. What happens if one bulb is removed?",
+    "choices": [
+     "The other bulb stays the same.",
+     "The battery is charged.",
+     "The other bulb goes out.",
+     "The other bulb gets brighter."
+    ],
+    "answer": 2,
+    "explain": [
+     "series circuit = วงจรอนุกรม ขาดจุดเดียวกระแสหยุดทั้งวงจร"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Conductors",
+    "stem": "Which object will let electricity pass through it easily?",
+    "choices": [
+     "A copper coin",
+     "A dry wooden stick",
+     "A rubber band",
+     "A glass rod"
+    ],
+    "answer": 0,
+    "explain": [
+     "conductor = ตัวนำไฟฟ้า เช่น โลหะ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Light and shadow",
+    "stem": "When you move an object closer to the lamp, its shadow on the wall becomes ______.",
+    "choices": [
+     "coloured",
+     "invisible",
+     "bigger",
+     "smaller"
+    ],
+    "answer": 2,
+    "explain": [
+     "วัตถุใกล้แหล่งกำเนิดแสง บังแสงได้มากขึ้น เงาจึงใหญ่ขึ้น"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Sound",
+    "stem": "You pluck a guitar string and then press it to make the vibrating part shorter. The sound becomes ______.",
+    "choices": [
+     "louder only",
+     "silent",
+     "lower in pitch",
+     "higher in pitch"
+    ],
+    "answer": 3,
+    "explain": [
+     "สายสั้นลงสั่นเร็วขึ้น เสียงจึงสูงขึ้น (pitch = ระดับเสียง)"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Day and night",
+    "stem": "What causes day and night?",
+    "choices": [
+     "The Earth spinning on its axis",
+     "Clouds covering the sky",
+     "The Moon blocking the Sun",
+     "The Earth moving around the Sun"
+    ],
+    "answer": 0,
+    "explain": [
+     "โลกหมุนรอบตัวเอง (rotation) ทำให้เกิดกลางวันกลางคืน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Moon phases",
+    "stem": "About how long does it take from one full moon to the next?",
+    "choices": [
+     "One day",
+     "One month",
+     "One week",
+     "One year"
+    ],
+    "answer": 1,
+    "explain": [
+     "ประมาณ 29.5 วัน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Eclipses",
+    "stem": "During a lunar eclipse, which order is correct?",
+    "choices": [
+     "Sun - Moon - Earth",
+     "Earth - Sun - Moon",
+     "Moon - Sun - Earth",
+     "Sun - Earth - Moon"
+    ],
+    "answer": 3,
+    "explain": [
+     "lunar eclipse = จันทรุปราคา โลกอยู่กลาง เงาโลกบังดวงจันทร์"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Rocks",
+    "stem": "Which kind of rock often contains fossils?",
+    "choices": [
+     "Igneous rock",
+     "Sedimentary rock",
+     "Volcanic glass",
+     "Melted rock"
+    ],
+    "answer": 1,
+    "explain": [
+     "sedimentary rock = หินตะกอน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Water cycle",
+    "stem": "What gives the energy that drives the water cycle?",
+    "choices": [
+     "Volcanoes",
+     "The wind",
+     "The Moon",
+     "The Sun"
+    ],
+    "answer": 3,
+    "explain": [
+     "ดวงอาทิตย์ทำให้น้ำระเหย"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Wind",
+    "stem": "Why does a sea breeze blow towards the land during the day?",
+    "choices": [
+     "The sea heats up faster than the land.",
+     "The Earth stops spinning.",
+     "The land heats up faster than the sea.",
+     "The Moon pulls the air."
+    ],
+    "answer": 2,
+    "explain": [
+     "กลางวันพื้นดินร้อนเร็วกว่า อากาศเหนือดินลอยขึ้น อากาศจากทะเลจึงพัดเข้ามาแทน"
+    ],
+    "tip": ""
+   }
+  ],
+  "tracks": [
+   "ep"
+  ]
+ },
+ {
+  "id": "EP1-MATH-01",
+  "level": "ม.1",
+  "subject": "math",
+  "subjectName": "คณิตศาสตร์",
+  "title": "แนวเข้า EP ม.1 Mathematics ชุดที่ 1",
+  "minutes": 45,
+  "note": "โจทย์ภาษาอังกฤษ · เต็ม 120 คะแนน",
+  "parts": [
+   {
+    "name": "Mathematics",
+    "points": 4
+   }
+  ],
+  "questions": [
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Factors and multiples",
+    "stem": "What is the greatest common factor (GCF) of 84 and 126?",
+    "choices": [
+     "21",
+     "252",
+     "42",
+     "14"
+    ],
+    "answer": 2,
+    "explain": [
+     "84 = 2² × 3 × 7",
+     "126 = 2 × 3² × 7",
+     "GCF = 2 × 3 × 7 = 42"
+    ],
+    "tip": "GCF = ห.ร.ม."
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Factors and multiples",
+    "stem": "Bus A leaves every 12 minutes and bus B leaves every 18 minutes. They leave together at 8.00 a.m. When will they next leave together?",
+    "choices": [
+     "9.00 a.m.",
+     "8.30 a.m.",
+     "11.36 a.m.",
+     "8.36 a.m."
+    ],
+    "answer": 3,
+    "explain": [
+     "LCM ของ 12 และ 18 คือ 36",
+     "8.00 + 36 นาที = 8.36"
+    ],
+    "tip": "LCM = ค.ร.น."
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Fractions",
+    "stem": "What is 2/3 + 3/4?",
+    "choices": [
+     "1 1/12",
+     "5/12",
+     "5/7",
+     "1 5/12"
+    ],
+    "answer": 3,
+    "explain": [
+     "8/12 + 9/12 = 17/12",
+     "= 1 5/12"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Fractions",
+    "stem": "Nina ate 1/4 of a pizza and Tom ate 1/3 of the REMAINING pizza. What fraction of the pizza was left?",
+    "choices": [
+     "2/3",
+     "1/4",
+     "1/2",
+     "5/12"
+    ],
+    "answer": 2,
+    "explain": [
+     "เหลือ 3/4 หลังนินากิน",
+     "ทอมกิน 1/3 ของ 3/4 = 1/4",
+     "เหลือ 3/4 − 1/4 = 1/2"
+    ],
+    "tip": "remaining = ส่วนที่เหลือ"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Decimals",
+    "stem": "A ribbon 7.5 m long is cut into pieces of 0.25 m. How many pieces are there?",
+    "choices": [
+     "30",
+     "300",
+     "3",
+     "28"
+    ],
+    "answer": 0,
+    "explain": [
+     "7.5 ÷ 0.25 = 750 ÷ 25 = 30"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Order of operations",
+    "stem": "Work out 48 ÷ (2 + 6) × 3 − 5.",
+    "choices": [
+     "13",
+     "67",
+     "1",
+     "−3"
+    ],
+    "answer": 0,
+    "explain": [
+     "วงเล็บ: 2 + 6 = 8",
+     "48 ÷ 8 = 6 แล้ว 6 × 3 = 18",
+     "18 − 5 = 13"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Percentage",
+    "stem": "A jacket costs 1,200 baht. It is on sale at a 35% discount. What is the sale price?",
+    "choices": [
+     "1,165 baht",
+     "420 baht",
+     "780 baht",
+     "840 baht"
+    ],
+    "answer": 2,
+    "explain": [
+     "ราคาขาย = 65% ของ 1,200",
+     "= 780 บาท"
+    ],
+    "tip": "discount = ส่วนลด"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Percentage",
+    "stem": "A shop sold a bag for 720 baht and made a 20% profit. What was the cost price?",
+    "choices": [
+     "700 baht",
+     "600 baht",
+     "576 baht",
+     "864 baht"
+    ],
+    "answer": 1,
+    "explain": [
+     "720 คือ 120% ของทุน",
+     "720 ÷ 1.2 = 600"
+    ],
+    "tip": "cost price = ต้นทุน, profit = กำไร"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Ratio",
+    "stem": "The ratio of boys to girls in a club is 5 : 3. There are 12 more boys than girls. How many students are in the club?",
+    "choices": [
+     "30",
+     "18",
+     "96",
+     "48"
+    ],
+    "answer": 3,
+    "explain": [
+     "ต่างกัน 2 ส่วน = 12 คน → 1 ส่วน = 6",
+     "รวม 8 ส่วน = 48 คน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Ratio",
+    "stem": "A drink is made from syrup and water in the ratio 2 : 7. How much water is needed for 300 mL of syrup?",
+    "choices": [
+     "1,050 mL",
+     "600 mL",
+     "305 mL",
+     "2,100 mL"
+    ],
+    "answer": 0,
+    "explain": [
+     "300 ÷ 2 = 150",
+     "150 × 7 = 1,050 mL"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Unit rate",
+    "stem": "4 notebooks cost 72 baht. How much do 7 notebooks cost?",
+    "choices": [
+     "504 baht",
+     "108 baht",
+     "144 baht",
+     "126 baht"
+    ],
+    "answer": 3,
+    "explain": [
+     "เล่มละ 72 ÷ 4 = 18 บาท",
+     "7 × 18 = 126 บาท"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Speed",
+    "stem": "A van travels at 80 km/h for 2 hours 15 minutes. How far does it go?",
+    "choices": [
+     "215 km",
+     "180 km",
+     "160 km",
+     "172 km"
+    ],
+    "answer": 1,
+    "explain": [
+     "2 ชั่วโมง 15 นาที = 2.25 ชั่วโมง",
+     "80 × 2.25 = 180 km"
+    ],
+    "tip": "15 นาที = 0.25 ชั่วโมง ไม่ใช่ 0.15"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Equations",
+    "stem": "If 3x − 7 = 20, what is the value of x?",
+    "choices": [
+     "13",
+     "4",
+     "9",
+     "27"
+    ],
+    "answer": 2,
+    "explain": [
+     "3x = 27",
+     "x = 9"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Word problems",
+    "stem": "Ann is 4 years older than Bee. The sum of their ages is 26. How old is Ann?",
+    "choices": [
+     "13",
+     "22",
+     "15",
+     "11"
+    ],
+    "answer": 2,
+    "explain": [
+     "บี + (บี + 4) = 26 → บี = 11",
+     "แอนอายุ 15 ปี"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Patterns",
+    "stem": "What is the next number in the pattern 3, 7, 15, 31, ...?",
+    "choices": [
+     "62",
+     "47",
+     "63",
+     "55"
+    ],
+    "answer": 2,
+    "explain": [
+     "คูณ 2 แล้วบวก 1",
+     "31 × 2 + 1 = 63"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Place value",
+    "stem": "Which number is the same as 5 tens + 3 tenths + 7 thousandths?",
+    "choices": [
+     "50.037",
+     "5.307",
+     "50.307",
+     "50.37"
+    ],
+    "answer": 2,
+    "explain": [
+     "5 tens = 50, 3 tenths = 0.3, 7 thousandths = 0.007"
+    ],
+    "tip": "tenths = ส่วนสิบ, thousandths = ส่วนพัน"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Estimation",
+    "stem": "Round 47,586 to the nearest hundred.",
+    "choices": [
+     "47,500",
+     "48,000",
+     "47,600",
+     "47,590"
+    ],
+    "answer": 2,
+    "explain": [
+     "หลักสิบคือ 8 ปัดขึ้น ได้ 47,600"
+    ],
+    "tip": "round to the nearest hundred = ปัดเป็นจำนวนเต็มร้อย"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Area",
+    "stem": "A rectangle has a perimeter of 38 cm and a width of 7 cm. What is its area?",
+    "choices": [
+     "133 cm²",
+     "62 cm²",
+     "266 cm²",
+     "84 cm²"
+    ],
+    "answer": 3,
+    "explain": [
+     "ยาว + กว้าง = 19 → ยาว 12 cm",
+     "พื้นที่ 12 × 7 = 84 cm²"
+    ],
+    "tip": "perimeter = ความยาวรอบรูป"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Area",
+    "stem": "What is the area of a triangle with a base of 16 cm and a height of 9 cm?",
+    "choices": [
+     "144 cm²",
+     "25 cm²",
+     "72 cm²",
+     "36 cm²"
+    ],
+    "answer": 2,
+    "explain": [
+     "½ × 16 × 9 = 72"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Circles",
+    "stem": "A circular pond has a diameter of 14 m. What is its circumference? (Use π = 22/7)",
+    "choices": [
+     "44 m",
+     "88 m",
+     "154 m",
+     "22 m"
+    ],
+    "answer": 0,
+    "explain": [
+     "เส้นรอบวง = πd = 22/7 × 14 = 44 m"
+    ],
+    "tip": "circumference = เส้นรอบวง ส่วน 154 คือพื้นที่"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Volume",
+    "stem": "A fish tank is 60 cm long, 30 cm wide and 40 cm high. How many litres of water does it hold when it is half full?",
+    "choices": [
+     "18 litres",
+     "3.6 litres",
+     "72 litres",
+     "36 litres"
+    ],
+    "answer": 3,
+    "explain": [
+     "60 × 30 × 40 = 72,000 cm³ = 72 ลิตร",
+     "ครึ่งหนึ่ง = 36 ลิตร"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Angles",
+    "stem": "Two angles of a triangle are 48° and 67°. What is the size of the third angle?",
+    "choices": [
+     "115°",
+     "245°",
+     "75°",
+     "65°"
+    ],
+    "answer": 3,
+    "explain": [
+     "180 − 48 − 67 = 65°"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Angles",
+    "stem": "The hands of a clock show 4 o'clock. What is the smaller angle between them?",
+    "choices": [
+     "150°",
+     "60°",
+     "90°",
+     "120°"
+    ],
+    "answer": 3,
+    "explain": [
+     "1 ช่องชั่วโมง = 30°",
+     "4 × 30 = 120°"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Quadrilaterals",
+    "stem": "Which quadrilateral ALWAYS has four equal sides?",
+    "choices": [
+     "Rhombus",
+     "Trapezium",
+     "Rectangle",
+     "Kite"
+    ],
+    "answer": 0,
+    "explain": [
+     "rhombus = สี่เหลี่ยมขนมเปียกปูน ด้านยาวเท่ากันทุกด้าน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Units",
+    "stem": "A plank is 2.4 m long. A piece of 85 cm is cut off. How long is the remaining piece?",
+    "choices": [
+     "165 cm",
+     "160 cm",
+     "155 cm",
+     "239 cm"
+    ],
+    "answer": 2,
+    "explain": [
+     "2.4 m = 240 cm",
+     "240 − 85 = 155 cm"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Scale",
+    "stem": "On a map with a scale of 1 : 50,000, two temples are 6 cm apart. What is the real distance?",
+    "choices": [
+     "30 km",
+     "300 m",
+     "3 km",
+     "0.3 km"
+    ],
+    "answer": 2,
+    "explain": [
+     "6 × 50,000 = 300,000 cm",
+     "= 3,000 m = 3 km"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Average",
+    "stem": "The mean of four numbers is 15. Three of them are 12, 18 and 20. What is the fourth number?",
+    "choices": [
+     "10",
+     "60",
+     "16",
+     "15"
+    ],
+    "answer": 0,
+    "explain": [
+     "ผลรวม 15 × 4 = 60",
+     "60 − 50 = 10"
+    ],
+    "tip": "mean = ค่าเฉลี่ย"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Probability",
+    "stem": "A bag has 3 red, 5 blue and 2 green balls. One ball is taken at random. What is the probability that it is NOT blue?",
+    "choices": [
+     "5/8",
+     "1/5",
+     "1/2",
+     "3/10"
+    ],
+    "answer": 2,
+    "explain": [
+     "ไม่ใช่สีน้ำเงิน 5 จาก 10 ลูก = 1/2"
+    ],
+    "tip": "at random = โดยสุ่ม"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Reading data",
+    "stem": "Visitors to a museum: Mon 120, Tue 95, Wed 140, Thu 85, Fri 160. How many more people came on the busiest day than on the quietest day?",
+    "choices": [
+     "245",
+     "40",
+     "65",
+     "75"
+    ],
+    "answer": 3,
+    "explain": [
+     "มากสุด 160 น้อยสุด 85",
+     "160 − 85 = 75"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Counting",
+    "stem": "Lin has 4 shirts and 3 pairs of trousers. How many different outfits can she make?",
+    "choices": [
+     "24",
+     "12",
+     "9",
+     "7"
+    ],
+    "answer": 1,
+    "explain": [
+     "4 × 3 = 12 ชุด"
+    ],
+    "tip": "outfit = ชุดเสื้อผ้า"
+   }
+  ],
+  "tracks": [
+   "ep"
+  ]
+ },
+ {
+  "id": "EP4-SCI-01",
+  "level": "ม.4",
+  "subject": "sci",
+  "subjectName": "วิทยาศาสตร์",
+  "title": "แนวเข้า EP ม.4 Science ชุดที่ 1",
+  "minutes": 45,
+  "note": "โจทย์ภาษาอังกฤษ · เต็ม 15 คะแนน",
+  "parts": [
+   {
+    "name": "Science",
+    "points": 1
+   }
+  ],
+  "questions": [
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Cell organelles",
+    "stem": "In which organelle does most aerobic respiration take place?",
+    "choices": [
+     "Vacuole",
+     "Ribosome",
+     "Mitochondrion",
+     "Chloroplast"
+    ],
+    "answer": 2,
+    "explain": [
+     "ไมโทคอนเดรียเป็นแหล่งสร้างพลังงาน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Genetics",
+    "stem": "In mice, black fur (B) is dominant over white fur (b). Two black mice have a white baby. What are the genotypes of the parents?",
+    "choices": [
+     "BB and Bb",
+     "BB and BB",
+     "Bb and Bb",
+     "bb and bb"
+    ],
+    "answer": 2,
+    "explain": [
+     "ลูก bb ต้องได้ b จากพ่อและแม่คนละตัว ทั้งคู่สีดำจึงเป็น Bb"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Circulatory system",
+    "stem": "Which blood vessel carries oxygenated blood from the lungs back to the heart?",
+    "choices": [
+     "Pulmonary artery",
+     "Pulmonary vein",
+     "Aorta",
+     "Vena cava"
+    ],
+    "answer": 1,
+    "explain": [
+     "pulmonary vein เป็นหลอดเลือดดำที่มีออกซิเจนสูง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Ecology",
+    "stem": "In a food chain, a plant contains 10,000 kJ of energy. About how much energy reaches the secondary consumer if 10% is passed on at each step?",
+    "choices": [
+     "100 kJ",
+     "10 kJ",
+     "1,000 kJ",
+     "9,000 kJ"
+    ],
+    "answer": 0,
+    "explain": [
+     "ผู้บริโภคอันดับ 1 ได้ 1,000 kJ อันดับ 2 ได้ 100 kJ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Osmosis",
+    "stem": "A piece of potato is placed in a very salty solution. What happens after an hour?",
+    "choices": [
+     "It becomes harder because water enters the cells.",
+     "Its mass increases.",
+     "It becomes soft because water leaves the cells.",
+     "Nothing changes."
+    ],
+    "answer": 2,
+    "explain": [
+     "osmosis: น้ำออกจากเซลล์ไปยังสารละลายที่เข้มข้นกว่า"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Atomic structure",
+    "stem": "An atom has 11 protons, 12 neutrons and 11 electrons. What is its mass number?",
+    "choices": [
+     "11",
+     "12",
+     "23",
+     "34"
+    ],
+    "answer": 2,
+    "explain": [
+     "เลขมวล = โปรตอน + นิวตรอน = 11 + 12 = 23"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Balancing equations",
+    "stem": "Which equation is correctly balanced?",
+    "choices": [
+     "2H₂ + 2O₂ → 2H₂O",
+     "2H₂ + O₂ → 2H₂O",
+     "H₂ + O₂ → H₂O",
+     "H₂ + O₂ → 2H₂O"
+    ],
+    "answer": 1,
+    "explain": [
+     "นับอะตอมสองข้าง: H 4 = 4 และ O 2 = 2"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Reactions",
+    "stem": "Hydrochloric acid reacts with magnesium. Which gas is given off?",
+    "choices": [
+     "Oxygen",
+     "Hydrogen",
+     "Carbon dioxide",
+     "Chlorine"
+    ],
+    "answer": 1,
+    "explain": [
+     "กรด + โลหะ → เกลือ + แก๊สไฮโดรเจน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Concentration",
+    "stem": "20 g of sugar is dissolved in 80 g of water. What is the concentration by mass?",
+    "choices": [
+     "25%",
+     "80%",
+     "40%",
+     "20%"
+    ],
+    "answer": 3,
+    "explain": [
+     "20 ÷ (20 + 80) × 100 = 20%"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Motion",
+    "stem": "A car speeds up from rest to 20 m/s in 5 s. What is its average acceleration?",
+    "choices": [
+     "15 m/s²",
+     "4 m/s²",
+     "100 m/s²",
+     "25 m/s²"
+    ],
+    "answer": 1,
+    "explain": [
+     "a = (20 − 0) ÷ 5 = 4 m/s²"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Work and power",
+    "stem": "A machine does 6,000 J of work in 30 s. What is its power?",
+    "choices": [
+     "5,970 W",
+     "200 W",
+     "20 W",
+     "180,000 W"
+    ],
+    "answer": 1,
+    "explain": [
+     "P = W ÷ t = 6,000 ÷ 30 = 200 W"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Ohm's law",
+    "stem": "A current of 0.5 A flows through a 24 Ω resistor. What is the voltage across it?",
+    "choices": [
+     "24.5 V",
+     "48 V",
+     "12 V",
+     "6 V"
+    ],
+    "answer": 2,
+    "explain": [
+     "V = IR = 0.5 × 24 = 12 V"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Heat transfer",
+    "stem": "A metal spoon left in hot soup becomes hot at the handle. How was the heat transferred along the spoon?",
+    "choices": [
+     "Evaporation",
+     "Conduction",
+     "Convection",
+     "Radiation"
+    ],
+    "answer": 1,
+    "explain": [
+     "conduction = การนำความร้อนผ่านตัวกลางของแข็ง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Earth's structure",
+    "stem": "Which layer of the Earth is liquid?",
+    "choices": [
+     "Crust",
+     "Upper part of the mantle",
+     "Outer core",
+     "Inner core"
+    ],
+    "answer": 2,
+    "explain": [
+     "แก่นโลกชั้นนอกเป็นของเหลว"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Astronomy",
+    "stem": "On which date is the day longest in the northern hemisphere?",
+    "choices": [
+     "About 22 December",
+     "About 23 September",
+     "About 21 June",
+     "About 21 March"
+    ],
+    "answer": 2,
+    "explain": [
+     "summer solstice = ครีษมายัน"
+    ],
+    "tip": ""
+   }
+  ],
+  "tracks": [
+   "ep"
+  ]
+ },
+ {
+  "id": "EP4-MATH-01",
+  "level": "ม.4",
+  "subject": "math",
+  "subjectName": "คณิตศาสตร์",
+  "title": "แนวเข้า EP ม.4 Mathematics ชุดที่ 1",
+  "minutes": 45,
+  "note": "โจทย์ภาษาอังกฤษ · เต็ม 15 คะแนน",
+  "parts": [
+   {
+    "name": "Mathematics",
+    "points": 1
+   }
+  ],
+  "questions": [
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Powers and roots",
+    "stem": "Simplify √72 − √18.",
+    "choices": [
+     "6√2",
+     "3√2",
+     "9√2",
+     "√54"
+    ],
+    "answer": 1,
+    "explain": [
+     "√72 = 6√2 และ √18 = 3√2",
+     "6√2 − 3√2 = 3√2"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Powers and roots",
+    "stem": "What is the value of (2³ × 2⁴) ÷ 2⁵?",
+    "choices": [
+     "128",
+     "2",
+     "4",
+     "8"
+    ],
+    "answer": 2,
+    "explain": [
+     "2^(3 + 4 − 5) = 2² = 4"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Factorising",
+    "stem": "Which expression is equal to x² − 5x − 14?",
+    "choices": [
+     "(x − 7)(x + 2)",
+     "(x − 7)(x − 2)",
+     "(x + 7)(x − 2)",
+     "(x − 14)(x + 1)"
+    ],
+    "answer": 0,
+    "explain": [
+     "หาเลขคูณได้ −14 บวกได้ −5 คือ −7 และ 2"
+    ],
+    "tip": "factorise = แยกตัวประกอบ"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Quadratic equations",
+    "stem": "What are the solutions of x² − 6x + 5 = 0?",
+    "choices": [
+     "x = −1 or x = 5",
+     "x = −1 or x = −5",
+     "x = 1 or x = 5",
+     "x = 2 or x = 3"
+    ],
+    "answer": 2,
+    "explain": [
+     "(x − 1)(x − 5) = 0"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Simultaneous equations",
+    "stem": "Adult tickets cost 80 baht and child tickets cost 50 baht. 30 tickets were sold for 1,950 baht. How many adult tickets were sold?",
+    "choices": [
+     "18",
+     "20",
+     "12",
+     "15"
+    ],
+    "answer": 3,
+    "explain": [
+     "a + c = 30 และ 80a + 50c = 1,950",
+     "30a = 450 → a = 15"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Inequalities",
+    "stem": "How many integers x satisfy −3 < 2x + 1 ≤ 9?",
+    "choices": [
+     "6",
+     "4",
+     "5",
+     "7"
+    ],
+    "answer": 0,
+    "explain": [
+     "−4 < 2x ≤ 8 → −2 < x ≤ 4",
+     "x = −1, 0, 1, 2, 3, 4 รวม 6 จำนวน"
+    ],
+    "tip": "integer = จำนวนเต็ม"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Linear graphs",
+    "stem": "What is the gradient of the line 3x + 2y = 12?",
+    "choices": [
+     "3/2",
+     "−3/2",
+     "−2/3",
+     "6"
+    ],
+    "answer": 1,
+    "explain": [
+     "2y = −3x + 12 → y = −(3/2)x + 6"
+    ],
+    "tip": "gradient = ความชัน"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Pythagoras",
+    "stem": "A ladder 13 m long leans against a wall. Its foot is 5 m from the wall. How high up the wall does it reach?",
+    "choices": [
+     "8 m",
+     "√194 m",
+     "12 m",
+     "18 m"
+    ],
+    "answer": 2,
+    "explain": [
+     "√(13² − 5²) = √144 = 12 m"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Trigonometry",
+    "stem": "In a right-angled triangle, the side opposite angle A is 6 cm and the hypotenuse is 10 cm. What is cos A?",
+    "choices": [
+     "4/5",
+     "3/4",
+     "3/5",
+     "5/4"
+    ],
+    "answer": 0,
+    "explain": [
+     "ด้านประชิด = √(100 − 36) = 8",
+     "cos A = 8/10 = 4/5"
+    ],
+    "tip": "hypotenuse = ด้านตรงข้ามมุมฉาก"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Volume",
+    "stem": "A cone has a radius of 6 cm and a height of 10 cm. What is its volume in terms of π?",
+    "choices": [
+     "60π cm³",
+     "360π cm³",
+     "120π cm³",
+     "20π cm³"
+    ],
+    "answer": 2,
+    "explain": [
+     "⅓ × π × 36 × 10 = 120π"
+    ],
+    "tip": "cone = กรวย"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Similarity",
+    "stem": "Two similar triangles have corresponding sides of 4 cm and 10 cm. The area of the smaller one is 12 cm². What is the area of the larger one?",
+    "choices": [
+     "30 cm²",
+     "75 cm²",
+     "48 cm²",
+     "120 cm²"
+    ],
+    "answer": 1,
+    "explain": [
+     "อัตราส่วนด้าน 10/4 = 5/2",
+     "อัตราส่วนพื้นที่ 25/4 → 12 × 25/4 = 75"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Circle theorems",
+    "stem": "AB is a diameter of a circle and C is a point on the circle. If angle BAC = 28°, what is angle ABC?",
+    "choices": [
+     "56°",
+     "152°",
+     "62°",
+     "28°"
+    ],
+    "answer": 2,
+    "explain": [
+     "มุมในครึ่งวงกลม ACB = 90°",
+     "180 − 90 − 28 = 62°"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Statistics",
+    "stem": "What is the median of 7, 3, 9, 4, 12, 9?",
+    "choices": [
+     "9",
+     "8",
+     "7",
+     "7 1/3"
+    ],
+    "answer": 1,
+    "explain": [
+     "เรียง 3, 4, 7, 9, 9, 12",
+     "(7 + 9) ÷ 2 = 8"
+    ],
+    "tip": "median = มัธยฐาน"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Probability",
+    "stem": "Two fair dice are rolled. What is the probability that the sum is 9?",
+    "choices": [
+     "1/12",
+     "1/6",
+     "1/9",
+     "4/9"
+    ],
+    "answer": 2,
+    "explain": [
+     "(3,6) (4,5) (5,4) (6,3) = 4 แบบ",
+     "4/36 = 1/9"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Probability",
+    "stem": "A box has 4 red and 6 blue pens. Two pens are taken without replacement. What is the probability that both are red?",
+    "choices": [
+     "2/15",
+     "4/25",
+     "2/5",
+     "1/5"
+    ],
+    "answer": 0,
+    "explain": [
+     "4/10 × 3/9 = 12/90 = 2/15"
+    ],
+    "tip": "without replacement = หยิบแล้วไม่ใส่คืน"
+   }
+  ],
+  "tracks": [
+   "ep"
+  ]
+ },
+ {
+  "id": "EP1-ENG-02",
+  "level": "ม.1",
+  "subject": "eng",
+  "subjectName": "ภาษาอังกฤษ",
+  "title": "แนวเข้า EP ม.1 ภาษาอังกฤษ ชุดที่ 2",
+  "minutes": 90,
+  "note": "เต็ม 360 คะแนน",
+  "parts": [
+   {
+    "name": "A Vocabulary",
+    "points": 6
+   },
+   {
+    "name": "B Conversation",
+    "points": 6
+   },
+   {
+    "name": "C Grammar",
+    "points": 6
+   },
+   {
+    "name": "D Reading",
+    "points": 6
+   }
+  ],
+  "questions": [
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "The bridge was ______ last year, so buses can cross it safely now.",
+    "choices": [
+     "repaired",
+     "refused",
+     "removed",
+     "reminded"
+    ],
+    "answer": 0,
+    "explain": [
+     "repaired = ซ่อมแล้ว รถจึงข้ามได้ปลอดภัย"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "It's ______ to say \"excuse me\" before you walk between two people who are talking.",
+    "choices": [
+     "lazy",
+     "polite",
+     "selfish",
+     "noisy"
+    ],
+    "answer": 1,
+    "explain": [
+     "polite = สุภาพ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "The recipe says we should ______ the sugar and butter until they are smooth.",
+    "choices": [
+     "weigh down",
+     "mix",
+     "throw",
+     "spill"
+    ],
+    "answer": 1,
+    "explain": [
+     "mix = ผสมให้เข้ากัน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "Scientists have ______ a new kind of frog in the southern forest.",
+    "choices": [
+     "invented",
+     "discovered",
+     "invited",
+     "pretended"
+    ],
+    "answer": 1,
+    "explain": [
+     "discover = ค้นพบสิ่งที่มีอยู่แล้ว ส่วน invent = ประดิษฐ์"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "The desert is an extremely ______ place; it may not rain there for years.",
+    "choices": [
+     "deep",
+     "humid",
+     "dry",
+     "busy"
+    ],
+    "answer": 2,
+    "explain": [
+     "dry = แห้งแล้ง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Cloze",
+    "stem": "Blank (1)",
+    "choices": [
+     "competition",
+     "passenger",
+     "vacation",
+     "recipe"
+    ],
+    "answer": 0,
+    "explain": [
+     "competition = การแข่งขัน มีทีมและกรรมการ"
+    ],
+    "tip": "",
+    "passage": "Every year our school holds a robot __(1)__. Teams from grade 6 build small robots that can move and pick up objects. This year my team had a serious __(2)__ : our robot kept turning left instead of going straight. We __(3)__ the wheels carefully and found that one of them was loose. After we fixed it, the robot worked __(4)__. We didn't win, but the judges __(5)__ us for not giving up."
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Cloze",
+    "stem": "Blank (2)",
+    "choices": [
+     "problem",
+     "holiday",
+     "answer",
+     "present"
+    ],
+    "answer": 0,
+    "explain": [
+     "problem = ปัญหา หุ่นยนต์เลี้ยวซ้ายตลอด"
+    ],
+    "tip": "",
+    "passage": "Every year our school holds a robot __(1)__. Teams from grade 6 build small robots that can move and pick up objects. This year my team had a serious __(2)__ : our robot kept turning left instead of going straight. We __(3)__ the wheels carefully and found that one of them was loose. After we fixed it, the robot worked __(4)__. We didn't win, but the judges __(5)__ us for not giving up."
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Cloze",
+    "stem": "Blank (3)",
+    "choices": [
+     "painted",
+     "ignored",
+     "examined",
+     "forgot"
+    ],
+    "answer": 2,
+    "explain": [
+     "examined = ตรวจดูอย่างละเอียด"
+    ],
+    "tip": "",
+    "passage": "Every year our school holds a robot __(1)__. Teams from grade 6 build small robots that can move and pick up objects. This year my team had a serious __(2)__ : our robot kept turning left instead of going straight. We __(3)__ the wheels carefully and found that one of them was loose. After we fixed it, the robot worked __(4)__. We didn't win, but the judges __(5)__ us for not giving up."
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Cloze",
+    "stem": "Blank (4)",
+    "choices": [
+     "perfectly",
+     "sadly",
+     "rarely",
+     "loudly"
+    ],
+    "answer": 0,
+    "explain": [
+     "worked perfectly = ทำงานได้ดีเยี่ยมหลังซ่อม"
+    ],
+    "tip": "",
+    "passage": "Every year our school holds a robot __(1)__. Teams from grade 6 build small robots that can move and pick up objects. This year my team had a serious __(2)__ : our robot kept turning left instead of going straight. We __(3)__ the wheels carefully and found that one of them was loose. After we fixed it, the robot worked __(4)__. We didn't win, but the judges __(5)__ us for not giving up."
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Cloze",
+    "stem": "Blank (5)",
+    "choices": [
+     "punished",
+     "teased",
+     "blamed",
+     "praised"
+    ],
+    "answer": 3,
+    "explain": [
+     "praised = ชมเชยที่ไม่ยอมแพ้"
+    ],
+    "tip": "",
+    "passage": "Every year our school holds a robot __(1)__. Teams from grade 6 build small robots that can move and pick up objects. This year my team had a serious __(2)__ : our robot kept turning left instead of going straight. We __(3)__ the wheels carefully and found that one of them was loose. After we fixed it, the robot worked __(4)__. We didn't win, but the judges __(5)__ us for not giving up."
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Shopping",
+    "stem": "Shop assistant: Can I help you?\nCustomer: ______ I'm just looking.",
+    "choices": [
+     "Yes, a size M, please.",
+     "No, thank you.",
+     "You're welcome.",
+     "That's expensive."
+    ],
+    "answer": 1,
+    "explain": [
+     "I'm just looking = แค่เดินดู จึงปฏิเสธอย่างสุภาพ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Health",
+    "stem": "Teacher: You don't look well. What's the matter?\nStudent: ______",
+    "choices": [
+     "I look at the board.",
+     "I'm very well, thanks.",
+     "It doesn't matter.",
+     "I have a stomachache."
+    ],
+    "answer": 3,
+    "explain": [
+     "What's the matter? = เป็นอะไรไป ตอบอาการ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Wishes",
+    "stem": "Gun: I have my piano exam this afternoon.\nEve: ______",
+    "choices": [
+     "Good luck!",
+     "Well done!",
+     "Bless you!",
+     "Happy birthday!"
+    ],
+    "answer": 0,
+    "explain": [
+     "ยังไม่ได้สอบ จึงอวยพร Good luck ส่วน Well done ใช้หลังทำสำเร็จ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Permission",
+    "stem": "Nam: Do you mind if I open the window?\nTeacher: ______ It's quite hot in here.",
+    "choices": [
+     "Not at all.",
+     "I don't open it.",
+     "Yes, I do.",
+     "No, you can't."
+    ],
+    "answer": 0,
+    "explain": [
+     "Do you mind...? ถ้าอนุญาตตอบ Not at all"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Opinions",
+    "stem": "A: What did you think of the film?\nB: ______",
+    "choices": [
+     "It was a bit too long.",
+     "I went by bus.",
+     "With my cousins.",
+     "It starts at six."
+    ],
+    "answer": 0,
+    "explain": [
+     "ถามความเห็น ต้องตอบความรู้สึกต่อหนัง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Travel",
+    "stem": "Blank (1)",
+    "choices": [
+     "How can I help you?",
+     "What's your job?",
+     "How are you going?",
+     "Who's next to you?"
+    ],
+    "answer": 0,
+    "explain": [
+     "ประโยคที่พนักงานใช้ทักลูกค้า"
+    ],
+    "tip": "",
+    "passage": "Clerk: Good morning. __(1)__\nPam: I'd like two tickets to Surat Thani, please.\nClerk: __(2)__\nPam: Return, please. We're coming back on Sunday.\nClerk: That's 480 baht altogether.\nPam: Here's 500 baht. __(3)__\nClerk: At 10.15, from platform 2.\nPam: __(4)__\nClerk: About three hours. Here are your tickets and your change.\nPam: Thanks a lot.\nClerk: __(5)__"
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Travel",
+    "stem": "Blank (2)",
+    "choices": [
+     "Window or door?",
+     "Cash or tickets?",
+     "Today or yesterday?",
+     "Single or return?"
+    ],
+    "answer": 3,
+    "explain": [
+     "Pam ตอบ Return, please จึงถามเที่ยวเดียวหรือไปกลับ"
+    ],
+    "tip": "",
+    "passage": "Clerk: Good morning. __(1)__\nPam: I'd like two tickets to Surat Thani, please.\nClerk: __(2)__\nPam: Return, please. We're coming back on Sunday.\nClerk: That's 480 baht altogether.\nPam: Here's 500 baht. __(3)__\nClerk: At 10.15, from platform 2.\nPam: __(4)__\nClerk: About three hours. Here are your tickets and your change.\nPam: Thanks a lot.\nClerk: __(5)__"
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Travel",
+    "stem": "Blank (3)",
+    "choices": [
+     "What time do you finish work?",
+     "What time does the train leave?",
+     "Where did you buy it?",
+     "How often do trains stop?"
+    ],
+    "answer": 1,
+    "explain": [
+     "คำตอบคือเวลาและชานชาลา"
+    ],
+    "tip": "",
+    "passage": "Clerk: Good morning. __(1)__\nPam: I'd like two tickets to Surat Thani, please.\nClerk: __(2)__\nPam: Return, please. We're coming back on Sunday.\nClerk: That's 480 baht altogether.\nPam: Here's 500 baht. __(3)__\nClerk: At 10.15, from platform 2.\nPam: __(4)__\nClerk: About three hours. Here are your tickets and your change.\nPam: Thanks a lot.\nClerk: __(5)__"
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Travel",
+    "stem": "Blank (4)",
+    "choices": [
+     "How much is it?",
+     "How far is the platform?",
+     "How long does it take?",
+     "How many seats are there?"
+    ],
+    "answer": 2,
+    "explain": [
+     "คำตอบคือประมาณสามชั่วโมง ถามระยะเวลา"
+    ],
+    "tip": "",
+    "passage": "Clerk: Good morning. __(1)__\nPam: I'd like two tickets to Surat Thani, please.\nClerk: __(2)__\nPam: Return, please. We're coming back on Sunday.\nClerk: That's 480 baht altogether.\nPam: Here's 500 baht. __(3)__\nClerk: At 10.15, from platform 2.\nPam: __(4)__\nClerk: About three hours. Here are your tickets and your change.\nPam: Thanks a lot.\nClerk: __(5)__"
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Travel",
+    "stem": "Blank (5)",
+    "choices": [
+     "Welcome home!",
+     "Have a nice trip!",
+     "Get well soon!",
+     "Nice to meet you."
+    ],
+    "answer": 1,
+    "explain": [
+     "อวยพรผู้เดินทาง"
+    ],
+    "tip": "",
+    "passage": "Clerk: Good morning. __(1)__\nPam: I'd like two tickets to Surat Thani, please.\nClerk: __(2)__\nPam: Return, please. We're coming back on Sunday.\nClerk: That's 480 baht altogether.\nPam: Here's 500 baht. __(3)__\nClerk: At 10.15, from platform 2.\nPam: __(4)__\nClerk: About three hours. Here are your tickets and your change.\nPam: Thanks a lot.\nClerk: __(5)__"
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Tenses",
+    "stem": "While Dad ______ dinner, the lights went out.",
+    "choices": [
+     "has cooked",
+     "is cooking",
+     "cooked",
+     "was cooking"
+    ],
+    "answer": 3,
+    "explain": [
+     "เหตุการณ์ยาวกำลังดำเนินอยู่ แล้วไฟดับแทรก ใช้ past continuous"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Tenses",
+    "stem": "I ______ this film three times already.",
+    "choices": [
+     "see",
+     "saw",
+     "have seen",
+     "am seeing"
+    ],
+    "answer": 2,
+    "explain": [
+     "already กับจำนวนครั้งถึงปัจจุบัน ใช้ present perfect"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Tenses",
+    "stem": "The sun ______ in the east.",
+    "choices": [
+     "has risen",
+     "rises",
+     "rose",
+     "is rising"
+    ],
+    "answer": 1,
+    "explain": [
+     "ความจริงทั่วไป ใช้ present simple"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Subject-verb agreement",
+    "stem": "Everybody in my class ______ singing.",
+    "choices": [
+     "liking",
+     "like",
+     "likes",
+     "are liking"
+    ],
+    "answer": 2,
+    "explain": [
+     "Everybody ใช้กริยาเอกพจน์"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Articles",
+    "stem": "My aunt works as ______ engineer at ______ airport near our town.",
+    "choices": [
+     "the / an",
+     "an / a",
+     "a / the",
+     "an / the"
+    ],
+    "answer": 3,
+    "explain": [
+     "engineer ขึ้นต้นเสียงสระใช้ an ส่วนสนามบินใกล้เมืองเราเจาะจงใช้ the"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Comparison",
+    "stem": "My bag is much ______ than yours because it's full of books.",
+    "choices": [
+     "more heavy",
+     "heavier",
+     "heavy",
+     "heaviest"
+    ],
+    "answer": 1,
+    "explain": [
+     "heavy → heavier และ much ใช้ขยายขั้นกว่าได้"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Adverbs",
+    "stem": "The old man spoke so ______ that we could hardly hear him.",
+    "choices": [
+     "quietly",
+     "quietness",
+     "quieter",
+     "quiet"
+    ],
+    "answer": 0,
+    "explain": [
+     "ขยายกริยา spoke ใช้ adverb"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Pronouns",
+    "stem": "These shoes aren't mine. I think they are ______.",
+    "choices": [
+     "hers",
+     "she",
+     "herself",
+     "her"
+    ],
+    "answer": 0,
+    "explain": [
+     "หลัง are ไม่มีนาม ใช้ possessive pronoun: hers"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Gerunds and infinitives",
+    "stem": "Mum promised ______ us to the water park.",
+    "choices": [
+     "took",
+     "taking",
+     "take",
+     "to take"
+    ],
+    "answer": 3,
+    "explain": [
+     "promise + to V1"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Gerunds and infinitives",
+    "stem": "Thank you for ______ me with my homework.",
+    "choices": [
+     "helping",
+     "to help",
+     "helped",
+     "help"
+    ],
+    "answer": 0,
+    "explain": [
+     "หลังบุพบท for ใช้ V-ing"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Modals",
+    "stem": "Tan isn't at school today. He ______ be ill.",
+    "choices": [
+     "can't",
+     "might",
+     "mustn't",
+     "shouldn't"
+    ],
+    "answer": 1,
+    "explain": [
+     "might be = อาจจะป่วย เป็นการคาดเดา"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "If-clause",
+    "stem": "If I ______ a bird, I would fly over the islands.",
+    "choices": [
+     "am",
+     "have been",
+     "will be",
+     "were"
+    ],
+    "answer": 3,
+    "explain": [
+     "เงื่อนไขแบบที่ 2 สมมติไม่จริง ใช้ were"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Passive voice",
+    "stem": "This temple ______ more than 200 years ago.",
+    "choices": [
+     "has built",
+     "was built",
+     "is built",
+     "built"
+    ],
+    "answer": 1,
+    "explain": [
+     "วัดถูกสร้างในอดีต ใช้ was + V3"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Indirect questions",
+    "stem": "Could you tell me where ______?",
+    "choices": [
+     "does the toilet",
+     "is the toilet",
+     "the toilet does",
+     "the toilet is"
+    ],
+    "answer": 3,
+    "explain": [
+     "ในประโยคคำถามซ้อน เรียงประธานก่อนกริยา"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Connectors",
+    "stem": "______ it was raining hard, the players kept playing.",
+    "choices": [
+     "Unless",
+     "Although",
+     "Because",
+     "So"
+    ],
+    "answer": 1,
+    "explain": [
+     "ความขัดแย้ง ใช้ Although"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Cloze grammar",
+    "stem": "Blank (1)",
+    "choices": [
+     "that",
+     "as",
+     "which",
+     "than"
+    ],
+    "answer": 0,
+    "explain": [
+     "โครงสร้าง so + adj + that"
+    ],
+    "tip": "",
+    "passage": "A volcano is an opening in the Earth's surface. Deep under the ground, it is so hot __(1)__ rock melts. This melted rock __(2)__ magma. When the pressure becomes too high, magma __(3)__ up through the opening. After it reaches the surface, we call it lava. Lava can destroy everything in __(4)__ way, but it also has a good side. When it cools and breaks down, the soil becomes rich, so farmers often choose __(5)__ near volcanoes."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Cloze grammar",
+    "stem": "Blank (2)",
+    "choices": [
+     "calls",
+     "is called",
+     "is calling",
+     "called"
+    ],
+    "answer": 1,
+    "explain": [
+     "หินถูกเรียกว่า magma ใช้ passive"
+    ],
+    "tip": "",
+    "passage": "A volcano is an opening in the Earth's surface. Deep under the ground, it is so hot __(1)__ rock melts. This melted rock __(2)__ magma. When the pressure becomes too high, magma __(3)__ up through the opening. After it reaches the surface, we call it lava. Lava can destroy everything in __(4)__ way, but it also has a good side. When it cools and breaks down, the soil becomes rich, so farmers often choose __(5)__ near volcanoes."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Cloze grammar",
+    "stem": "Blank (3)",
+    "choices": [
+     "moves",
+     "to move",
+     "move",
+     "moving"
+    ],
+    "answer": 0,
+    "explain": [
+     "magma นับไม่ได้ ใช้กริยาเอกพจน์"
+    ],
+    "tip": "",
+    "passage": "A volcano is an opening in the Earth's surface. Deep under the ground, it is so hot __(1)__ rock melts. This melted rock __(2)__ magma. When the pressure becomes too high, magma __(3)__ up through the opening. After it reaches the surface, we call it lava. Lava can destroy everything in __(4)__ way, but it also has a good side. When it cools and breaks down, the soil becomes rich, so farmers often choose __(5)__ near volcanoes."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Cloze grammar",
+    "stem": "Blank (4)",
+    "choices": [
+     "their",
+     "its",
+     "it's",
+     "it"
+    ],
+    "answer": 1,
+    "explain": [
+     "its = ของมัน (lava) ส่วน it's = it is"
+    ],
+    "tip": "",
+    "passage": "A volcano is an opening in the Earth's surface. Deep under the ground, it is so hot __(1)__ rock melts. This melted rock __(2)__ magma. When the pressure becomes too high, magma __(3)__ up through the opening. After it reaches the surface, we call it lava. Lava can destroy everything in __(4)__ way, but it also has a good side. When it cools and breaks down, the soil becomes rich, so farmers often choose __(5)__ near volcanoes."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Cloze grammar",
+    "stem": "Blank (5)",
+    "choices": [
+     "live",
+     "living",
+     "to live",
+     "lived"
+    ],
+    "answer": 2,
+    "explain": [
+     "choose + to V1"
+    ],
+    "tip": "",
+    "passage": "A volcano is an opening in the Earth's surface. Deep under the ground, it is so hot __(1)__ rock melts. This melted rock __(2)__ magma. When the pressure becomes too high, magma __(3)__ up through the opening. After it reaches the surface, we call it lava. Lava can destroy everything in __(4)__ way, but it also has a good side. When it cools and breaks down, the soil becomes rich, so farmers often choose __(5)__ near volcanoes."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Error identification",
+    "stem": "Which part in brackets is INCORRECT?\nThe information [that] you [gave] me yesterday [were] very [useful].",
+    "choices": [
+     "gave",
+     "that",
+     "were",
+     "useful"
+    ],
+    "answer": 2,
+    "explain": [
+     "information นับไม่ได้ ใช้ was"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Error identification",
+    "stem": "Which part in brackets is INCORRECT?\nWe [have visited] Ayutthaya [last year] [with] our [classmates].",
+    "choices": [
+     "with",
+     "classmates",
+     "last year",
+     "have visited"
+    ],
+    "answer": 3,
+    "explain": [
+     "last year ใช้ past simple: visited"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Error identification",
+    "stem": "Which part in brackets is INCORRECT?\nMy little sister is [afraid] [from] dogs, so she [never] goes [near] them.",
+    "choices": [
+     "afraid",
+     "never",
+     "near",
+     "from"
+    ],
+    "answer": 3,
+    "explain": [
+     "afraid of"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Error identification",
+    "stem": "Which part in brackets is INCORRECT?\n[How many] money [do] you need [to buy] [a new] bicycle?",
+    "choices": [
+     "do",
+     "to buy",
+     "a new",
+     "How many"
+    ],
+    "answer": 3,
+    "explain": [
+     "money นับไม่ได้ ใช้ How much"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Error identification",
+    "stem": "Which part in brackets is INCORRECT?\nTom runs [fast], but his brother runs [more faster] [than] [him].",
+    "choices": [
+     "fast",
+     "him",
+     "more faster",
+     "than"
+    ],
+    "answer": 2,
+    "explain": [
+     "faster เป็นขั้นกว่าแล้ว ห้ามใส่ more ซ้ำ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Purpose",
+    "stem": "Why did Coach Dan write this email?",
+    "choices": [
+     "To invite parents to a party",
+     "To cancel a lesson",
+     "To give details about a trip",
+     "To sell swimming caps"
+    ],
+    "answer": 2,
+    "explain": [
+     "แจ้งรายละเอียดการเดินทาง"
+    ],
+    "tip": "",
+    "passage": "From: Coach Dan\nTo: Swimming Club members\nSubject: Saturday's trip\n\nDear swimmers,\nOur trip to the provincial pool is this Saturday, 14 June. The bus leaves the school gate at 7.45 a.m., so please arrive 15 minutes early. We will be back at about 3 p.m.\nBring: your swimsuit, a cap, a towel, sun cream and a bottle of water. Lunch is provided, so you don't need to bring money for food. If you can't eat some kinds of food, tell me by Thursday.\nParents must sign the form and return it by Wednesday. Without the form, you cannot get on the bus.\nSee you soon,\nCoach Dan"
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "What time should the swimmers arrive at the school gate?",
+    "choices": [
+     "7.30 a.m.",
+     "7.45 a.m.",
+     "8.00 a.m.",
+     "3.00 p.m."
+    ],
+    "answer": 0,
+    "explain": [
+     "รถออก 7.45 ให้มาก่อน 15 นาที = 7.30"
+    ],
+    "tip": "",
+    "passage": "From: Coach Dan\nTo: Swimming Club members\nSubject: Saturday's trip\n\nDear swimmers,\nOur trip to the provincial pool is this Saturday, 14 June. The bus leaves the school gate at 7.45 a.m., so please arrive 15 minutes early. We will be back at about 3 p.m.\nBring: your swimsuit, a cap, a towel, sun cream and a bottle of water. Lunch is provided, so you don't need to bring money for food. If you can't eat some kinds of food, tell me by Thursday.\nParents must sign the form and return it by Wednesday. Without the form, you cannot get on the bus.\nSee you soon,\nCoach Dan"
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "What must be done first?",
+    "choices": [
+     "Getting on the bus",
+     "Eating lunch",
+     "Returning the signed form",
+     "Telling the coach about food"
+    ],
+    "answer": 2,
+    "explain": [
+     "ใบอนุญาตส่งวันพุธ ก่อนแจ้งเรื่องอาหารวันพฤหัส"
+    ],
+    "tip": "",
+    "passage": "From: Coach Dan\nTo: Swimming Club members\nSubject: Saturday's trip\n\nDear swimmers,\nOur trip to the provincial pool is this Saturday, 14 June. The bus leaves the school gate at 7.45 a.m., so please arrive 15 minutes early. We will be back at about 3 p.m.\nBring: your swimsuit, a cap, a towel, sun cream and a bottle of water. Lunch is provided, so you don't need to bring money for food. If you can't eat some kinds of food, tell me by Thursday.\nParents must sign the form and return it by Wednesday. Without the form, you cannot get on the bus.\nSee you soon,\nCoach Dan"
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "Which item do the swimmers NOT need?",
+    "choices": [
+     "A cap",
+     "Money for lunch",
+     "A towel",
+     "Sun cream"
+    ],
+    "answer": 1,
+    "explain": [
+     "Lunch is provided จึงไม่ต้องนำเงินค่าอาหาร"
+    ],
+    "tip": "",
+    "passage": "From: Coach Dan\nTo: Swimming Club members\nSubject: Saturday's trip\n\nDear swimmers,\nOur trip to the provincial pool is this Saturday, 14 June. The bus leaves the school gate at 7.45 a.m., so please arrive 15 minutes early. We will be back at about 3 p.m.\nBring: your swimsuit, a cap, a towel, sun cream and a bottle of water. Lunch is provided, so you don't need to bring money for food. If you can't eat some kinds of food, tell me by Thursday.\nParents must sign the form and return it by Wednesday. Without the form, you cannot get on the bus.\nSee you soon,\nCoach Dan"
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Inference",
+    "stem": "What will happen if a student forgets the form?",
+    "choices": [
+     "He or she will miss the trip.",
+     "The bus will wait until noon.",
+     "The coach will sign it.",
+     "He or she will pay more."
+    ],
+    "answer": 0,
+    "explain": [
+     "ไม่มีใบอนุญาตขึ้นรถไม่ได้ จึงไม่ได้ไป"
+    ],
+    "tip": "",
+    "passage": "From: Coach Dan\nTo: Swimming Club members\nSubject: Saturday's trip\n\nDear swimmers,\nOur trip to the provincial pool is this Saturday, 14 June. The bus leaves the school gate at 7.45 a.m., so please arrive 15 minutes early. We will be back at about 3 p.m.\nBring: your swimsuit, a cap, a towel, sun cream and a bottle of water. Lunch is provided, so you don't need to bring money for food. If you can't eat some kinds of food, tell me by Thursday.\nParents must sign the form and return it by Wednesday. Without the form, you cannot get on the bus.\nSee you soon,\nCoach Dan"
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Main idea",
+    "stem": "Why does the writer call these ants \"farmers\"?",
+    "choices": [
+     "They sell leaves.",
+     "They grow their own food.",
+     "They keep flies.",
+     "They live near farms."
+    ],
+    "answer": 1,
+    "explain": [
+     "มดปลูกเชื้อราไว้กินเอง"
+    ],
+    "tip": "",
+    "passage": "Leafcutter ants live in the forests of Central and South America. At first, people thought these ants ate the leaves that they carried. In fact, they are farmers. The ants cut leaves into small pieces and take them to underground rooms. There, they chew the leaves and use them to grow a special fungus. The fungus is the food of the whole nest.\nThe work is shared. The largest ants guard the nest. Middle-sized ants cut and carry leaves, and the smallest ones look after the fungus garden. Tiny ants sometimes ride on the leaves to protect the carriers from flies.\nA single nest can hold millions of ants, and it may be as wide as a classroom. Although farmers dislike these ants because they damage crops, the ants dig up and mix the soil, which helps forest plants to grow."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "What do leafcutter ants eat?",
+    "choices": [
+     "Soil",
+     "A fungus",
+     "Fresh leaves",
+     "Flies"
+    ],
+    "answer": 1,
+    "explain": [
+     "The fungus is the food of the whole nest"
+    ],
+    "tip": "",
+    "passage": "Leafcutter ants live in the forests of Central and South America. At first, people thought these ants ate the leaves that they carried. In fact, they are farmers. The ants cut leaves into small pieces and take them to underground rooms. There, they chew the leaves and use them to grow a special fungus. The fungus is the food of the whole nest.\nThe work is shared. The largest ants guard the nest. Middle-sized ants cut and carry leaves, and the smallest ones look after the fungus garden. Tiny ants sometimes ride on the leaves to protect the carriers from flies.\nA single nest can hold millions of ants, and it may be as wide as a classroom. Although farmers dislike these ants because they damage crops, the ants dig up and mix the soil, which helps forest plants to grow."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "Which ants take care of the garden?",
+    "choices": [
+     "The middle-sized ants",
+     "The largest ants",
+     "The ants that guard the nest",
+     "The smallest ants"
+    ],
+    "answer": 3,
+    "explain": [
+     "the smallest ones look after the fungus garden"
+    ],
+    "tip": "",
+    "passage": "Leafcutter ants live in the forests of Central and South America. At first, people thought these ants ate the leaves that they carried. In fact, they are farmers. The ants cut leaves into small pieces and take them to underground rooms. There, they chew the leaves and use them to grow a special fungus. The fungus is the food of the whole nest.\nThe work is shared. The largest ants guard the nest. Middle-sized ants cut and carry leaves, and the smallest ones look after the fungus garden. Tiny ants sometimes ride on the leaves to protect the carriers from flies.\nA single nest can hold millions of ants, and it may be as wide as a classroom. Although farmers dislike these ants because they damage crops, the ants dig up and mix the soil, which helps forest plants to grow."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Vocabulary in context",
+    "stem": "The word \"guard\" is closest in meaning to ______.",
+    "choices": [
+     "leave",
+     "clean",
+     "build",
+     "protect"
+    ],
+    "answer": 3,
+    "explain": [
+     "guard = เฝ้าปกป้อง"
+    ],
+    "tip": "",
+    "passage": "Leafcutter ants live in the forests of Central and South America. At first, people thought these ants ate the leaves that they carried. In fact, they are farmers. The ants cut leaves into small pieces and take them to underground rooms. There, they chew the leaves and use them to grow a special fungus. The fungus is the food of the whole nest.\nThe work is shared. The largest ants guard the nest. Middle-sized ants cut and carry leaves, and the smallest ones look after the fungus garden. Tiny ants sometimes ride on the leaves to protect the carriers from flies.\nA single nest can hold millions of ants, and it may be as wide as a classroom. Although farmers dislike these ants because they damage crops, the ants dig up and mix the soil, which helps forest plants to grow."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Author's view",
+    "stem": "Which statement is true according to the last paragraph?",
+    "choices": [
+     "The ants can be both harmful and helpful.",
+     "The ants are only a problem.",
+     "Farmers like the ants very much.",
+     "The ants never leave the classroom."
+    ],
+    "answer": 0,
+    "explain": [
+     "ทำลายพืชผล แต่ช่วยพลิกดินให้ป่า"
+    ],
+    "tip": "",
+    "passage": "Leafcutter ants live in the forests of Central and South America. At first, people thought these ants ate the leaves that they carried. In fact, they are farmers. The ants cut leaves into small pieces and take them to underground rooms. There, they chew the leaves and use them to grow a special fungus. The fungus is the food of the whole nest.\nThe work is shared. The largest ants guard the nest. Middle-sized ants cut and carry leaves, and the smallest ones look after the fungus garden. Tiny ants sometimes ride on the leaves to protect the carriers from flies.\nA single nest can hold millions of ants, and it may be as wide as a classroom. Although farmers dislike these ants because they damage crops, the ants dig up and mix the soil, which helps forest plants to grow."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Reading data",
+    "stem": "How do most students go to school?",
+    "choices": [
+     "On foot",
+     "By bicycle",
+     "By bus",
+     "By car"
+    ],
+    "answer": 2,
+    "explain": [
+     "มากที่สุดคือรถเมล์ 14 คน"
+    ],
+    "tip": "",
+    "passage": "The table shows how 40 students in Grade 6/1 travel to school.\n\nBy bus: 14 students\nBy car: 10 students\nBy motorcycle with a parent: 8 students\nBy bicycle: 5 students\nOn foot: 3 students\n\nKru Ann wants more students to walk or cycle because it is good for their health and makes less traffic. Next month she will start a \"Walking Bus\": children who live near one another will walk to school together with two parents."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Reading data",
+    "stem": "How many students travel without using a motor vehicle?",
+    "choices": [
+     "32",
+     "3",
+     "8",
+     "5"
+    ],
+    "answer": 2,
+    "explain": [
+     "จักรยาน 5 + เดิน 3 = 8 คน"
+    ],
+    "tip": "",
+    "passage": "The table shows how 40 students in Grade 6/1 travel to school.\n\nBy bus: 14 students\nBy car: 10 students\nBy motorcycle with a parent: 8 students\nBy bicycle: 5 students\nOn foot: 3 students\n\nKru Ann wants more students to walk or cycle because it is good for their health and makes less traffic. Next month she will start a \"Walking Bus\": children who live near one another will walk to school together with two parents."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Inference",
+    "stem": "What is a \"Walking Bus\"?",
+    "choices": [
+     "A new kind of bicycle",
+     "A group of children walking together",
+     "A bus that drives slowly",
+     "A bus for parents"
+    ],
+    "answer": 1,
+    "explain": [
+     "เด็กที่บ้านใกล้กันเดินมาพร้อมผู้ปกครองสองคน"
+    ],
+    "tip": "",
+    "passage": "The table shows how 40 students in Grade 6/1 travel to school.\n\nBy bus: 14 students\nBy car: 10 students\nBy motorcycle with a parent: 8 students\nBy bicycle: 5 students\nOn foot: 3 students\n\nKru Ann wants more students to walk or cycle because it is good for their health and makes less traffic. Next month she will start a \"Walking Bus\": children who live near one another will walk to school together with two parents."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "What is one reason for Kru Ann's plan?",
+    "choices": [
+     "To make lessons shorter",
+     "To reduce traffic",
+     "To save the bus company money",
+     "To sell bicycles"
+    ],
+    "answer": 1,
+    "explain": [
+     "makes less traffic = ลดการจราจร"
+    ],
+    "tip": "",
+    "passage": "The table shows how 40 students in Grade 6/1 travel to school.\n\nBy bus: 14 students\nBy car: 10 students\nBy motorcycle with a parent: 8 students\nBy bicycle: 5 students\nOn foot: 3 students\n\nKru Ann wants more students to walk or cycle because it is good for their health and makes less traffic. Next month she will start a \"Walking Bus\": children who live near one another will walk to school together with two parents."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Inference",
+    "stem": "Who can join the Walking Bus most easily?",
+    "choices": [
+     "A teacher with a car",
+     "A student who lives in another province",
+     "A bus driver",
+     "A student who lives close to classmates"
+    ],
+    "answer": 3,
+    "explain": [
+     "เหมาะกับเด็กที่บ้านอยู่ใกล้กัน"
+    ],
+    "tip": "",
+    "passage": "The table shows how 40 students in Grade 6/1 travel to school.\n\nBy bus: 14 students\nBy car: 10 students\nBy motorcycle with a parent: 8 students\nBy bicycle: 5 students\nOn foot: 3 students\n\nKru Ann wants more students to walk or cycle because it is good for their health and makes less traffic. Next month she will start a \"Walking Bus\": children who live near one another will walk to school together with two parents."
+   }
+  ],
+  "tracks": [
+   "ep"
+  ]
+ },
+ {
+  "id": "EP1-SCI-02",
+  "level": "ม.1",
+  "subject": "sci",
+  "subjectName": "วิทยาศาสตร์",
+  "title": "แนวเข้า EP ม.1 Science ชุดที่ 2",
+  "minutes": 45,
+  "note": "โจทย์ภาษาอังกฤษ · เต็ม 120 คะแนน",
+  "parts": [
+   {
+    "name": "Science",
+    "points": 4
+   }
+  ],
+  "questions": [
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Scientific skills",
+    "stem": "Tan looks at dark clouds and says, \"It will probably rain soon.\" Which skill is he using?",
+    "choices": [
+     "Predicting",
+     "Recording",
+     "Classifying",
+     "Measuring"
+    ],
+    "answer": 0,
+    "explain": [
+     "predicting = พยากรณ์จากข้อมูลที่มี"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Fair test",
+    "stem": "Pim wants to find out if warm water makes seeds sprout faster. What should she keep the SAME in every pot?",
+    "choices": [
+     "The number and type of seeds",
+     "The time when the seeds sprout",
+     "The temperature of the water",
+     "Nothing at all"
+    ],
+    "answer": 0,
+    "explain": [
+     "ตัวแปรควบคุมต้องเหมือนกัน ส่วนอุณหภูมิน้ำเป็นตัวแปรต้น"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Cells",
+    "stem": "Which part is found in plant cells but NOT in animal cells?",
+    "choices": [
+     "Cytoplasm",
+     "Nucleus",
+     "Cell wall",
+     "Cell membrane"
+    ],
+    "answer": 2,
+    "explain": [
+     "cell wall = ผนังเซลล์"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Circulation",
+    "stem": "Which organ pumps blood around the body?",
+    "choices": [
+     "Lungs",
+     "Kidneys",
+     "Liver",
+     "Heart"
+    ],
+    "answer": 3,
+    "explain": [
+     "heart = หัวใจ สูบฉีดเลือด"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Respiration",
+    "stem": "What happens in the lungs?",
+    "choices": [
+     "Oxygen enters the blood and carbon dioxide leaves it.",
+     "Water is stored.",
+     "Food is broken down.",
+     "Carbon dioxide enters the blood and oxygen leaves it."
+    ],
+    "answer": 0,
+    "explain": [
+     "แลกเปลี่ยนแก๊สที่ถุงลมปอด"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Adaptation",
+    "stem": "How does a cactus save water in a dry place?",
+    "choices": [
+     "Its leaves are thin spines.",
+     "It has no roots.",
+     "It grows only at night.",
+     "It has large, soft leaves."
+    ],
+    "answer": 0,
+    "explain": [
+     "ใบเปลี่ยนเป็นหนาม (spines) ช่วยลดการคายน้ำ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Life cycles",
+    "stem": "Which animal goes through a pupa stage?",
+    "choices": [
+     "Butterfly",
+     "Chicken",
+     "Frog",
+     "Grasshopper"
+    ],
+    "answer": 0,
+    "explain": [
+     "pupa = ดักแด้ ตั๊กแตนไม่มีระยะดักแด้"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Reproduction in plants",
+    "stem": "Pollen moves from the male part to the female part of a flower. This process is called ______.",
+    "choices": [
+     "digestion",
+     "evaporation",
+     "pollination",
+     "germination"
+    ],
+    "answer": 2,
+    "explain": [
+     "pollination = การถ่ายเรณู ส่วน germination = การงอกของเมล็ด"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Heredity",
+    "stem": "Which feature can a child inherit from his or her parents?",
+    "choices": [
+     "A dyed hair colour",
+     "Natural eye colour",
+     "A scar on the knee",
+     "The ability to speak French"
+    ],
+    "answer": 1,
+    "explain": [
+     "inherit = ได้รับทางพันธุกรรม แผลเป็นหรือสีผมที่ย้อมไม่ถ่ายทอด"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Decomposers",
+    "stem": "What do fungi do in an ecosystem?",
+    "choices": [
+     "Hunt small animals",
+     "Break down dead plants and animals",
+     "Make food from sunlight",
+     "Produce most of the oxygen"
+    ],
+    "answer": 1,
+    "explain": [
+     "decomposers = ผู้ย่อยสลาย"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Density",
+    "stem": "A block has a mass of 40 g and a volume of 50 cm³. What will happen when it is put in water? (density of water = 1 g/cm³)",
+    "choices": [
+     "It will sink.",
+     "It will dissolve.",
+     "It will melt.",
+     "It will float."
+    ],
+    "answer": 3,
+    "explain": [
+     "ความหนาแน่น 40 ÷ 50 = 0.8 g/cm³ น้อยกว่าน้ำ จึงลอย"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Measuring volume",
+    "stem": "A stone is put into a cylinder containing 60 cm³ of water. The water rises to 85 cm³. What is the volume of the stone?",
+    "choices": [
+     "60 cm³",
+     "25 cm³",
+     "85 cm³",
+     "145 cm³"
+    ],
+    "answer": 1,
+    "explain": [
+     "ปริมาตรน้ำที่เพิ่ม = 85 − 60 = 25 cm³"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Reversible changes",
+    "stem": "Which change can be easily reversed?",
+    "choices": [
+     "Frying an egg",
+     "Melting butter",
+     "Rusting iron",
+     "Burning wood"
+    ],
+    "answer": 1,
+    "explain": [
+     "reversible = ผันกลับได้ เนยละลายแล้วทำให้แข็งใหม่ได้"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Acids and bases",
+    "stem": "Blue litmus paper turns red in a liquid. The liquid is ______.",
+    "choices": [
+     "an acid",
+     "a base",
+     "a salt solution",
+     "pure water"
+    ],
+    "answer": 0,
+    "explain": [
+     "กรด (acid) เปลี่ยนกระดาษลิตมัสสีน้ำเงินเป็นแดง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Mixtures",
+    "stem": "Which of these is a mixture?",
+    "choices": [
+     "Oxygen",
+     "Pure water",
+     "Gold",
+     "Air"
+    ],
+    "answer": 3,
+    "explain": [
+     "อากาศเป็นสารผสมของแก๊สหลายชนิด"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Heat",
+    "stem": "Which material would keep a hot drink warm for the longest time?",
+    "choices": [
+     "A foam cup with a lid",
+     "A thin glass",
+     "A thin metal cup",
+     "An open steel bowl"
+    ],
+    "answer": 0,
+    "explain": [
+     "โฟมเป็นฉนวน (insulator) และฝาช่วยลดการเสียความร้อน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Boiling",
+    "stem": "At sea level, pure water boils at ______.",
+    "choices": [
+     "50 °C",
+     "212 °C",
+     "100 °C",
+     "0 °C"
+    ],
+    "answer": 2,
+    "explain": [
+     "จุดเดือดของน้ำ 100 °C (เท่ากับ 212 °F ระวังหน่วย)"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Speed",
+    "stem": "A cyclist travels 24 km in 2 hours. What is the average speed?",
+    "choices": [
+     "22 km/h",
+     "12 km/h",
+     "26 km/h",
+     "48 km/h"
+    ],
+    "answer": 1,
+    "explain": [
+     "อัตราเร็ว = ระยะทาง ÷ เวลา = 24 ÷ 2 = 12 km/h"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Magnets",
+    "stem": "The north pole of one magnet is moved near the north pole of another. What happens?",
+    "choices": [
+     "They lose their magnetism.",
+     "They push each other away.",
+     "Nothing happens.",
+     "They pull together."
+    ],
+    "answer": 1,
+    "explain": [
+     "ขั้วเหมือนกันผลักกัน (repel)"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Energy changes",
+    "stem": "What energy change takes place in an electric fan?",
+    "choices": [
+     "Electrical energy to kinetic energy",
+     "Sound energy to heat energy",
+     "Light energy to electrical energy",
+     "Kinetic energy to chemical energy"
+    ],
+    "answer": 0,
+    "explain": [
+     "พัดลมเปลี่ยนพลังงานไฟฟ้าเป็นพลังงานจลน์"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Electric circuits",
+    "stem": "A simple circuit has one cell and one bulb. If a second cell is added in series the right way round, the bulb becomes ______.",
+    "choices": [
+     "brighter",
+     "no different",
+     "cold",
+     "dimmer"
+    ],
+    "answer": 0,
+    "explain": [
+     "แรงดันเพิ่ม กระแสมากขึ้น หลอดสว่างขึ้น"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Light",
+    "stem": "A straight pencil looks bent when part of it is in water. This is because light ______.",
+    "choices": [
+     "turns into heat",
+     "stops moving in water",
+     "changes direction when it passes from water to air",
+     "is made of water"
+    ],
+    "answer": 2,
+    "explain": [
+     "refraction = การหักเหของแสง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Pressure",
+    "stem": "Why are the straps of a heavy school bag made wide?",
+    "choices": [
+     "To make the books smaller",
+     "To increase the force of gravity",
+     "To reduce the pressure on the shoulders",
+     "To make the bag lighter"
+    ],
+    "answer": 2,
+    "explain": [
+     "พื้นที่มากขึ้น ความดันลดลง น้ำหนักเท่าเดิม"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Renewable energy",
+    "stem": "Which is a renewable source of energy?",
+    "choices": [
+     "Coal",
+     "Natural gas",
+     "Wind",
+     "Oil"
+    ],
+    "answer": 2,
+    "explain": [
+     "renewable = หมุนเวียนใช้ได้ไม่หมด"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Solar System",
+    "stem": "Which planet is the largest in our Solar System?",
+    "choices": [
+     "Earth",
+     "Mars",
+     "Jupiter",
+     "Saturn"
+    ],
+    "answer": 2,
+    "explain": [
+     "Jupiter = ดาวพฤหัสบดี"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Seasons",
+    "stem": "What is the main reason the Earth has seasons?",
+    "choices": [
+     "The Earth spins faster in summer.",
+     "The Earth moves closer to the Moon.",
+     "The Sun gets hotter every summer.",
+     "The Earth's axis is tilted."
+    ],
+    "answer": 3,
+    "explain": [
+     "แกนโลกเอียงขณะโคจรรอบดวงอาทิตย์"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Stars and planets",
+    "stem": "How is a star different from a planet?",
+    "choices": [
+     "A star is always smaller.",
+     "A star is made of ice.",
+     "A star makes its own light.",
+     "A star goes around a planet."
+    ],
+    "answer": 2,
+    "explain": [
+     "ดาวฤกษ์มีแสงในตัวเอง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Rocks",
+    "stem": "Lava cools and becomes solid. What kind of rock is formed?",
+    "choices": [
+     "Sedimentary rock",
+     "Igneous rock",
+     "Limestone",
+     "Metamorphic rock"
+    ],
+    "answer": 1,
+    "explain": [
+     "igneous rock = หินอัคนี"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Atmosphere",
+    "stem": "Which gas makes up most of the air around us?",
+    "choices": [
+     "Water vapour",
+     "Nitrogen",
+     "Carbon dioxide",
+     "Oxygen"
+    ],
+    "answer": 1,
+    "explain": [
+     "ไนโตรเจนประมาณ 78%"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Natural disasters",
+    "stem": "What often causes a tsunami?",
+    "choices": [
+     "Heavy rain on a mountain",
+     "An earthquake under the sea",
+     "A full moon",
+     "A strong sea breeze"
+    ],
+    "answer": 1,
+    "explain": [
+     "แผ่นดินไหวใต้ทะเลเป็นสาเหตุหลัก"
+    ],
+    "tip": ""
+   }
+  ],
+  "tracks": [
+   "ep"
+  ]
+ },
+ {
+  "id": "EP1-MATH-02",
+  "level": "ม.1",
+  "subject": "math",
+  "subjectName": "คณิตศาสตร์",
+  "title": "แนวเข้า EP ม.1 Mathematics ชุดที่ 2",
+  "minutes": 45,
+  "note": "โจทย์ภาษาอังกฤษ · เต็ม 120 คะแนน",
+  "parts": [
+   {
+    "name": "Mathematics",
+    "points": 4
+   }
+  ],
+  "questions": [
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Factors and multiples",
+    "stem": "Which number is a prime number?",
+    "choices": [
+     "91",
+     "57",
+     "53",
+     "51"
+    ],
+    "answer": 2,
+    "explain": [
+     "51 = 3 × 17, 57 = 3 × 19, 91 = 7 × 13",
+     "53 หารได้เฉพาะ 1 และตัวเอง"
+    ],
+    "tip": "prime number = จำนวนเฉพาะ"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Factors and multiples",
+    "stem": "60 pens and 84 pencils are shared equally among some students, with nothing left over. What is the greatest possible number of students?",
+    "choices": [
+     "6",
+     "12",
+     "24",
+     "4"
+    ],
+    "answer": 1,
+    "explain": [
+     "GCF ของ 60 และ 84 = 12"
+    ],
+    "tip": "nothing left over = ไม่เหลือเศษ"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Fractions",
+    "stem": "Which fraction is the largest?",
+    "choices": [
+     "3/4",
+     "2/3",
+     "5/8",
+     "7/9"
+    ],
+    "answer": 3,
+    "explain": [
+     "7/9 ≈ 0.778, 3/4 = 0.75, 2/3 ≈ 0.667, 5/8 = 0.625"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Fractions",
+    "stem": "A jug holds 2 1/2 litres. How many 1/8-litre cups can be filled from a full jug?",
+    "choices": [
+     "5",
+     "16",
+     "10",
+     "20"
+    ],
+    "answer": 3,
+    "explain": [
+     "5/2 ÷ 1/8 = 5/2 × 8 = 20"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Decimals",
+    "stem": "What is 0.6 × 0.05?",
+    "choices": [
+     "0.65",
+     "0.03",
+     "0.3",
+     "0.003"
+    ],
+    "answer": 1,
+    "explain": [
+     "6 × 5 = 30 เลื่อนจุด 3 ตำแหน่ง = 0.030"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Order of operations",
+    "stem": "What is the value of 5 + 3 × (12 − 8)² ÷ 6?",
+    "choices": [
+     "29",
+     "13",
+     "21 1/3",
+     "8"
+    ],
+    "answer": 1,
+    "explain": [
+     "(12 − 8)² = 16",
+     "3 × 16 ÷ 6 = 8",
+     "5 + 8 = 13"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Percentage",
+    "stem": "In a test, Sam got 34 out of 40. What percentage did he get?",
+    "choices": [
+     "34%",
+     "74%",
+     "85%",
+     "80%"
+    ],
+    "answer": 2,
+    "explain": [
+     "34/40 × 100 = 85%"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Percentage",
+    "stem": "The number of students in a school rose from 800 to 920. What was the percentage increase?",
+    "choices": [
+     "15%",
+     "12%",
+     "13%",
+     "120%"
+    ],
+    "answer": 0,
+    "explain": [
+     "เพิ่ม 120 คน",
+     "120/800 × 100 = 15%"
+    ],
+    "tip": "เทียบกับจำนวนเดิมเสมอ"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Ratio",
+    "stem": "720 baht is shared between Joy and Kate in the ratio 4 : 5. How much does Kate get?",
+    "choices": [
+     "320 baht",
+     "576 baht",
+     "360 baht",
+     "400 baht"
+    ],
+    "answer": 3,
+    "explain": [
+     "1 ส่วน = 720 ÷ 9 = 80",
+     "เคทได้ 5 × 80 = 400"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Working together",
+    "stem": "6 workers can paint a hall in 10 days. How many days would 4 workers need, working at the same rate?",
+    "choices": [
+     "12 days",
+     "8 days",
+     "6 2/3 days",
+     "15 days"
+    ],
+    "answer": 3,
+    "explain": [
+     "งานทั้งหมด 6 × 10 = 60 คน-วัน",
+     "60 ÷ 4 = 15 วัน"
+    ],
+    "tip": "at the same rate = ด้วยอัตราเท่าเดิม"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Unit rate",
+    "stem": "A car uses 6 litres of petrol to go 84 km. How far can it go on 25 litres?",
+    "choices": [
+     "350 km",
+     "300 km",
+     "336 km",
+     "504 km"
+    ],
+    "answer": 0,
+    "explain": [
+     "1 ลิตรไปได้ 14 km",
+     "25 × 14 = 350 km"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Speed",
+    "stem": "A train leaves at 9.40 a.m. and arrives at 12.10 p.m. It travels 225 km. What is its average speed?",
+    "choices": [
+     "112.5 km/h",
+     "90 km/h",
+     "96 km/h",
+     "75 km/h"
+    ],
+    "answer": 1,
+    "explain": [
+     "ใช้เวลา 2 ชั่วโมง 30 นาที",
+     "225 ÷ 2.5 = 90 km/h"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Equations",
+    "stem": "If (x + 5) ÷ 4 = 6, what is x?",
+    "choices": [
+     "19",
+     "1",
+     "29",
+     "24"
+    ],
+    "answer": 0,
+    "explain": [
+     "x + 5 = 24",
+     "x = 19"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Word problems",
+    "stem": "I think of a number, double it and subtract 9. The result is 25. What is my number?",
+    "choices": [
+     "17",
+     "8",
+     "34",
+     "41"
+    ],
+    "answer": 0,
+    "explain": [
+     "2n − 9 = 25 → 2n = 34",
+     "n = 17"
+    ],
+    "tip": "double = คูณสอง, subtract = ลบ"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Word problems",
+    "stem": "There are chickens and goats on a farm: 20 heads and 56 legs. How many goats are there?",
+    "choices": [
+     "12",
+     "10",
+     "6",
+     "8"
+    ],
+    "answer": 3,
+    "explain": [
+     "ถ้าเป็นไก่ทั้งหมดมี 40 ขา",
+     "ขาดอีก 16 ขา ÷ 2 = แพะ 8 ตัว"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Patterns",
+    "stem": "1, 4, 9, 16, ... What is the 12th number in this pattern?",
+    "choices": [
+     "132",
+     "24",
+     "121",
+     "144"
+    ],
+    "answer": 3,
+    "explain": [
+     "แบบรูปกำลังสอง ตัวที่ 12 คือ 12² = 144"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Money",
+    "stem": "Fern buys 3 pens at 15 baht each and 2 folders at 28 baht each. She pays with a 500-baht note. How much change does she get?",
+    "choices": [
+     "457 baht",
+     "399 baht",
+     "409 baht",
+     "101 baht"
+    ],
+    "answer": 1,
+    "explain": [
+     "3 × 15 + 2 × 28 = 101 บาท",
+     "500 − 101 = 399 บาท"
+    ],
+    "tip": "change = เงินทอน"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Area",
+    "stem": "A square has the same perimeter as a rectangle 15 cm by 9 cm. What is the area of the square?",
+    "choices": [
+     "48 cm²",
+     "144 cm²",
+     "576 cm²",
+     "135 cm²"
+    ],
+    "answer": 1,
+    "explain": [
+     "รอบรูป 2(15 + 9) = 48 cm",
+     "ด้านจัตุรัส 12 cm พื้นที่ 144 cm²"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Area",
+    "stem": "A trapezium has parallel sides of 8 cm and 14 cm and a height of 5 cm. What is its area?",
+    "choices": [
+     "560 cm²",
+     "110 cm²",
+     "55 cm²",
+     "35 cm²"
+    ],
+    "answer": 2,
+    "explain": [
+     "½ × (8 + 14) × 5 = 55 cm²"
+    ],
+    "tip": "parallel sides = ด้านคู่ขนาน"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Circles",
+    "stem": "What is the area of a circle with a radius of 7 cm? (Use π = 22/7)",
+    "choices": [
+     "22 cm²",
+     "44 cm²",
+     "616 cm²",
+     "154 cm²"
+    ],
+    "answer": 3,
+    "explain": [
+     "πr² = 22/7 × 49 = 154 cm²"
+    ],
+    "tip": "radius = รัศมี"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Volume",
+    "stem": "How many 5 cm cubes fit exactly into a box 40 cm by 25 cm by 20 cm?",
+    "choices": [
+     "160",
+     "800",
+     "200",
+     "80"
+    ],
+    "answer": 0,
+    "explain": [
+     "8 × 5 × 4 = 160 ก้อน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Surface area",
+    "stem": "What is the total surface area of a cube with edges of 6 cm?",
+    "choices": [
+     "216 cm²",
+     "180 cm²",
+     "144 cm²",
+     "36 cm²"
+    ],
+    "answer": 0,
+    "explain": [
+     "6 หน้า × 36 = 216 cm²"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Angles",
+    "stem": "In an isosceles triangle, the angle between the two equal sides is 40°. What is the size of each of the other angles?",
+    "choices": [
+     "140°",
+     "50°",
+     "70°",
+     "40°"
+    ],
+    "answer": 2,
+    "explain": [
+     "(180 − 40) ÷ 2 = 70°"
+    ],
+    "tip": "isosceles = หน้าจั่ว"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Symmetry",
+    "stem": "How many lines of symmetry does a regular hexagon have?",
+    "choices": [
+     "12",
+     "2",
+     "6",
+     "3"
+    ],
+    "answer": 2,
+    "explain": [
+     "รูปหกเหลี่ยมด้านเท่ามุมเท่ามีแกนสมมาตร 6 แกน"
+    ],
+    "tip": "line of symmetry = แกนสมมาตร"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Time",
+    "stem": "A film starts at 7.45 p.m. and lasts 135 minutes. What time does it end?",
+    "choices": [
+     "9.15 p.m.",
+     "10.20 p.m.",
+     "9.45 p.m.",
+     "10.00 p.m."
+    ],
+    "answer": 3,
+    "explain": [
+     "135 นาที = 2 ชั่วโมง 15 นาที",
+     "7.45 + 2.15 = 10.00 น. (ค่ำ)"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Directions",
+    "stem": "Max faces north. He turns 90° clockwise and then 180°. Which direction is he facing now?",
+    "choices": [
+     "East",
+     "South",
+     "North",
+     "West"
+    ],
+    "answer": 3,
+    "explain": [
+     "เหนือ → ตะวันออก → ตะวันตก"
+    ],
+    "tip": "clockwise = ตามเข็มนาฬิกา"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Average",
+    "stem": "Pam's scores are 72, 85 and 80. What score does she need on the fourth test for a mean of 80?",
+    "choices": [
+     "84",
+     "80",
+     "79",
+     "83"
+    ],
+    "answer": 3,
+    "explain": [
+     "ต้องการผลรวม 320",
+     "320 − 237 = 83"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Probability",
+    "stem": "A fair dice is rolled once. What is the probability of getting a number greater than 4?",
+    "choices": [
+     "1/3",
+     "1/6",
+     "1/2",
+     "2/3"
+    ],
+    "answer": 0,
+    "explain": [
+     "ได้ 5 หรือ 6 = 2 จาก 6 = 1/3"
+    ],
+    "tip": "greater than 4 ไม่รวม 4"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Reading data",
+    "stem": "In a survey of 200 students, 45% chose football, 30% chose badminton and the rest chose swimming. How many chose swimming?",
+    "choices": [
+     "90",
+     "50",
+     "60",
+     "25"
+    ],
+    "answer": 1,
+    "explain": [
+     "เหลือ 25% ของ 200 = 50 คน"
+    ],
+    "tip": "the rest = ที่เหลือ"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Counting",
+    "stem": "How many different 3-digit numbers can be made from the digits 2, 5 and 8 if each digit is used only once?",
+    "choices": [
+     "6",
+     "9",
+     "27",
+     "3"
+    ],
+    "answer": 0,
+    "explain": [
+     "3 × 2 × 1 = 6 จำนวน"
+    ],
+    "tip": "digit = เลขโดด"
+   }
+  ],
+  "tracks": [
+   "ep"
+  ]
+ },
+ {
+  "id": "EP4-SCI-02",
+  "level": "ม.4",
+  "subject": "sci",
+  "subjectName": "วิทยาศาสตร์",
+  "title": "แนวเข้า EP ม.4 Science ชุดที่ 2",
+  "minutes": 45,
+  "note": "โจทย์ภาษาอังกฤษ · เต็ม 15 คะแนน",
+  "parts": [
+   {
+    "name": "Science",
+    "points": 1
+   }
+  ],
+  "questions": [
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Photosynthesis",
+    "stem": "Bubbles are collected from a water plant in bright light. A glowing splint bursts into flame in the gas. What is the gas?",
+    "choices": [
+     "Oxygen",
+     "Nitrogen",
+     "Hydrogen",
+     "Carbon dioxide"
+    ],
+    "answer": 0,
+    "explain": [
+     "ธูปที่ติดไฟแดงลุกเป็นเปลวไฟ แสดงว่าเป็นออกซิเจน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Enzymes",
+    "stem": "Which enzyme in saliva starts to break down starch?",
+    "choices": [
+     "Trypsin",
+     "Amylase",
+     "Pepsin",
+     "Lipase"
+    ],
+    "answer": 1,
+    "explain": [
+     "amylase ย่อยแป้งในปาก ส่วน pepsin ย่อยโปรตีนในกระเพาะ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Genetics",
+    "stem": "A plant of genotype Tt is crossed with a plant of genotype tt. What fraction of the offspring is expected to be Tt?",
+    "choices": [
+     "3/4",
+     "1/4",
+     "1/2",
+     "All of them"
+    ],
+    "answer": 2,
+    "explain": [
+     "Tt × tt → Tt : tt = 1 : 1"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Nervous system",
+    "stem": "You touch a hot pan and pull your hand away before you feel pain. Which part of the body controls this action?",
+    "choices": [
+     "Spinal cord",
+     "Cerebrum",
+     "Eardrum",
+     "Stomach"
+    ],
+    "answer": 0,
+    "explain": [
+     "reflex action สั่งการโดยไขสันหลัง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Life Science",
+    "topic": "Excretion",
+    "stem": "Which organ filters waste from the blood to make urine?",
+    "choices": [
+     "Bladder",
+     "Liver",
+     "Kidney",
+     "Pancreas"
+    ],
+    "answer": 2,
+    "explain": [
+     "kidney = ไต ส่วน bladder เป็นที่เก็บปัสสาวะ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Periodic table",
+    "stem": "Elements in the same group of the periodic table have the same number of ______.",
+    "choices": [
+     "outer (valence) electrons",
+     "neutrons",
+     "protons",
+     "electron shells"
+    ],
+    "answer": 0,
+    "explain": [
+     "หมู่เดียวกันมีเวเลนซ์อิเล็กตรอนเท่ากัน (กลุ่มธาตุหลัก)"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Conservation of mass",
+    "stem": "12 g of carbon reacts completely with 32 g of oxygen. What mass of carbon dioxide is formed?",
+    "choices": [
+     "20 g",
+     "32 g",
+     "44 g",
+     "384 g"
+    ],
+    "answer": 2,
+    "explain": [
+     "กฎทรงมวล: 12 + 32 = 44 g"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "Rates of reaction",
+    "stem": "Which change will make a solid react with an acid more SLOWLY?",
+    "choices": [
+     "Using more concentrated acid",
+     "Using larger pieces of the solid",
+     "Heating the acid",
+     "Stirring the mixture"
+    ],
+    "answer": 1,
+    "explain": [
+     "ชิ้นใหญ่ พื้นที่ผิวน้อย เกิดปฏิกิริยาช้าลง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Matter and Materials",
+    "topic": "pH",
+    "stem": "Which solution is the most acidic?",
+    "choices": [
+     "pH 2",
+     "pH 7",
+     "pH 12",
+     "pH 5"
+    ],
+    "answer": 0,
+    "explain": [
+     "ค่า pH ยิ่งต่ำ ยิ่งเป็นกรดมาก"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Pressure",
+    "stem": "A force of 200 N acts on an area of 0.5 m². What is the pressure?",
+    "choices": [
+     "200.5 Pa",
+     "40 Pa",
+     "400 Pa",
+     "100 Pa"
+    ],
+    "answer": 2,
+    "explain": [
+     "P = F ÷ A = 200 ÷ 0.5 = 400 Pa"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Moments",
+    "stem": "A 30 N weight hangs 2 m from the pivot of a balanced see-saw. How far from the pivot on the other side must a 20 N weight hang?",
+    "choices": [
+     "3 m",
+     "2 m",
+     "6 m",
+     "1.33 m"
+    ],
+    "answer": 0,
+    "explain": [
+     "30 × 2 = 20 × d → d = 3 m"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Waves",
+    "stem": "A wave has a frequency of 5 Hz and a wavelength of 3 m. What is its speed?",
+    "choices": [
+     "1.67 m/s",
+     "0.6 m/s",
+     "15 m/s",
+     "8 m/s"
+    ],
+    "answer": 2,
+    "explain": [
+     "v = fλ = 5 × 3 = 15 m/s"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Forces and Energy",
+    "topic": "Electricity cost",
+    "stem": "A 1,000 W air conditioner runs for 8 hours. How many units (kWh) of electricity does it use?",
+    "choices": [
+     "0.8",
+     "80",
+     "125",
+     "8"
+    ],
+    "answer": 3,
+    "explain": [
+     "1 kW × 8 h = 8 หน่วย"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Plate tectonics",
+    "stem": "The Himalayas were formed when two plates ______.",
+    "choices": [
+     "slid past each other",
+     "melted completely",
+     "collided",
+     "moved apart"
+    ],
+    "answer": 2,
+    "explain": [
+     "แผ่นอินเดียชนแผ่นยูเรเชีย"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Earth and Space",
+    "topic": "Tides",
+    "stem": "When do the highest tides (spring tides) occur?",
+    "choices": [
+     "Every day at noon",
+     "Only in spring",
+     "At new moon and full moon",
+     "Only at half moon"
+    ],
+    "answer": 2,
+    "explain": [
+     "ดวงอาทิตย์ โลก และดวงจันทร์เรียงแนวเดียวกัน"
+    ],
+    "tip": ""
+   }
+  ],
+  "tracks": [
+   "ep"
+  ]
+ },
+ {
+  "id": "EP4-MATH-02",
+  "level": "ม.4",
+  "subject": "math",
+  "subjectName": "คณิตศาสตร์",
+  "title": "แนวเข้า EP ม.4 Mathematics ชุดที่ 2",
+  "minutes": 45,
+  "note": "โจทย์ภาษาอังกฤษ · เต็ม 15 คะแนน",
+  "parts": [
+   {
+    "name": "Mathematics",
+    "points": 1
+   }
+  ],
+  "questions": [
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Standard form",
+    "stem": "Which number is equal to 3.6 × 10⁻³?",
+    "choices": [
+     "3,600",
+     "0.0036",
+     "0.00036",
+     "0.036"
+    ],
+    "answer": 1,
+    "explain": [
+     "เลื่อนจุดไปทางซ้าย 3 ตำแหน่ง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Percentage",
+    "stem": "A phone loses 20% of its value each year. It costs 15,000 baht new. What is it worth after 2 years?",
+    "choices": [
+     "12,000 baht",
+     "6,000 baht",
+     "9,000 baht",
+     "9,600 baht"
+    ],
+    "answer": 3,
+    "explain": [
+     "15,000 × 0.8 × 0.8 = 9,600"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Algebra",
+    "stem": "If a = −2 and b = 3, what is the value of a² − 2ab + b²?",
+    "choices": [
+     "−11",
+     "25",
+     "1",
+     "13"
+    ],
+    "answer": 1,
+    "explain": [
+     "(a − b)² = (−5)² = 25"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Algebra",
+    "stem": "If x + 1/x = 4, what is x² + 1/x²?",
+    "choices": [
+     "14",
+     "12",
+     "16",
+     "18"
+    ],
+    "answer": 0,
+    "explain": [
+     "(x + 1/x)² = x² + 2 + 1/x² = 16",
+     "x² + 1/x² = 14"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Quadratic functions",
+    "stem": "What is the minimum value of y = x² − 4x + 7?",
+    "choices": [
+     "−4",
+     "3",
+     "7",
+     "2"
+    ],
+    "answer": 1,
+    "explain": [
+     "y = (x − 2)² + 3",
+     "ค่าต่ำสุด 3 เมื่อ x = 2"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Sequences",
+    "stem": "The nth term of a sequence is 5n − 3. Which term is equal to 97?",
+    "choices": [
+     "19th",
+     "20th",
+     "482nd",
+     "97th"
+    ],
+    "answer": 1,
+    "explain": [
+     "5n − 3 = 97 → n = 20"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Work rate",
+    "stem": "Tap A fills a tank in 6 hours and tap B fills it in 3 hours. How long do they take together?",
+    "choices": [
+     "1.5 hours",
+     "9 hours",
+     "4.5 hours",
+     "2 hours"
+    ],
+    "answer": 3,
+    "explain": [
+     "1/6 + 1/3 = 1/2 ถังต่อชั่วโมง",
+     "ใช้ 2 ชั่วโมง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Numbers and Algebra",
+    "topic": "Speed",
+    "stem": "Jan cycles to school at 12 km/h and returns along the same road at 6 km/h. What is her average speed for the whole journey?",
+    "choices": [
+     "18 km/h",
+     "9 km/h",
+     "8 km/h",
+     "10 km/h"
+    ],
+    "answer": 2,
+    "explain": [
+     "สมมติระยะ 12 km ไป 1 ชั่วโมง กลับ 2 ชั่วโมง",
+     "24 ÷ 3 = 8 km/h"
+    ],
+    "tip": "ห้ามเอาอัตราเร็วมาเฉลี่ยกันตรง ๆ"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Polygons",
+    "stem": "Each interior angle of a regular polygon is 144°. How many sides does it have?",
+    "choices": [
+     "9",
+     "10",
+     "8",
+     "12"
+    ],
+    "answer": 1,
+    "explain": [
+     "มุมภายนอก 36°",
+     "360 ÷ 36 = 10 ด้าน"
+    ],
+    "tip": "interior angle = มุมภายใน"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Coordinates",
+    "stem": "What is the distance between the points (−1, 2) and (5, 10)?",
+    "choices": [
+     "√52",
+     "14",
+     "10",
+     "100"
+    ],
+    "answer": 2,
+    "explain": [
+     "√(6² + 8²) = 10"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Transformations",
+    "stem": "The point (4, −1) is reflected in the x-axis. What are its new coordinates?",
+    "choices": [
+     "(−1, 4)",
+     "(−4, 1)",
+     "(4, 1)",
+     "(−4, −1)"
+    ],
+    "answer": 2,
+    "explain": [
+     "สะท้อนข้ามแกน x ค่า y เปลี่ยนเครื่องหมาย"
+    ],
+    "tip": "reflected in = สะท้อนข้าม"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Surface area",
+    "stem": "A cylinder has a radius of 7 cm and a height of 10 cm. What is its curved surface area? (Use π = 22/7)",
+    "choices": [
+     "220 cm²",
+     "1,540 cm²",
+     "748 cm²",
+     "440 cm²"
+    ],
+    "answer": 3,
+    "explain": [
+     "2πrh = 2 × 22/7 × 7 × 10 = 440"
+    ],
+    "tip": "curved surface = ผิวข้าง"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Measurement and Geometry",
+    "topic": "Trigonometry",
+    "stem": "From a point 20 m from the foot of a tower, the angle of elevation of the top is 45°. How tall is the tower?",
+    "choices": [
+     "40 m",
+     "20√2 m",
+     "20 m",
+     "10 m"
+    ],
+    "answer": 2,
+    "explain": [
+     "tan 45° = 1 = h/20",
+     "h = 20 m"
+    ],
+    "tip": "angle of elevation = มุมเงย"
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Statistics",
+    "stem": "The mean mass of 5 boys is 52 kg. When another boy joins, the mean becomes 54 kg. What is the mass of the new boy?",
+    "choices": [
+     "62 kg",
+     "56 kg",
+     "54 kg",
+     "64 kg"
+    ],
+    "answer": 3,
+    "explain": [
+     "6 × 54 − 5 × 52 = 324 − 260 = 64 kg"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Statistics and Probability",
+    "topic": "Probability",
+    "stem": "A fair coin is tossed three times. What is the probability of getting exactly two heads?",
+    "choices": [
+     "3/8",
+     "1/2",
+     "1/4",
+     "2/3"
+    ],
+    "answer": 0,
+    "explain": [
+     "HHT, HTH, THH = 3 จาก 8 แบบ"
+    ],
+    "tip": ""
+   }
+  ],
+  "tracks": [
+   "ep"
+  ]
+ },
+ {
+  "id": "EP4-ENG-01",
+  "level": "ม.4",
+  "subject": "eng",
+  "subjectName": "ภาษาอังกฤษ",
+  "title": "แนวเข้า EP ม.4 ภาษาอังกฤษ ชุดที่ 1",
+  "minutes": 60,
+  "note": "เต็ม 40 คะแนน",
+  "parts": [
+   {
+    "name": "A Vocabulary",
+    "points": 1
+   },
+   {
+    "name": "B Conversation",
+    "points": 1
+   },
+   {
+    "name": "C Grammar",
+    "points": 1
+   },
+   {
+    "name": "D Reading",
+    "points": 1
+   }
+  ],
+  "questions": [
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "The new nurse showed great ______ and stayed calm while treating several patients at once.",
+    "choices": [
+     "reluctance",
+     "competence",
+     "negligence",
+     "ignorance"
+    ],
+    "answer": 1,
+    "explain": [
+     "competence = ความสามารถ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "The evidence was ______, so the judge could not decide who was telling the truth.",
+    "choices": [
+     "insufficient",
+     "identical",
+     "abundant",
+     "convincing"
+    ],
+    "answer": 0,
+    "explain": [
+     "insufficient = ไม่เพียงพอ จึงตัดสินไม่ได้"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "The company plans to ______ its business into three neighbouring countries.",
+    "choices": [
+     "expose",
+     "expel",
+     "expand",
+     "expire"
+    ],
+    "answer": 2,
+    "explain": [
+     "expand into = ขยายกิจการไปยัง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "Heavy rain ______ the flooding that had already begun in the lower part of town.",
+    "choices": [
+     "postponed",
+     "worsened",
+     "predicted",
+     "prevented"
+    ],
+    "answer": 1,
+    "explain": [
+     "worsened = ทำให้แย่ลง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Word choice",
+    "stem": "Her explanation was so ______ that even beginners understood it at once.",
+    "choices": [
+     "complicated",
+     "clear",
+     "vague",
+     "lengthy"
+    ],
+    "answer": 1,
+    "explain": [
+     "clear = ชัดเจน ผู้เริ่มต้นจึงเข้าใจ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Collocation",
+    "stem": "We need to ______ a decision before the end of the week.",
+    "choices": [
+     "make",
+     "have on",
+     "do",
+     "take up"
+    ],
+    "answer": 0,
+    "explain": [
+     "make a decision เป็นคำที่ใช้คู่กัน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Phrasal verbs",
+    "stem": "The match was ______ because of the storm and will be played next Tuesday.",
+    "choices": [
+     "put off",
+     "put up",
+     "put out",
+     "put on"
+    ],
+    "answer": 0,
+    "explain": [
+     "put off = เลื่อนออกไป"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Synonym",
+    "stem": "Choose the word closest in meaning to the word in capitals.\nThe villagers were ENRAGED when the river was polluted.",
+    "choices": [
+     "very tired",
+     "rather proud",
+     "quite surprised",
+     "very angry"
+    ],
+    "answer": 3,
+    "explain": [
+     "enraged = โกรธมาก"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Synonym",
+    "stem": "Choose the word closest in meaning to the word in capitals.\nSome diseases are TRANSMITTED by mosquitoes.",
+    "choices": [
+     "passed on",
+     "found out",
+     "kept away",
+     "cured"
+    ],
+    "answer": 0,
+    "explain": [
+     "transmitted = ถ่ายทอด แพร่"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 0,
+    "type": "mc4",
+    "strand": "Vocabulary",
+    "topic": "Antonym",
+    "stem": "Choose the word OPPOSITE in meaning to the word in capitals.\nParking here is only TEMPORARY.",
+    "choices": [
+     "brief",
+     "permanent",
+     "illegal",
+     "private"
+    ],
+    "answer": 1,
+    "explain": [
+     "temporary = ชั่วคราว ตรงข้ามกับ permanent = ถาวร"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Responses",
+    "stem": "Paul: I've finally passed my driving test!\nJane: ______",
+    "choices": [
+     "Never mind. Better luck next time.",
+     "I'm sorry to hear that.",
+     "Take your time.",
+     "Congratulations! You must be thrilled."
+    ],
+    "answer": 3,
+    "explain": [
+     "ข่าวดี ต้องแสดงความยินดี"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Responses",
+    "stem": "Mike: Would you mind turning the music down a little?\nLily: ______ I didn't realise it was so loud.",
+    "choices": [
+     "Yes, turn it up.",
+     "No, you can't.",
+     "Yes, I'd love to.",
+     "Not at all. Sorry about that."
+    ],
+    "answer": 3,
+    "explain": [
+     "Would you mind...? ตอบตกลงด้วย Not at all"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Suggestions",
+    "stem": "Ann: I'm not sure which course to take.\nKen: ______",
+    "choices": [
+     "That's what I bought.",
+     "Why don't you talk to your adviser?",
+     "It took me an hour.",
+     "How dare you!"
+    ],
+    "answer": 1,
+    "explain": [
+     "Why don't you...? ใช้เสนอแนะ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Disagreeing",
+    "stem": "Sam: I think homework should be banned.\nTina: ______ It helps us review what we learn.",
+    "choices": [
+     "That's exactly what I mean.",
+     "I see your point, but I don't agree.",
+     "So do I.",
+     "I couldn't agree more."
+    ],
+    "answer": 1,
+    "explain": [
+     "ประโยคหลังแย้ง จึงต้องไม่เห็นด้วยอย่างสุภาพ"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Idioms",
+    "stem": "Leo: I'm really nervous about the audition.\nMia: Don't worry. ______",
+    "choices": [
+     "You broke my leg!",
+     "Keep the change.",
+     "It costs an arm and a leg.",
+     "Break a leg!"
+    ],
+    "answer": 3,
+    "explain": [
+     "Break a leg! เป็นสำนวนอวยพรให้โชคดีก่อนแสดง"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Situations",
+    "stem": "You step on a stranger's foot on a crowded train. What should you say?",
+    "choices": [
+     "I beg your pardon.",
+     "Mind your own business.",
+     "It serves you right.",
+     "You're welcome."
+    ],
+    "answer": 0,
+    "explain": [
+     "I beg your pardon = ขออภัย"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Interview",
+    "stem": "Blank (1)",
+    "choices": [
+     "What are you doing tonight?",
+     "Could you tell me about yourself?",
+     "Could you tell me the way out?",
+     "Did you hear from yourself?"
+    ],
+    "answer": 1,
+    "explain": [
+     "Dao แนะนำตัว จึงเป็นคำถามให้เล่าเรื่องตัวเอง"
+    ],
+    "tip": "",
+    "passage": "Interviewer: Thanks for coming in. __(1)__\nDao: Well, I'm in Mattayom 3, and I run the school's recycling club.\nInterviewer: Impressive. __(2)__\nDao: Two years ago. We started with only five members.\nInterviewer: And what was the hardest part?\nDao: Getting people interested. __(3)__ Then we turned it into a contest between classes, and everyone wanted to join.\nInterviewer: Clever! Why do you want to join our youth programme?\nDao: __(4)__\nInterviewer: Great. We'll let you know by Friday.\nDao: Thank you. I look forward to hearing from you."
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Interview",
+    "stem": "Blank (2)",
+    "choices": [
+     "How long will it last?",
+     "Where do you live?",
+     "Why did it close?",
+     "When did you set it up?"
+    ],
+    "answer": 3,
+    "explain": [
+     "คำตอบคือ Two years ago ถามว่าก่อตั้งเมื่อไร"
+    ],
+    "tip": "",
+    "passage": "Interviewer: Thanks for coming in. __(1)__\nDao: Well, I'm in Mattayom 3, and I run the school's recycling club.\nInterviewer: Impressive. __(2)__\nDao: Two years ago. We started with only five members.\nInterviewer: And what was the hardest part?\nDao: Getting people interested. __(3)__ Then we turned it into a contest between classes, and everyone wanted to join.\nInterviewer: Clever! Why do you want to join our youth programme?\nDao: __(4)__\nInterviewer: Great. We'll let you know by Friday.\nDao: Thank you. I look forward to hearing from you."
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Interview",
+    "stem": "Blank (3)",
+    "choices": [
+     "The bottles were very expensive.",
+     "Everybody joined on the first day.",
+     "At first, hardly anyone brought their bottles.",
+     "We never had any problems."
+    ],
+    "answer": 2,
+    "explain": [
+     "ช่วงแรกแทบไม่มีคนสนใจ แล้วจึงเปลี่ยนวิธี"
+    ],
+    "tip": "",
+    "passage": "Interviewer: Thanks for coming in. __(1)__\nDao: Well, I'm in Mattayom 3, and I run the school's recycling club.\nInterviewer: Impressive. __(2)__\nDao: Two years ago. We started with only five members.\nInterviewer: And what was the hardest part?\nDao: Getting people interested. __(3)__ Then we turned it into a contest between classes, and everyone wanted to join.\nInterviewer: Clever! Why do you want to join our youth programme?\nDao: __(4)__\nInterviewer: Great. We'll let you know by Friday.\nDao: Thank you. I look forward to hearing from you."
+   },
+   {
+    "part": 1,
+    "type": "mc4",
+    "strand": "Conversation",
+    "topic": "Interview",
+    "stem": "Blank (4)",
+    "choices": [
+     "I'd rather not join it.",
+     "I used to know your office.",
+     "Because it is on Friday.",
+     "I'd like to learn how to lead bigger projects."
+    ],
+    "answer": 3,
+    "explain": [
+     "ตอบเหตุผลที่อยากเข้าร่วม"
+    ],
+    "tip": "",
+    "passage": "Interviewer: Thanks for coming in. __(1)__\nDao: Well, I'm in Mattayom 3, and I run the school's recycling club.\nInterviewer: Impressive. __(2)__\nDao: Two years ago. We started with only five members.\nInterviewer: And what was the hardest part?\nDao: Getting people interested. __(3)__ Then we turned it into a contest between classes, and everyone wanted to join.\nInterviewer: Clever! Why do you want to join our youth programme?\nDao: __(4)__\nInterviewer: Great. We'll let you know by Friday.\nDao: Thank you. I look forward to hearing from you."
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Perfect tenses",
+    "stem": "By the time we reached the cinema, the film ______.",
+    "choices": [
+     "will already start",
+     "has already started",
+     "already starts",
+     "had already started"
+    ],
+    "answer": 3,
+    "explain": [
+     "เหตุการณ์ที่เกิดก่อนอดีตอีกเหตุการณ์ ใช้ past perfect"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Perfect tenses",
+    "stem": "By next June, she ______ English for ten years.",
+    "choices": [
+     "will have studied",
+     "studied",
+     "will study",
+     "has studied"
+    ],
+    "answer": 0,
+    "explain": [
+     "By + เวลาในอนาคต ใช้ future perfect"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Relative clauses",
+    "stem": "He forgot his passport, ______ meant that he missed the flight.",
+    "choices": [
+     "that",
+     "which",
+     "who",
+     "what"
+    ],
+    "answer": 1,
+    "explain": [
+     "which ขยายทั้งประโยคหน้า มีจุลภาคห้ามใช้ that"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Conditionals",
+    "stem": "If you had told me earlier, I ______ you.",
+    "choices": [
+     "will help",
+     "had helped",
+     "would help",
+     "would have helped"
+    ],
+    "answer": 3,
+    "explain": [
+     "เงื่อนไขแบบที่ 3: If + had V3, would have V3"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Causative",
+    "stem": "We're going to have the roof ______ before the rainy season.",
+    "choices": [
+     "repair",
+     "to repair",
+     "repaired",
+     "repairing"
+    ],
+    "answer": 2,
+    "explain": [
+     "have + ของ + V3 = ให้คนอื่นทำให้"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Reported speech",
+    "stem": "The teacher asked me where I ______ the day before.",
+    "choices": [
+     "am",
+     "had been",
+     "was being",
+     "have been"
+    ],
+    "answer": 1,
+    "explain": [
+     "รายงานคำถามในอดีต เลื่อน tense เป็น past perfect"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Subjunctive",
+    "stem": "It is essential that every visitor ______ a helmet.",
+    "choices": [
+     "to wear",
+     "wears",
+     "wear",
+     "wearing"
+    ],
+    "answer": 2,
+    "explain": [
+     "It is essential that + ประธาน + V1 ไม่ผัน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Participles",
+    "stem": "______ by the loud noise, the baby began to cry.",
+    "choices": [
+     "Frighten",
+     "Frightening",
+     "Frightened",
+     "To frighten"
+    ],
+    "answer": 2,
+    "explain": [
+     "เด็กถูกทำให้ตกใจ ใช้ V3 ขึ้นต้น"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Inversion",
+    "stem": "Not only ______ the piano, but she also sings beautifully.",
+    "choices": [
+     "she plays",
+     "she does play",
+     "plays she",
+     "does she play"
+    ],
+    "answer": 3,
+    "explain": [
+     "Not only ขึ้นต้น ต้องสลับกริยาช่วยมาหน้าประธาน"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 2,
+    "type": "mc4",
+    "strand": "Grammar and Structure",
+    "topic": "Error identification",
+    "stem": "Which part in brackets is INCORRECT?\nThe number of students [who] [study] abroad [have increased] [over] the past decade.",
+    "choices": [
+     "over",
+     "who",
+     "have increased",
+     "study"
+    ],
+    "answer": 2,
+    "explain": [
+     "The number of ใช้กริยาเอกพจน์: has increased"
+    ],
+    "tip": ""
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Practical text",
+    "stem": "Two adults rent one double kayak and hire a guide. How much do they pay, not counting the deposit?",
+    "choices": [
+     "900 baht",
+     "1,000 baht",
+     "1,400 baht",
+     "500 baht"
+    ],
+    "answer": 0,
+    "explain": [
+     "500 + 400 = 900 บาท"
+    ],
+    "tip": "",
+    "passage": "KAYAK RENTAL - AO THALANE\nSingle kayak 300 baht / Double kayak 500 baht (3 hours)\nLife jackets and dry bags are included. Guide: 400 baht extra per group.\nA deposit of 500 baht is required and will be returned when the kayak comes back undamaged.\nLast rental 2 p.m. Children under 12 must share a kayak with an adult."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Practical text",
+    "stem": "Which statement is true?",
+    "choices": [
+     "You can rent a kayak at 3 p.m.",
+     "Life jackets cost extra.",
+     "A ten-year-old may not paddle alone.",
+     "The deposit is never returned."
+    ],
+    "answer": 2,
+    "explain": [
+     "เด็กต่ำกว่า 12 ปีต้องพายกับผู้ใหญ่"
+    ],
+    "tip": "",
+    "passage": "KAYAK RENTAL - AO THALANE\nSingle kayak 300 baht / Double kayak 500 baht (3 hours)\nLife jackets and dry bags are included. Guide: 400 baht extra per group.\nA deposit of 500 baht is required and will be returned when the kayak comes back undamaged.\nLast rental 2 p.m. Children under 12 must share a kayak with an adult."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Main idea",
+    "stem": "What is the main idea of the passage?",
+    "choices": [
+     "Melatonin is a dangerous drug.",
+     "All schools should close earlier.",
+     "Teenagers' sleep patterns have a biological cause that schools could consider.",
+     "Teenagers are lazier than children."
+    ],
+    "answer": 2,
+    "explain": [
+     "เนื้อหาอธิบายสาเหตุทางร่างกายและการปรับเวลาเรียน"
+    ],
+    "tip": "",
+    "passage": "Teenagers are often told that they are lazy because they find it hard to get up in the morning. Research suggests a different explanation. During the teenage years, the body releases melatonin, the hormone that makes us sleepy, about two hours later than it does in childhood. Asking a sixteen-year-old to fall asleep at nine is therefore a little like asking an adult to do so at seven.\nMost experts recommend eight to ten hours of sleep for teenagers, yet many get less than seven on school nights. The effects go beyond feeling tired. Sleep is the time when the brain sorts and stores what it has learned, so students who cut their sleep in order to study longer may remember less, not more.\nSome schools have responded by starting lessons later. In several studies, students at these schools slept longer, were late less often and, in some cases, had fewer road accidents. Critics point out that later finishing times make life difficult for working parents and after-school sports. The debate shows that a simple idea can be complicated to put into practice."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "Compared with children, teenagers release melatonin ______.",
+    "choices": [
+     "twice as often",
+     "later in the evening",
+     "earlier in the evening",
+     "only in the morning"
+    ],
+    "answer": 1,
+    "explain": [
+     "ช้ากว่าวัยเด็กประมาณสองชั่วโมง"
+    ],
+    "tip": "",
+    "passage": "Teenagers are often told that they are lazy because they find it hard to get up in the morning. Research suggests a different explanation. During the teenage years, the body releases melatonin, the hormone that makes us sleepy, about two hours later than it does in childhood. Asking a sixteen-year-old to fall asleep at nine is therefore a little like asking an adult to do so at seven.\nMost experts recommend eight to ten hours of sleep for teenagers, yet many get less than seven on school nights. The effects go beyond feeling tired. Sleep is the time when the brain sorts and stores what it has learned, so students who cut their sleep in order to study longer may remember less, not more.\nSome schools have responded by starting lessons later. In several studies, students at these schools slept longer, were late less often and, in some cases, had fewer road accidents. Critics point out that later finishing times make life difficult for working parents and after-school sports. The debate shows that a simple idea can be complicated to put into practice."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Inference",
+    "stem": "What would the writer probably say to a student who studies until 2 a.m. every night?",
+    "choices": [
+     "You need more homework.",
+     "You may be forgetting more than you learn.",
+     "You will certainly pass every exam.",
+     "You should start at midnight."
+    ],
+    "answer": 1,
+    "explain": [
+     "นอนน้อยทำให้จำได้น้อยลง"
+    ],
+    "tip": "",
+    "passage": "Teenagers are often told that they are lazy because they find it hard to get up in the morning. Research suggests a different explanation. During the teenage years, the body releases melatonin, the hormone that makes us sleepy, about two hours later than it does in childhood. Asking a sixteen-year-old to fall asleep at nine is therefore a little like asking an adult to do so at seven.\nMost experts recommend eight to ten hours of sleep for teenagers, yet many get less than seven on school nights. The effects go beyond feeling tired. Sleep is the time when the brain sorts and stores what it has learned, so students who cut their sleep in order to study longer may remember less, not more.\nSome schools have responded by starting lessons later. In several studies, students at these schools slept longer, were late less often and, in some cases, had fewer road accidents. Critics point out that later finishing times make life difficult for working parents and after-school sports. The debate shows that a simple idea can be complicated to put into practice."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Vocabulary in context",
+    "stem": "The word \"Critics\" in paragraph 3 refers to people who ______.",
+    "choices": [
+     "support the idea",
+     "see problems with the idea",
+     "write about films",
+     "study accidents"
+    ],
+    "answer": 1,
+    "explain": [
+     "critics = ผู้ที่ไม่เห็นด้วยหรือชี้ข้อเสีย"
+    ],
+    "tip": "",
+    "passage": "Teenagers are often told that they are lazy because they find it hard to get up in the morning. Research suggests a different explanation. During the teenage years, the body releases melatonin, the hormone that makes us sleepy, about two hours later than it does in childhood. Asking a sixteen-year-old to fall asleep at nine is therefore a little like asking an adult to do so at seven.\nMost experts recommend eight to ten hours of sleep for teenagers, yet many get less than seven on school nights. The effects go beyond feeling tired. Sleep is the time when the brain sorts and stores what it has learned, so students who cut their sleep in order to study longer may remember less, not more.\nSome schools have responded by starting lessons later. In several studies, students at these schools slept longer, were late less often and, in some cases, had fewer road accidents. Critics point out that later finishing times make life difficult for working parents and after-school sports. The debate shows that a simple idea can be complicated to put into practice."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Detail",
+    "stem": "Where was the bacterium discovered?",
+    "choices": [
+     "In the deep sea",
+     "In a hospital laboratory",
+     "Outside a recycling plant",
+     "In a drinks bottle"
+    ],
+    "answer": 2,
+    "explain": [
+     "The microbe had been found outside a recycling plant"
+    ],
+    "tip": "",
+    "passage": "In 2016, scientists in Japan reported a bacterium that could break down PET, the plastic used in most drinks bottles. The microbe had been found outside a recycling plant, where it seemed to be using plastic as food. It worked slowly, but it gave researchers a starting point. Since then, several laboratories have altered the bacterium's enzymes so that they work many times faster.\nThe discovery is exciting because ordinary recycling usually lowers the quality of plastic. Enzymes, by contrast, can turn PET back into its original building blocks, which can be made into new bottles of the same quality. However, the process works best with plastic that is clean and has been ground into small pieces, and it does not work on many other kinds of plastic. Most researchers therefore see enzymes as one tool among many. Using less plastic in the first place is still the surest solution."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Contrast",
+    "stem": "What is the advantage of enzymes over ordinary recycling?",
+    "choices": [
+     "They make bottles stronger than glass.",
+     "The plastic does not need to be clean.",
+     "The new plastic can be as good as the original.",
+     "They work on every kind of plastic."
+    ],
+    "answer": 2,
+    "explain": [
+     "เอนไซม์คืนสารตั้งต้น จึงได้คุณภาพเท่าเดิม"
+    ],
+    "tip": "",
+    "passage": "In 2016, scientists in Japan reported a bacterium that could break down PET, the plastic used in most drinks bottles. The microbe had been found outside a recycling plant, where it seemed to be using plastic as food. It worked slowly, but it gave researchers a starting point. Since then, several laboratories have altered the bacterium's enzymes so that they work many times faster.\nThe discovery is exciting because ordinary recycling usually lowers the quality of plastic. Enzymes, by contrast, can turn PET back into its original building blocks, which can be made into new bottles of the same quality. However, the process works best with plastic that is clean and has been ground into small pieces, and it does not work on many other kinds of plastic. Most researchers therefore see enzymes as one tool among many. Using less plastic in the first place is still the surest solution."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Author's view",
+    "stem": "What does the writer think is the best way to solve the plastic problem?",
+    "choices": [
+     "Building more bottle factories",
+     "Reducing the use of plastic",
+     "Relying only on enzymes",
+     "Burning old plastic"
+    ],
+    "answer": 1,
+    "explain": [
+     "Using less plastic in the first place is still the surest solution"
+    ],
+    "tip": "",
+    "passage": "In 2016, scientists in Japan reported a bacterium that could break down PET, the plastic used in most drinks bottles. The microbe had been found outside a recycling plant, where it seemed to be using plastic as food. It worked slowly, but it gave researchers a starting point. Since then, several laboratories have altered the bacterium's enzymes so that they work many times faster.\nThe discovery is exciting because ordinary recycling usually lowers the quality of plastic. Enzymes, by contrast, can turn PET back into its original building blocks, which can be made into new bottles of the same quality. However, the process works best with plastic that is clean and has been ground into small pieces, and it does not work on many other kinds of plastic. Most researchers therefore see enzymes as one tool among many. Using less plastic in the first place is still the surest solution."
+   },
+   {
+    "part": 3,
+    "type": "mc4",
+    "strand": "Reading",
+    "topic": "Tone",
+    "stem": "The writer's attitude towards the enzymes is best described as ______.",
+    "choices": [
+     "hopeful but realistic",
+     "angry",
+     "bored",
+     "completely negative"
+    ],
+    "answer": 0,
+    "explain": [
+     "เห็นว่าน่าตื่นเต้นแต่บอกข้อจำกัดไว้ด้วย"
+    ],
+    "tip": "",
+    "passage": "In 2016, scientists in Japan reported a bacterium that could break down PET, the plastic used in most drinks bottles. The microbe had been found outside a recycling plant, where it seemed to be using plastic as food. It worked slowly, but it gave researchers a starting point. Since then, several laboratories have altered the bacterium's enzymes so that they work many times faster.\nThe discovery is exciting because ordinary recycling usually lowers the quality of plastic. Enzymes, by contrast, can turn PET back into its original building blocks, which can be made into new bottles of the same quality. However, the process works best with plastic that is clean and has been ground into small pieces, and it does not work on many other kinds of plastic. Most researchers therefore see enzymes as one tool among many. Using less plastic in the first place is still the surest solution."
+   }
+  ],
+  "tracks": [
+   "ep"
+  ]
+ },
+ {
   "id": "PC1-SCI-F1",
   "level": "ม.1",
   "subject": "sci",

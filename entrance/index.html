@@ -84,7 +84,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .hh{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}
 .lvs{display:flex;gap:6px}.lvs button{min-width:92px;font-family:Mitr,sans-serif;font-size:18px}
 .lvs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.schs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:16px 0 12px}
+.schs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 12px}
 .sch{text-align:left;padding:16px 18px;border-radius:16px;min-height:96px;font-family:Mitr,sans-serif;font-size:20px;line-height:1.3}
 .sch span{display:block;font:15px/1.45 Sarabun,sans-serif;color:var(--mute);margin-top:4px}
 .sch.on{background:#17605b;border-color:#17605b;color:#fff}.sch.on span{color:#d5ece9}
@@ -193,7 +193,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <script src="data/math-set1.js?v=9d482044"></script>
 <script src="data/sets-ai.js?v=e4d646c3"></script>
 <script src="data/sets-p6.js?v=2ccb9dd9"></script>
-<script src="data/sets-entry.js?v=f7858591"></script>
+<script src="data/sets-entry.js?v=ed399046"></script>
 <script src="data/methods.js?v=a1bd1ec5"></script>
 <script>
 {
@@ -215,16 +215,18 @@ function spark(vals){const W=90,H=26;if(vals.length<2)return'';const X=i=>3+(W-6
 const SUBJ_COLOR={'คณิตศาสตร์':'#4b3fae','ภาษาไทย':'#d0691b','วิทยาศาสตร์':'#1d8a5b','ภาษาอังกฤษ':'#2f7fb8','สังคมศึกษา':'#b23a7a'};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const SUBJ_NAME={thai:'ภาษาไทย',math:'คณิตศาสตร์',sci:'วิทยาศาสตร์',eng:'ภาษาอังกฤษ',soc:'สังคมศึกษา'};
-const SCH={pcshs:'จุฬาภรณ์ ตรัง',kpaos:'อบจ.กระบี่',ammart:'อำมาตย์พานิชนุกูล'};
+const SCH={pcshs:'จุฬาภรณ์ ตรัง',kpaos:'อบจ.กระบี่',ammart:'อำมาตย์พานิชนุกูล',ep:'ห้อง EP'};
 const TR={
  'ม.1':{
   pcshs:{sub:'วิทยาศาสตร์จุฬาภรณราชวิทยาลัย',sj:['math','sci'],ok:1,info:['รอบแรกสอบคณิตศาสตร์และวิทยาศาสตร์ ให้น้ำหนักคณิต 60% วิทย์ 40% เนื้อหา ป.1 ถึง ป.6 เทอม 1','จำนวนข้อและคะแนนวิชาคณิตของชุดฝึกใช้ตามข้อสอบ Pre-test ของจุฬาภรณ์ ปี 2565 (25 ข้อ 45 คะแนน 90 นาที) วิทย์ 60 ข้อ 90 นาที มีแบบครึ่งชุด 30 ข้อให้ฝึกสั้น ๆ ด้วย สนามจริงให้เวลาวิชาละ 2 ชั่วโมง']},
   kpaos:{sub:'โรงเรียน อบจ.กระบี่',sj:['math','sci','eng'],info:['ยังไม่พบโครงสร้างข้อสอบที่โรงเรียนเผยแพร่ เลือกวิชาตามการสอบ PRE-KPAOS ซึ่งวัดวิทย์ คณิต และภาษาต่างประเทศ','ตอนนี้ใช้ชุดปูพื้นฐานระดับ ป.6 ไปก่อน']},
-  ammart:{sub:'ห้องเรียนพิเศษและห้องปกติ',sj:['math','sci','eng','thai'],info:['ยังไม่พบโครงสร้างข้อสอบเข้า ม.1 ที่โรงเรียนเผยแพร่ ควรเทียบกับประกาศรับสมัครปีล่าสุด','ตอนนี้ใช้ชุดปูพื้นฐานระดับ ป.6 ไปก่อน']}},
+  ammart:{sub:'ห้องเรียนพิเศษและห้องปกติ',sj:['math','sci','eng','thai'],info:['ยังไม่พบโครงสร้างข้อสอบเข้า ม.1 ที่โรงเรียนเผยแพร่ ควรเทียบกับประกาศรับสมัครปีล่าสุด','ตอนนี้ใช้ชุดปูพื้นฐานระดับ ป.6 ไปก่อน']},
+  ep:{sub:'English Program ทุกโรงเรียน',sj:['eng','math','sci'],ok:1,info:['โจทย์คณิตและวิทย์เป็นภาษาอังกฤษ เฉลยอธิบายเป็นภาษาไทยพร้อมคำศัพท์ โครงสร้างตาม Pre-test EP ม.1 บดินทรเดชา ปี 2568: อังกฤษ 60 ข้อ วิทย์ 30 ข้อ คณิต 30 ข้อ รวม 600 คะแนน 180 นาที','แต่ละโรงเรียนต่างกัน เช่น สวนกุหลาบ ปี 2568 ใช้คณิต 25 วิทย์ 40 อังกฤษ 50 ข้อ และมีโจทย์ภาษาไทยปน ในกระบี่ อำมาตย์พานิชนุกูลเปิดห้อง EP ม.1 แต่ยังไม่พบโครงสร้างข้อสอบ ให้เทียบกับประกาศรับสมัครปีล่าสุด']}},
  'ม.4':{
   pcshs:{sub:'วิทยาศาสตร์จุฬาภรณราชวิทยาลัย',sj:['math','sci'],ok:1,info:['รอบแรกใช้ข้อสอบชุดเดียวกับมหิดลวิทยานุสรณ์และ วมว. สอบคณิตและวิทย์วิชาละ 90 นาที','คณิต 27 ข้อ: เลือกตอบ 12 เติมคำตอบ 10 และบทอ่านที่ไม่เคยเห็น 5 (ตามที่ผู้เข้าสอบจำมา) วิทย์ 35 ข้อ ชุดฝึกใช้แบบเลือกตอบทั้งหมดและให้ข้อละ 1 คะแนน เพราะไม่พบคะแนนจริงรายข้อ']},
   kpaos:{sub:'โรงเรียน อบจ.กระบี่',sj:['math','sci','eng'],info:['ยังไม่พบโครงสร้างข้อสอบที่โรงเรียนเผยแพร่ เลือกวิชาตามการสอบ PRE-KPAOS','ตอนนี้ใช้ชุดปูพื้นฐานระดับ ม.3 ไปก่อน']},
-  ammart:{sub:'ห้องเรียนพิเศษ SMTE และห้องปกติ',sj:['math','sci','eng','thai'],info:['ชุดคณิตใช้โครงข้อสอบ SMTE ปี 2567 ที่ผู้เข้าสอบรวบรวมไว้: เลือกตอบ 20 ข้อ ข้อละ 1.5 คะแนน และเติมคำตอบ 5 ข้อ ข้อละ 4 คะแนน เวลา 2 ชั่วโมง','ควรเทียบกับประกาศของอำมาตย์อีกครั้งว่าใช้ข้อสอบกลาง SMTE หรือออกเอง']}}};
+  ammart:{sub:'ห้องเรียนพิเศษ SMTE และห้องปกติ',sj:['math','sci','eng','thai'],info:['ชุดคณิตใช้โครงข้อสอบ SMTE ปี 2567 ที่ผู้เข้าสอบรวบรวมไว้: เลือกตอบ 20 ข้อ ข้อละ 1.5 คะแนน และเติมคำตอบ 5 ข้อ ข้อละ 4 คะแนน เวลา 2 ชั่วโมง','ควรเทียบกับประกาศของอำมาตย์อีกครั้งว่าใช้ข้อสอบกลาง SMTE หรือออกเอง']},
+  ep:{sub:'English Program ทุกโรงเรียน',sj:['eng','math','sci'],ok:1,info:['โครงสร้างตาม Pre-test EP ม.4 (SKR Pretest): อังกฤษ 40 ข้อ 60 นาที คณิต 15 ข้อ และวิทย์ 15 ข้อ โจทย์เป็นภาษาอังกฤษ','อำมาตย์พานิชนุกูล ม.ปลาย เปิดเป็นห้อง IEP (เน้นภาษาอังกฤษ) ให้เทียบกับประกาศรับสมัครปีล่าสุด']}}};
 const BASE={'ม.1':'ป.6','ม.4':'ม.3'};
 const setLv=s=>s.level||'ม.3';
 const subjects=()=>TR[user.lv][user.sch].sj.map(id=>({id,name:SUBJ_NAME[id]}));
