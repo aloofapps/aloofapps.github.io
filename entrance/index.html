@@ -84,24 +84,25 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .hh{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap}
 .lvs{display:flex;gap:6px}.lvs button{min-width:92px;font-family:Mitr,sans-serif;font-size:18px}
 .lvs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.schs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:16px 0 12px}
+.schs{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:16px 0 12px}
 .sch{text-align:left;padding:16px 18px;border-radius:16px;min-height:96px;font-family:Mitr,sans-serif;font-size:20px;line-height:1.3}
 .sch span{display:block;font:15px/1.45 Sarabun,sans-serif;color:var(--mute);margin-top:4px}
 .sch.on{background:#17605b;border-color:#17605b;color:#fff}.sch.on span{color:#d5ece9}
 .info{padding:14px 18px;font-size:16px}.info p{margin:0 0 6px}.info p:last-child{margin:0}
+#sets{margin-top:0}.hset{margin-top:26px}.nosj .hsj,.nosj #subj,.nosj #prog{display:none}.none{padding:20px}.trk{font:15px Sarabun,sans-serif;color:var(--mute);margin-left:8px}
 .tag{display:inline-block;border-radius:8px;padding:0 9px;font-size:14px;font-weight:700;margin-right:6px;background:var(--ok-bg);color:var(--ok)}.tag.w{background:var(--warn-bg);color:var(--ink)}
 </style>
 <main id="v-home" class="wrap hide">
   <div class="hh"><h1 style="font-size:clamp(28px,4vw,40px);margin:0">เลือกสนามสอบ</h1><div class="lvs" id="lvs" role="group" aria-label="ระดับที่สอบเข้า"></div></div>
   <div class="schs" id="schs"></div>
   <div class="card info" id="info"></div>
-  <h2 style="font-size:22px;margin:26px 0 0">วิชา</h2>
+  <h2 class="hsj" style="font-size:22px;margin:26px 0 0">วิชา</h2>
   <div class="subj" id="subj"></div>
-  <h2 style="font-size:22px">ชุดข้อสอบ</h2>
+  <h2 class="hset" style="font-size:22px">ชุดข้อสอบ<span class="trk" id="trk"></span></h2>
   <div class="sets" id="sets"></div>
-  <h2 style="font-size:22px;margin-top:28px">พัฒนาการของฉัน</h2>
+  <h2 class="hsj" style="font-size:22px;margin-top:28px">พัฒนาการในสนามนี้</h2>
   <div class="card" id="prog"></div>
-  <h2 style="font-size:22px;margin-top:28px">ประวัติการสอบของฉัน</h2>
+  <h2 style="font-size:22px;margin-top:28px">ประวัติการสอบในสนามนี้</h2>
   <div class="card" style="padding:8px 8px"><div class="scroll"><table class="hist" id="hist"></table></div></div>
 </main>
 
@@ -215,25 +216,27 @@ function spark(vals){const W=90,H=26;if(vals.length<2)return'';const X=i=>3+(W-6
 const SUBJ_COLOR={'คณิตศาสตร์':'#4b3fae','ภาษาไทย':'#d0691b','วิทยาศาสตร์':'#1d8a5b','ภาษาอังกฤษ':'#2f7fb8','สังคมศึกษา':'#b23a7a'};
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const SUBJ_NAME={thai:'ภาษาไทย',math:'คณิตศาสตร์',sci:'วิทยาศาสตร์',eng:'ภาษาอังกฤษ',soc:'สังคมศึกษา'};
-const SCH={pcshs:'จุฬาภรณ์ ตรัง',kpaos:'อบจ.กระบี่',ammart:'อำมาตย์พานิชนุกูล',ep:'ห้อง EP'};
+const SCH={pcshs:'จุฬาภรณ์ ตรัง',kpaos:'อบจ.กระบี่',ammart:'อำมาตย์ฯ',ep:'ห้อง EP',base:'ปูพื้นฐาน'};
 const TR={
  'ม.1':{
-  pcshs:{sub:'วิทยาศาสตร์จุฬาภรณราชวิทยาลัย',sj:['math','sci'],ok:1,info:['รอบแรกสอบคณิตศาสตร์และวิทยาศาสตร์ ให้น้ำหนักคณิต 60% วิทย์ 40% เนื้อหา ป.1 ถึง ป.6 เทอม 1','จำนวนข้อและคะแนนวิชาคณิตของชุดฝึกใช้ตามข้อสอบ Pre-test ของจุฬาภรณ์ ปี 2565 (25 ข้อ 45 คะแนน 90 นาที) วิทย์ 60 ข้อ 90 นาที มีแบบครึ่งชุด 30 ข้อให้ฝึกสั้น ๆ ด้วย สนามจริงให้เวลาวิชาละ 2 ชั่วโมง']},
-  kpaos:{sub:'โรงเรียน อบจ.กระบี่',sj:['math','sci','eng'],info:['ยังไม่พบโครงสร้างข้อสอบที่โรงเรียนเผยแพร่ เลือกวิชาตามการสอบ PRE-KPAOS ซึ่งวัดวิทย์ คณิต และภาษาต่างประเทศ','ตอนนี้ใช้ชุดปูพื้นฐานระดับ ป.6 ไปก่อน']},
-  ammart:{sub:'ห้องเรียนพิเศษและห้องปกติ',sj:['math','sci','eng','thai'],info:['ยังไม่พบโครงสร้างข้อสอบเข้า ม.1 ที่โรงเรียนเผยแพร่ ควรเทียบกับประกาศรับสมัครปีล่าสุด','ตอนนี้ใช้ชุดปูพื้นฐานระดับ ป.6 ไปก่อน']},
-  ep:{sub:'English Program ทุกโรงเรียน',sj:['eng','math','sci'],ok:1,info:['เรียน ป.5 ให้เริ่มที่บันไดขั้นที่ 1 แล้วขั้นที่ 2 (ชุดละ 20 ข้อ) ได้ 80% ขึ้นไปค่อยไปต่อที่ชุดแนวเข้า EP ม.1','โจทย์คณิตและวิทย์เป็นภาษาอังกฤษ เฉลยอธิบายเป็นภาษาไทยพร้อมคำศัพท์ โครงสร้างตาม Pre-test EP ม.1 บดินทรเดชา ปี 2568: อังกฤษ 60 ข้อ วิทย์ 30 ข้อ คณิต 30 ข้อ รวม 600 คะแนน 180 นาที','แต่ละโรงเรียนต่างกัน เช่น สวนกุหลาบ ปี 2568 ใช้คณิต 25 วิทย์ 40 อังกฤษ 50 ข้อ และมีโจทย์ภาษาไทยปน ในกระบี่ อำมาตย์พานิชนุกูลเปิดห้อง EP ม.1 แต่ยังไม่พบโครงสร้างข้อสอบ ให้เทียบกับประกาศรับสมัครปีล่าสุด']}},
+  pcshs:{sub:'สอบวิทย์และคณิต',sj:['math','sci'],ok:1,info:['รอบแรกสอบคณิตศาสตร์และวิทยาศาสตร์ ให้น้ำหนักคณิต 60% วิทย์ 40% เนื้อหา ป.1 ถึง ป.6 เทอม 1','จำนวนข้อและคะแนนวิชาคณิตของชุดฝึกใช้ตามข้อสอบ Pre-test ของจุฬาภรณ์ ปี 2565 (25 ข้อ 45 คะแนน 90 นาที) วิทย์ 60 ข้อ 90 นาที มีแบบครึ่งชุด 30 ข้อให้ฝึกสั้น ๆ ด้วย สนามจริงให้เวลาวิชาละ 2 ชั่วโมง']},
+  kpaos:{sub:'โรงเรียน อบจ.กระบี่',sj:['math','sci','eng'],info:['ยังไม่พบโครงสร้างข้อสอบที่โรงเรียนเผยแพร่ การสอบ PRE-KPAOS วัดวิทย์ คณิต และภาษาต่างประเทศ','ยังไม่มีชุดเฉพาะของโรงเรียนนี้ ระหว่างรอข้อสอบจริง ให้ฝึกที่ช่อง “ปูพื้นฐาน” ไปก่อน']},
+  ammart:{sub:'อำมาตย์พานิชนุกูล',sj:['math','sci','eng','thai'],info:['ยังไม่พบโครงสร้างข้อสอบเข้า ม.1 ที่โรงเรียนเผยแพร่ ควรเทียบกับประกาศรับสมัครปีล่าสุด','ยังไม่มีชุดเฉพาะของโรงเรียนนี้ ระหว่างรอข้อสอบจริง ให้ฝึกที่ช่อง “ปูพื้นฐาน” ไปก่อน']},
+  ep:{sub:'English Program ทุกโรงเรียน',sj:['eng','math','sci'],ok:1,info:['เรียน ป.5 ให้เริ่มที่บันไดขั้นที่ 1 แล้วขั้นที่ 2 (ชุดละ 20 ข้อ) ได้ 80% ขึ้นไปค่อยไปต่อที่ชุดแนวเข้า EP ม.1','โจทย์คณิตและวิทย์เป็นภาษาอังกฤษ เฉลยอธิบายเป็นภาษาไทยพร้อมคำศัพท์ โครงสร้างตาม Pre-test EP ม.1 บดินทรเดชา ปี 2568: อังกฤษ 60 ข้อ วิทย์ 30 ข้อ คณิต 30 ข้อ รวม 600 คะแนน 180 นาที','แต่ละโรงเรียนต่างกัน เช่น สวนกุหลาบ ปี 2568 ใช้คณิต 25 วิทย์ 40 อังกฤษ 50 ข้อ และมีโจทย์ภาษาไทยปน ในกระบี่ อำมาตย์พานิชนุกูลเปิดห้อง EP ม.1 แต่ยังไม่พบโครงสร้างข้อสอบ ให้เทียบกับประกาศรับสมัครปีล่าสุด']},
+  base:{sub:'แนว O-NET ป.6 ใช้ได้ทุกสนาม',sj:['math','sci','eng','thai'],ok:1,info:['ชุดกลางตามโครงสร้างข้อสอบ O-NET ป.6 ไม่ใช่ข้อสอบของโรงเรียนใด ใช้วัดพื้นฐานก่อนไปฝึกชุดของแต่ละสนาม']}},
  'ม.4':{
-  pcshs:{sub:'วิทยาศาสตร์จุฬาภรณราชวิทยาลัย',sj:['math','sci'],ok:1,info:['รอบแรกใช้ข้อสอบชุดเดียวกับมหิดลวิทยานุสรณ์และ วมว. สอบคณิตและวิทย์วิชาละ 90 นาที','คณิต 27 ข้อ: เลือกตอบ 12 เติมคำตอบ 10 และบทอ่านที่ไม่เคยเห็น 5 (ตามที่ผู้เข้าสอบจำมา) วิทย์ 35 ข้อ ชุดฝึกใช้แบบเลือกตอบทั้งหมดและให้ข้อละ 1 คะแนน เพราะไม่พบคะแนนจริงรายข้อ']},
-  kpaos:{sub:'โรงเรียน อบจ.กระบี่',sj:['math','sci','eng'],info:['ยังไม่พบโครงสร้างข้อสอบที่โรงเรียนเผยแพร่ เลือกวิชาตามการสอบ PRE-KPAOS','ตอนนี้ใช้ชุดปูพื้นฐานระดับ ม.3 ไปก่อน']},
-  ammart:{sub:'ห้องเรียนพิเศษ SMTE และห้องปกติ',sj:['math','sci','eng','thai'],info:['ชุดคณิตใช้โครงข้อสอบ SMTE ปี 2567 ที่ผู้เข้าสอบรวบรวมไว้: เลือกตอบ 20 ข้อ ข้อละ 1.5 คะแนน และเติมคำตอบ 5 ข้อ ข้อละ 4 คะแนน เวลา 2 ชั่วโมง','ควรเทียบกับประกาศของอำมาตย์อีกครั้งว่าใช้ข้อสอบกลาง SMTE หรือออกเอง']},
-  ep:{sub:'English Program ทุกโรงเรียน',sj:['eng','math','sci'],ok:1,info:['โครงสร้างตาม Pre-test EP ม.4 (SKR Pretest): อังกฤษ 40 ข้อ 60 นาที คณิต 15 ข้อ และวิทย์ 15 ข้อ โจทย์เป็นภาษาอังกฤษ','อำมาตย์พานิชนุกูล ม.ปลาย เปิดเป็นห้อง IEP (เน้นภาษาอังกฤษ) ให้เทียบกับประกาศรับสมัครปีล่าสุด']}}};
+  pcshs:{sub:'สอบวิทย์และคณิต',sj:['math','sci'],ok:1,info:['รอบแรกใช้ข้อสอบชุดเดียวกับมหิดลวิทยานุสรณ์และ วมว. สอบคณิตและวิทย์วิชาละ 90 นาที','คณิต 27 ข้อ: เลือกตอบ 12 เติมคำตอบ 10 และบทอ่านที่ไม่เคยเห็น 5 (ตามที่ผู้เข้าสอบจำมา) วิทย์ 35 ข้อ ชุดฝึกใช้แบบเลือกตอบทั้งหมดและให้ข้อละ 1 คะแนน เพราะไม่พบคะแนนจริงรายข้อ']},
+  kpaos:{sub:'โรงเรียน อบจ.กระบี่',sj:['math','sci','eng'],info:['ยังไม่พบโครงสร้างข้อสอบที่โรงเรียนเผยแพร่ การสอบ PRE-KPAOS วัดวิทย์ คณิต และภาษาต่างประเทศ','ยังไม่มีชุดเฉพาะของโรงเรียนนี้ ระหว่างรอข้อสอบจริง ให้ฝึกที่ช่อง “ปูพื้นฐาน” ไปก่อน']},
+  ammart:{sub:'อำมาตย์พานิชนุกูล SMTE',sj:['math','sci','eng','thai'],info:['ชุดคณิตใช้โครงข้อสอบ SMTE ปี 2567 ที่ผู้เข้าสอบรวบรวมไว้: เลือกตอบ 20 ข้อ ข้อละ 1.5 คะแนน และเติมคำตอบ 5 ข้อ ข้อละ 4 คะแนน เวลา 2 ชั่วโมง','ควรเทียบกับประกาศของอำมาตย์อีกครั้งว่าใช้ข้อสอบกลาง SMTE หรือออกเอง']},
+  ep:{sub:'English Program ทุกโรงเรียน',sj:['eng','math','sci'],ok:1,info:['โครงสร้างตาม Pre-test EP ม.4 (SKR Pretest): อังกฤษ 40 ข้อ 60 นาที คณิต 15 ข้อ และวิทย์ 15 ข้อ โจทย์เป็นภาษาอังกฤษ','อำมาตย์พานิชนุกูล ม.ปลาย เปิดเป็นห้อง IEP (เน้นภาษาอังกฤษ) ให้เทียบกับประกาศรับสมัครปีล่าสุด']},
+  base:{sub:'แนว O-NET ม.3 ใช้ได้ทุกสนาม',sj:['math','sci','eng','thai'],ok:1,info:['ชุดกลางตามโครงสร้างข้อสอบ O-NET ม.3 ไม่ใช่ข้อสอบของโรงเรียนใด ใช้วัดพื้นฐานก่อนไปฝึกชุดของแต่ละสนาม']}}};
 const BASE={'ม.1':'ป.6','ม.4':'ม.3'};
 const setLv=s=>s.level||'ม.3';
-const subjects=()=>TR[user.lv][user.sch].sj.map(id=>({id,name:SUBJ_NAME[id]}));
+const subjects=()=>TR[user.lv][user.sch].sj.filter(id=>visibleSets().some(s=>s.subject===id)).map(id=>({id,name:SUBJ_NAME[id]}));
 const fullOf=s=>s.questions.reduce((a,q)=>a+s.parts[q.part].points,0);
 const SETS=window.EXAM_SETS||[];
 let user=store.get('entry.user',null);if(user&&!(TR[user.lv]&&TR[user.lv][user.sch]))user=null;let subjSel='math',ex=null,tick=null;
-const visibleSets=()=>SETS.filter(s=>s.tracks?s.level===user.lv&&s.tracks.includes(user.sch):setLv(s)===BASE[user.lv]).sort((a,b)=>(b.tracks?1:0)-(a.tracks?1:0)||a.id.localeCompare(b.id));
+const visibleSets=()=>SETS.filter(s=>user.sch==='base'?!s.tracks&&setLv(s)===BASE[user.lv]:!!s.tracks&&s.level===user.lv&&s.tracks.includes(user.sch)).sort((a,b)=>(b.tracks?1:0)-(a.tracks?1:0)||a.id.localeCompare(b.id));
 function show(id){for(const v of ['login','home','exam','result'])$('#v-'+v).classList.toggle('hide',v!==id);window.scrollTo(0,0);
   $('#who').textContent=user?`${user.name} · เตรียมเข้า ${user.lv}`:'';$('#logout').classList.toggle('hide',!user)}
 
@@ -251,18 +254,18 @@ function home(){
   $('#lvs').innerHTML=Object.keys(TR).map(l=>`<button data-lv="${l}" class="${l===user.lv?'on':''}" aria-pressed="${l===user.lv}">เข้า ${l}</button>`).join('');
   $('#schs').innerHTML=Object.keys(SCH).map(k=>`<button class="sch ${k===user.sch?'on':''}" data-sch="${k}" aria-pressed="${k===user.sch}">${SCH[k]}<span>${T[k].sub}</span></button>`).join('');
   $('#info').innerHTML=`<p><span class="tag ${t.ok?'':'w'}">${t.ok?'มีข้อมูลโครงสร้างอ้างอิง':'ต้องเทียบกับประกาศโรงเรียน'}</span></p>`+t.info.map(x=>`<p>${x}</p>`).join('');
-  if(!subjects().some(s=>s.id===subjSel))subjSel='math';
+  const sj=subjects();$('#v-home').classList.toggle('nosj',!sj.length);if(sj.length&&!sj.some(s=>s.id===subjSel))subjSel=sj[0].id;$('#trk').textContent=SCH[user.sch]+' · เข้า '+user.lv;
   drawSubj(h);
-  const list=visibleSets().filter(x=>x.subject===subjSel);
+  const list=sj.length?visibleSets().filter(x=>x.subject===subjSel):[];
   $('#sets').innerHTML=list.map((s,i)=>{const best=h.filter(r=>r.set===s.id).reduce((m,r)=>Math.max(m,r.score/r.full*100),-1);
-    return `<div class="set"><div><div class="t">${s.tracks?'':'ปูพื้นฐาน '+BASE[user.lv]+' · '}${esc(s.tracks?s.title:s.title.replace(/^ป\.6 /,''))}</div><div class="meta">${s.questions.length} ข้อ · ${s.minutes} นาที${s.tracks?(s.note?' · '+esc(s.note):''):' · แนว O-NET'}${best>=0?' · ดีที่สุด '+best.toFixed(0)+'%':''}</div></div><button class="pri" data-go="${esc(s.id)}">เริ่มสอบ</button></div>`}).join('')||'<p class="muted">ยังไม่มีชุดข้อสอบในวิชานี้</p>';
-  $('#hist').innerHTML=h.length?'<tr><th>วันที่</th><th>ชุด</th><th class="n">คะแนน</th><th class="n">เวลาที่ใช้</th></tr>'+h.slice().reverse().map(r=>`<tr><td>${new Date(r.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(r.title)}</td><td class="n">${r.score} / ${r.full}</td><td class="n">${Math.round(r.secs/60)} นาที</td></tr>`).join(''):'<tr><td class="muted">ยังไม่เคยสอบ เลือกชุดข้อสอบด้านบนเพื่อเริ่ม</td></tr>';
+    return `<div class="set"><div><div class="t">${s.tracks?'':'แนว O-NET '+BASE[user.lv]+' · '}${esc(s.tracks?s.title:s.title.replace(/^ป\.6 /,''))}</div><div class="meta">${s.questions.length} ข้อ · ${s.minutes} นาที${s.tracks?(s.note?' · '+esc(s.note):''):''}${best>=0?' · ดีที่สุด '+best.toFixed(0)+'%':''}</div></div><button class="pri" data-go="${esc(s.id)}">เริ่มสอบ</button></div>`}).join('')||'<div class="card none"><p style="margin:0 0 10px">ยังไม่มีชุดข้อสอบเฉพาะของสนามนี้</p><button class="pri" data-base>ไปที่ช่องปูพื้นฐาน</button></div>';
+  const hh=h.filter(inLv);$('#hist').innerHTML=hh.length?'<tr><th>วันที่</th><th>ชุด</th><th class="n">คะแนน</th><th class="n">เวลาที่ใช้</th></tr>'+hh.slice().reverse().map(r=>`<tr><td>${new Date(r.at).toLocaleString('th-TH',{dateStyle:'medium',timeStyle:'short'})}</td><td>${esc(r.title)}</td><td class="n">${r.score} / ${r.full}</td><td class="n">${Math.round(r.secs/60)} นาที</td></tr>`).join(''):'<tr><td class="muted">ยังไม่เคยสอบสนามนี้ เลือกชุดข้อสอบด้านบนเพื่อเริ่ม</td></tr>';
   drawProg(h);show('home')}
 function drawSubj(rows){const code=r=>{const st=SETS.find(x=>x.id===r.set);return st?st.subject:r.subject};
   $('#subj').innerHTML=subjects().map(s=>{const n=visibleSets().filter(x=>x.subject===s.id).length,mine=rows.filter(r=>code(r)===s.id&&inLv(r));
     const avg=mine.length?Math.round(mine.reduce((a,r)=>a+r.score/r.full*100,0)/mine.length):null;
     return `<button class="sj ${s.id===subjSel?'on':''}" data-s="${s.id}" ${n?'':'disabled'}><span class="nm">${s.name}</span><span class="st">${n?`${n} ชุด · ทำแล้ว ${mine.length} ครั้ง${avg!=null?' · เฉลี่ย '+avg+'%':''}`:'ยังไม่มีชุดข้อสอบ'}</span></button>`}).join('')}
-const inLv=r=>{const st=SETS.find(x=>x.id===r.set);return !!st&&(st.level===user.lv||setLv(st)===BASE[user.lv])};
+const inLv=r=>visibleSets().some(x=>x.id===r.set);
 function normRows(rows){return rows.map(r=>{const st=SETS.find(x=>x.id===r.set);const full=+r.full||(st?st.questions.reduce((a,q)=>a+st.parts[q.part].points,0):100);
   return{at:+r.at,set:r.set,subj:st?st.subjectName:(SUBJ_NAME[r.subject]||r.subject),pct:Math.max(0,Math.min(100,+r.score/full*100))}}).filter(r=>isFinite(r.pct)).sort((a,b)=>a.at-b.at)}
 function drawProg(rows){const R=normRows(rows.filter(inLv)),subs=subjects().map(s=>s.name);
@@ -273,7 +276,7 @@ function drawProg(rows){const R=normRows(rows.filter(inLv)),subs=subjects().map(
   const ser=subs.filter(s=>by[s]).map(s=>({name:s,color:SUBJ_COLOR[s]||'#666',pts:by[s].map(r=>({y:r.pct,t:`${s} · ${(SETS.find(x=>x.id===r.set)||{title:r.set}).title} · ${r.pct.toFixed(1)}%`}))}));
   $('#prog').innerHTML=`<div class="pgrid">${chips}</div>`+(ser.length?lineChart(ser,{label:'กราฟคะแนนร้อยละของแต่ละครั้ง'})+`<div class="plg">${ser.map(x=>`<span style="--c:${x.color}">${x.name}</span>`).join('')}<span style="--c:var(--sheet)">เส้นประ = ครึ่งหนึ่ง (50%)</span></div>`:'<p class="muted" style="margin:0">เริ่มทำข้อสอบชุดแรก แล้วกราฟพัฒนาการจะขึ้นที่นี่</p>')}
 $('#subj').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b&&!b.disabled){subjSel=b.dataset.s;home()}});
-$('#sets').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)start(SETS.find(s=>s.id===b.dataset.go))});
+$('#sets').addEventListener('click',e=>{if(e.target.closest('[data-base]')){user.sch='base';store.set('entry.user',user);home();scrollTo(0,0);return}const b=e.target.closest('[data-go]');if(b)start(SETS.find(s=>s.id===b.dataset.go))});
 
 $('#lvs').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(b){user.lv=b.dataset.lv;store.set('entry.user',user);home()}});
 $('#schs').addEventListener('click',e=>{const b=e.target.closest('[data-sch]');if(b){user.sch=b.dataset.sch;store.set('entry.user',user);home()}});
