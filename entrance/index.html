@@ -48,11 +48,12 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 <main id="v-login" class="wrap hide">
   <form class="card login" id="loginForm" novalidate>
     <h1 style="font-size:30px">เข้าห้องสอบ</h1>
-    <p class="muted" style="margin:0">ใส่ชื่อเล่นก็ได้ ใช้แยกประวัติคะแนนของแต่ละคนในเครื่องนี้</p>
+    <p class="muted" style="margin:0" id="loginNote">ใส่ชื่อเล่นก็ได้ ใช้แยกประวัติคะแนนของแต่ละคนในเครื่องนี้</p>
     <label for="fName">ชื่อผู้สอบ</label><input id="fName" autocomplete="off" maxlength="40" placeholder="เช่น ปลายฟ้า">
+    <div id="pinBox" class="hide"><label for="fPin">รหัส 4 ตัวเลข</label><input id="fPin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="ตั้งเองครั้งแรก แล้วใช้รหัสเดิมทุกเครื่อง"></div>
     <label for="fLevel">เตรียมสอบเข้า</label><select id="fLevel"><option value="ม.1">ม.1 (เรียนอยู่ ป.5–ป.6)</option><option value="ม.4">ม.4 (เรียนอยู่ ม.2–ม.3)</option></select>
     <div class="err" id="loginErr"></div>
-    <button class="pri" style="width:100%;margin-top:6px">เข้าสู่ระบบ</button>
+    <button class="pri" id="loginBtn" style="width:100%;margin-top:6px">เข้าสู่ระบบ</button>
   </form>
 </main>
 
@@ -103,6 +104,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
   <h2 class="hsj" style="font-size:22px;margin-top:28px">พัฒนาการในสนามนี้</h2>
   <div class="card" id="prog"></div>
   <h2 style="font-size:22px;margin-top:28px">ประวัติการสอบในสนามนี้</h2>
+  <p class="muted" id="syncHome" style="font-size:15px;margin:-4px 0 10px"></p>
   <div class="card" style="padding:8px 8px"><div class="scroll"><table class="hist" id="hist"></table></div></div>
 </main>
 
@@ -140,6 +142,8 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .legend{font-size:13px;color:var(--mute);margin:10px 0 14px}
 </style>
 <main id="v-exam" class="wrap hide">
+  <button id="quit" style="margin:0 0 12px">← ย้อนกลับ (ไม่นับคะแนน)</button>
+  <div class="card hide" id="quitBox" role="alertdialog" aria-labelledby="quitT" style="margin-bottom:14px"><b id="quitT">ออกจากข้อสอบชุดนี้ไหม</b><p style="margin:4px 0 12px">คำตอบรอบนี้จะไม่ถูกบันทึก และไม่นำไปคิดคะแนนหรือพัฒนาการ</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="pri" id="quitYes">ออก ไม่นับคะแนน</button><button id="quitNo">ทำต่อ</button></div></div>
   <div class="bar"><h2 id="exTitle" style="font-size:22px;margin:0"></h2><div class="timer" id="timer" aria-live="off">90:00</div></div>
   <div class="exam">
     <section class="card" id="qbox"></section>
@@ -235,22 +239,53 @@ const setLv=s=>s.level||'ม.3';
 const subjects=()=>TR[user.lv][user.sch].sj.filter(id=>visibleSets().some(s=>s.subject===id)).map(id=>({id,name:SUBJ_NAME[id]}));
 const fullOf=s=>s.questions.reduce((a,q)=>a+s.parts[q.part].points,0);
 const SETS=window.EXAM_SETS||[];
+const API='https://script.google.com/macros/s/AKfycbwGLuzmNEDpoh6t041dIsbIPKZiuq077IF_Si7eMLPPVpEDhL3fP1XQ8MZrichrsU5kzg/exec';
 let user=store.get('entry.user',null);if(user&&!(TR[user.lv]&&TR[user.lv][user.sch]))user=null;let subjSel='math',ex=null,tick=null;
 const visibleSets=()=>SETS.filter(s=>user.sch==='base'?!s.tracks&&setLv(s)===BASE[user.lv]:!!s.tracks&&s.level===user.lv&&s.tracks.includes(user.sch)).sort((a,b)=>(b.tracks?1:0)-(a.tracks?1:0)||a.id.localeCompare(b.id));
 function show(id){for(const v of ['login','home','exam','result'])$('#v-'+v).classList.toggle('hide',v!==id);window.scrollTo(0,0);
   $('#who').textContent=user?`${user.name} · เตรียมเข้า ${user.lv}`:'';$('#logout').classList.toggle('hide',!user)}
 
 // ---------- login ----------
-$('#loginForm').addEventListener('submit',e=>{e.preventDefault();const name=$('#fName').value.trim();
-  if(!name){$('#loginErr').textContent='ใส่ชื่อผู้สอบก่อน';return}
-  user={name,lv:$('#fLevel').value,sch:'pcshs'};store.set('entry.user',user);home()});
-$('#fName').addEventListener('input',()=>$('#loginErr').textContent='');
-$('#logout').addEventListener('click',()=>{user=null;store.set('entry.user',null);$('#fName').value='';show('login')});
+// บัญชี = ชื่อ + รหัส 4 ตัว ส่งขึ้นไปเฉพาะค่าที่เข้ารหัสแล้ว ไม่ส่งตัวรหัส
+let creating='';
+const norm=s=>s.trim().replace(/\s+/g,' ');
+const token=async(name,pin)=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('entrance|'+name.toLowerCase()+'|'+pin)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+async function call(body){const c=new AbortController(),t=setTimeout(()=>c.abort(),25000);try{const r=await fetch(API,{method:'POST',body:JSON.stringify(body),signal:c.signal});return await r.json()}catch(e){return{ok:false,code:'net'}}finally{clearTimeout(t)}}
+const MSG={pin:'รหัสไม่ตรงกับชื่อนี้ ถ้าเป็นชื่อของคนอื่น ให้เติมตัวอักษรให้ต่างกัน เช่น ฟ้า ก.',locked:'ใส่รหัสผิดหลายครั้ง รอ 15 นาทีแล้วลองใหม่',net:'เชื่อมต่อไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่',full:'ระบบรับชื่อใหม่ไม่ได้ในตอนนี้'};
+const hkey=n=>'entry.hist.'+n;
+function mergeRows(name,rows){const m=new Map(store.get(hkey(name),[]).map(r=>[r.at+'|'+r.set,r]));rows.forEach(r=>{const k=r.at+'|'+r.set;m.set(k,{...(m.get(k)||{}),...r,s:1})});store.set(hkey(name),[...m.values()].sort((a,b)=>a.at-b.at))}
+const slim=r=>({at:r.at,set:r.set,title:r.title,subject:r.subject,score:r.score,full:r.full,secs:r.secs});
+let syncing=null,again=false,lastSync=0;
+function setSync(t){$('#syncHome').textContent=t;if(!$('#v-result').classList.contains('hide'))$('#syncMsg').textContent=t}
+async function sync(){if(!API||!user||!user.tk)return;if(syncing){again=true;return syncing}
+  const u=user;setSync('กำลังบันทึกคะแนนออนไลน์…');
+  syncing=(async()=>{const r=await call({name:u.name,tk:u.tk,rows:store.get(hkey(u.name),[]).filter(x=>!x.s).map(slim)});
+    if(r.ok){mergeRows(u.name,r.rows);lastSync=Date.now()}
+    if(user!==u)return;
+    if(r.ok){if(!$('#v-home').classList.contains('hide'))home(1);setSync('บันทึกออนไลน์แล้ว เปิดเครื่องไหนก็เห็นคะแนนเดิม ใช้ชื่อและรหัสเดิม')}
+    else if(r.code==='pin'||r.code==='new'){user=null;store.set('entry.user',null);loginView(u.name,MSG.pin)}
+    else setSync('ยังบันทึกออนไลน์ไม่ได้ คะแนนเก็บในเครื่องนี้ก่อน ระบบจะส่งให้เองเมื่อเปิดครั้งหน้า')})();
+  await syncing;syncing=null;if(again){again=false;return sync()}}
+function loginView(name,msg){$('#fName').value=name||'';$('#fPin').value='';creating='';$('#loginBtn').textContent='เข้าสู่ระบบ';$('#loginErr').textContent=msg||'';show('login')}
+if(API){$('#pinBox').classList.remove('hide');$('#loginNote').textContent='ใช้ชื่อและรหัสเดิม เปิดเครื่องไหนก็เห็นคะแนนเดิม ชื่อเล่นก็พอ ไม่ต้องใส่ชื่อจริง'}
+$('#loginForm').addEventListener('submit',async e=>{e.preventDefault();const name=norm($('#fName').value),pin=$('#fPin').value.trim(),err=t=>$('#loginErr').textContent=t,btn=$('#loginBtn');
+  if(!name)return err('ใส่ชื่อผู้สอบก่อน');
+  const u={name,lv:$('#fLevel').value,sch:'pcshs'};
+  if(API){if(!/^\d{4}$/.test(pin))return err('ใส่รหัสเป็นตัวเลข 4 ตัว');
+    if(btn.disabled)return;btn.disabled=true;err('');const t0=btn.textContent;btn.textContent='กำลังตรวจสอบ…';
+    try{u.tk=await token(name,pin);const mk=creating===name+pin;const r=await call({name,tk:u.tk,create:mk,rows:mk?store.get(hkey(name),[]).filter(x=>!x.s).map(slim):[]});
+      if(r.code==='new'){creating=name+pin;btn.textContent='สร้างชื่อใหม่ “'+name+'”';return err('ยังไม่มีชื่อนี้ในระบบ ถ้าใช้ครั้งแรก กดปุ่มอีกครั้งเพื่อสร้าง และจำรหัสไว้')}
+      if(!r.ok){btn.textContent=t0;return err(MSG[r.code]||'ระบบขัดข้อง ลองใหม่อีกครั้ง')}
+      mergeRows(name,r.rows);btn.textContent='เข้าสู่ระบบ'}finally{btn.disabled=false}}
+  creating='';user=u;store.set('entry.user',user);home()});
+$('#fPin').addEventListener('input',()=>{creating='';$('#loginErr').textContent='';$('#loginBtn').textContent='เข้าสู่ระบบ'});
+$('#fName').addEventListener('input',()=>{creating='';$('#loginErr').textContent='';$('#loginBtn').textContent='เข้าสู่ระบบ'});
+$('#logout').addEventListener('click',()=>{leaveExam();user=null;store.set('entry.user',null);loginView('')});
 
 // ---------- home ----------
 function hist(){return store.get('entry.hist.'+(user?user.name:''),[])}
-function home(){
-  const h=hist(),T=TR[user.lv],t=T[user.sch];
+function home(noSync){
+  if(noSync!==1&&(hist().some(r=>!r.s)||Date.now()-lastSync>60000))sync();const h=hist(),T=TR[user.lv],t=T[user.sch];
   $('#lvs').innerHTML=Object.keys(TR).map(l=>`<button data-lv="${l}" class="${l===user.lv?'on':''}" aria-pressed="${l===user.lv}">เข้า ${l}</button>`).join('');
   $('#schs').innerHTML=Object.keys(SCH).map(k=>`<button class="sch ${k===user.sch?'on':''}" data-sch="${k}" aria-pressed="${k===user.sch}">${SCH[k]}<span>${T[k].sub}</span></button>`).join('');
   $('#info').innerHTML=`<p><span class="tag ${t.ok?'':'w'}">${t.ok?'มีข้อมูลโครงสร้างอ้างอิง':'ต้องเทียบกับประกาศโรงเรียน'}</span></p>`+t.info.map(x=>`<p>${x}</p>`).join('');
@@ -284,7 +319,7 @@ $('#schs').addEventListener('click',e=>{const b=e.target.closest('[data-sch]');i
 // ---------- exam ----------
 const blank=q=>q.type==='yesno'?q.subs.map(()=>null):q.type==='order'?q.slots.map(()=>null):q.type==='pair'?[null,null]:q.type==='pick2'?[]:null;
 function start(set){ex={set,cur:0,ans:set.questions.map(blank),flag:set.questions.map(()=>false),t0:Date.now(),end:Date.now()+set.minutes*60000,left:set.minutes*60};
-  $('#exTitle').textContent=set.title;clearInterval(tick);tick=setInterval(()=>{ex.left=Math.round((ex.end-Date.now())/1000);drawTimer();if(ex.left<=0)finish()},1000);drawTimer();drawQ();show('exam')}
+  $('#exTitle').textContent=set.title;clearInterval(tick);tick=setInterval(()=>{ex.left=Math.round((ex.end-Date.now())/1000);drawTimer();if(ex.left<=0)finish()},1000);drawTimer();drawQ();$('#quitBox').classList.add('hide');show('exam');pushNav()}
 function drawTimer(){if(ex.left<0)ex.left=0;const m=Math.floor(ex.left/60),s=ex.left%60;$('#timer').textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;$('#timer').classList.toggle('low',ex.left<300)}
 const answered=i=>{const q=ex.set.questions[i],a=ex.ans[i];if(q.type==='pick2')return a.length===2;return Array.isArray(a)?a.every(v=>v!==null):a!==null&&a!==''};
 const lbl=(q,k)=>q.optionLabels?q.optionLabels[k]:String(k+1);
@@ -331,7 +366,17 @@ function grade(q,a,pts){let f=0;
   else if(q.type==='pair'||q.type==='order')f=q.answer.every((v,k)=>a[k]===v)?1:0;
   else if(q.type==='yesno'){const c=q.answer.filter((v,k)=>a[k]===v).length,n=q.answer.length;f=q.ynAll?(c===n?1:0):(c===n?1:c===n-1?0.5:0)}
   return{r:f,pts:pts*f}}
-function finish(){clearInterval(tick);$('#confirm').classList.add('hide');
+// ออกกลางคันได้ รอบนั้นไม่นับคะแนน รองรับปุ่มย้อนกลับของมือถือและเบราว์เซอร์ด้วย
+let pushed=false,skipPop=false;
+const inExam=()=>!$('#v-exam').classList.contains('hide');
+function pushNav(){if(pushed)return;try{history.pushState({x:1},'');pushed=true}catch(e){}}
+function dropNav(){if(!pushed)return;pushed=false;skipPop=true;try{history.back()}catch(e){skipPop=false}}
+function leaveExam(){clearInterval(tick);ex=null;$('#quitBox').classList.add('hide');dropNav()}
+function askQuit(){const any=ex.set.questions.some((q,i)=>{const a=ex.ans[i];return Array.isArray(a)?a.some(v=>v!==null):a!==null&&a!==''});
+  if(!any){leaveExam();return home()}$('#quitBox').classList.remove('hide');scrollTo(0,0);$('#quitNo').focus()}
+$('#quit').addEventListener('click',askQuit);$('#quitNo').addEventListener('click',()=>$('#quitBox').classList.add('hide'));$('#quitYes').addEventListener('click',()=>{leaveExam();home()});
+addEventListener('popstate',()=>{if(skipPop){skipPop=false;return}pushed=false;if(inExam()){pushNav();askQuit()}else if(!$('#v-result').classList.contains('hide'))home()});
+function finish(){$('#quitBox').classList.add('hide');clearInterval(tick);$('#confirm').classList.add('hide');
   const res=ex.set.questions.map((q,i)=>({q,a:ex.ans[i],...grade(q,ex.ans[i],ex.set.parts[q.part].points)}));
   const score=res.reduce((s,r)=>s+r.pts,0),secs=Math.round((Date.now()-ex.t0)/1000);
   const h=hist();h.push({at:Date.now(),set:ex.set.id,title:ex.set.title,subject:ex.set.subject,score:+score.toFixed(2),full:fullOf(ex.set),secs,ans:ex.ans});store.set('entry.hist.'+user.name,h);
@@ -339,7 +384,7 @@ function finish(){clearInterval(tick);$('#confirm').classList.add('hide');
   result(res,score,secs);
   {const base=h;const same=normRows(base).filter(r=>r.subj===ex.set.subjectName&&inLv(r));const now=same[same.length-1],prev=same[same.length-2];
    $('#rsProg').innerHTML=prev?`พัฒนาการวิชา${esc(ex.set.subjectName)}: ครั้งก่อน ${prev.pct.toFixed(1)}% → ครั้งนี้ ${now.pct.toFixed(1)}% <b class="${now.pct>=prev.pct?'up':'down'}">(${now.pct>=prev.pct?'+':''}${(now.pct-prev.pct).toFixed(1)})</b>`:`นี่คือครั้งแรกของวิชา${esc(ex.set.subjectName)} — <b>ทำชุดถัดไปอีกอย่างน้อย 1 ครั้ง</b> เพื่อวัดพัฒนาการ`}
-  $('#syncMsg').textContent='เก็บผลไว้ในเครื่องนี้'}
+  $('#syncMsg').textContent=API?'':'เก็บผลไว้ในเครื่องนี้';sync()}
 function fmtAns(q,a){const none='ไม่ได้ตอบ';
   if(q.type==='mc4')return a==null?none:`${a+1}) ${q.choices[a]}`;
   if(q.type==='numeric')return a==null?none:a;
@@ -382,7 +427,8 @@ function drawReview(onlyWrong){$('#fAll').classList.toggle('pri',!onlyWrong);$('
 $('#fAll').addEventListener('click',()=>drawReview(false));$('#fWrong').addEventListener('click',()=>drawReview(true));
 $('#again').addEventListener('click',()=>start(ex.set));$('#home2').addEventListener('click',home);
 
-if(user)home();else show('login');
+if(user&&API&&!user.tk){const n=user.name;user=null;loginView(n,'ตั้งรหัส 4 ตัวครั้งเดียว คะแนนเดิมในเครื่องนี้จะตามไปทุกเครื่อง')}else if(user)home();else show('login');
+addEventListener('online',()=>sync());
 }
 </script>
 </body>
